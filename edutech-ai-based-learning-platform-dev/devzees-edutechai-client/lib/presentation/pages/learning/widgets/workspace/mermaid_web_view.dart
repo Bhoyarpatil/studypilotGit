@@ -306,67 +306,39 @@ class _MermaidWebViewState extends State<MermaidWebView>
       } catch (e) {}
     }
 
-    async function doRender() {
-      if (renderState === 'rendered' || renderState === 'failed') return;
-      if (!window.mermaid) return;
-
-      renderState = 'loading';
-
-      try {
-        mermaid.initialize({
-          startOnLoad: false,
-          theme: 'dark',
-          themeVariables: {
-            primaryColor: '#1E293B',
-            primaryTextColor: '#F8FAFC',
-            primaryBorderColor: '#3B82F6',
-            lineColor: '#94A3B8',
-            secondaryColor: '#0F172A',
-            tertiaryColor: '#C084FC',
-            background: 'transparent'
-          },
-          securityLevel: 'loose'
-        });
-      } catch (e) {
-        console.warn('Mermaid initialize warning:', e);
-      }
-
-      // Strategy 1: Direct compilation via mermaid.render()
-      try {
-        const renderId = 'mermaid_svg_' + Math.random().toString(36).substring(2, 9);
-        const res = await mermaid.render(renderId, code);
-        const graphDiv = document.getElementById('graphDiv');
-        if (graphDiv && res && res.svg) {
-          graphDiv.innerHTML = res.svg;
-          isRendered = true;
-          renderState = 'rendered';
-          const loader = document.getElementById('loading');
-          if (loader) loader.remove();
-          sendSvgAndHeight();
-          return;
+    function repairMermaidEdges(source) {
+      if (!source || !source.trim()) return source;
+      const lines = source.split('\\n');
+      const isControl = (t) => /^(%%|graph\\b|flowchart\\b|sequenceDiagram\\b|classDiagram\\b|stateDiagram\\b|erDiagram\\b|gantt\\b|pie\\b|mindmap\\b|gitGraph\\b|subgraph\\b|end\\b|style\\b|classDef\\b|class\\b|click\\b)/i.test(t);
+      const repairedLines = [];
+      for (const line of lines) {
+        let l = line;
+        const trimmed = l.trim();
+        if (isControl(trimmed)) {
+          repairedLines.push(l);
+          continue;
         }
-      } catch (err1) {
-        console.warn("Direct mermaid.render failed, falling back to mermaid.run:", err1);
-      }
-
-      // Strategy 2: mermaid.run({ nodes: [container] })
-      try {
-        const c = document.getElementById('mermaid-container');
-        if (c) {
-          c.style.display = 'block';
-          await mermaid.run({ nodes: [c] });
-          isRendered = true;
-          renderState = 'rendered';
-          const loader = document.getElementById('loading');
-          if (loader) loader.remove();
-          sendSvgAndHeight();
-          return;
+        const m = l.match(/^(\\s*[A-Za-z0-9_]+(?:\\s*(?:\\[.*?\\]|\\(.*?\\)|\\{.*?\\}|>.*?\\]))?\\s*(?:-->|---|-.->|-.-|==>|==|--o|--x|<-->|o--o|x--x)\\s*\\|[^|\\r\\n]+\\|)([\\s\\S]+)\$/);
+        if (m) {
+          const prefix = m[1];
+          const remainder = m[2];
+          if (remainder.includes('|')) {
+            const lastPipeIdx = remainder.lastIndexOf('|');
+            const afterLastPipe = remainder.substring(lastPipeIdx + 1).trim();
+            if (afterLastPipe.length > 0) {
+              const destMatch = afterLastPipe.match(/^([A-Za-z0-9_]+(?:\\s*(?:\\[.*?\\]|\\(.*?\\)|\\{.*?\\}|>.*?\\]))?)([\\s\\S]*)\$/);
+              if (destMatch && destMatch[1]) {
+                l = prefix + ' ' + destMatch[1] + (destMatch[2] || '');
+              }
+            }
+          }
         }
-      } catch (err2) {
-        console.warn("mermaid.run failed:", err2);
+        repairedLines.push(l);
       }
+      return repairedLines.join('\\n');
+    }
 
-      // Strategy 3: Safe fallback card with diagram definition (Terminal Failure)
+    function showFallbackCard(fallbackCode) {
       renderState = 'failed';
       if (window._mermaidPollInterval) {
         clearInterval(window._mermaidPollInterval);
@@ -394,12 +366,101 @@ class _MermaidWebViewState extends State<MermaidWebView>
             '<span class="fallback-title">Flowchart Preview Note</span>' +
           '</div>' +
           '<div class="fallback-msg">Diagram preview could not be rendered as vector shapes. You can review or copy the diagram definition below:</div>' +
-          '<pre class="fallback-code"><code>' + escapeHtml(code) + '</code></pre>' +
+          '<pre class="fallback-code"><code>' + escapeHtml(fallbackCode || code) + '</code></pre>' +
         '</div>';
         if (window.HeightChannel) {
           window.HeightChannel.postMessage('260');
         }
       }
+    }
+
+    async function doRender() {
+      if (renderState === 'rendered' || renderState === 'failed') return;
+      if (!window.mermaid) return;
+
+      renderState = 'loading';
+
+      try {
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'dark',
+          themeVariables: {
+            primaryColor: '#1E293B',
+            primaryTextColor: '#F8FAFC',
+            primaryBorderColor: '#3B82F6',
+            lineColor: '#94A3B8',
+            secondaryColor: '#0F172A',
+            tertiaryColor: '#C084FC',
+            background: 'transparent'
+          },
+          securityLevel: 'loose'
+        });
+      } catch (e) {
+        console.warn('Mermaid initialize warning:', e);
+      }
+
+      let renderCode = code;
+
+      // Strategy 0: Structural validation using Mermaid's actual parser
+      try {
+        await mermaid.parse(renderCode);
+      } catch (parseErr) {
+        console.warn("Structural Mermaid validation failed, attempting safe repair:", parseErr);
+        const repaired = repairMermaidEdges(renderCode);
+        if (repaired && repaired !== renderCode) {
+          try {
+            await mermaid.parse(repaired);
+            renderCode = repaired;
+          } catch (reparseErr) {
+            console.warn("Repaired Mermaid still invalid, routing to safe fallback:", reparseErr);
+            showFallbackCard(renderCode);
+            return;
+          }
+        } else {
+          console.warn("Mermaid syntax is ambiguous or unrepairable, routing to safe fallback.");
+          showFallbackCard(renderCode);
+          return;
+        }
+      }
+
+      // Strategy 1: Direct compilation via mermaid.render()
+      try {
+        const renderId = 'mermaid_svg_' + Math.random().toString(36).substring(2, 9);
+        const res = await mermaid.render(renderId, renderCode);
+        const graphDiv = document.getElementById('graphDiv');
+        if (graphDiv && res && res.svg) {
+          graphDiv.innerHTML = res.svg;
+          isRendered = true;
+          renderState = 'rendered';
+          const loader = document.getElementById('loading');
+          if (loader) loader.remove();
+          sendSvgAndHeight();
+          return;
+        }
+      } catch (err1) {
+        console.warn("Direct mermaid.render failed, falling back to mermaid.run:", err1);
+      }
+
+      // Strategy 2: mermaid.run({ nodes: [container] })
+      try {
+        const c = document.getElementById('mermaid-container');
+        if (c) {
+          c.textContent = renderCode;
+          c.style.display = 'block';
+          await mermaid.run({ nodes: [c] });
+          isRendered = true;
+          renderState = 'rendered';
+          const loader = document.getElementById('loading');
+          if (loader) loader.remove();
+          sendSvgAndHeight();
+          return;
+        }
+      } catch (err2) {
+        console.warn("mermaid.run failed:", err2);
+      }
+
+      // Strategy 3: Safe fallback card with diagram definition (Terminal Failure)
+      showFallbackCard(renderCode);
     }
 
     window.doRender = doRender;
