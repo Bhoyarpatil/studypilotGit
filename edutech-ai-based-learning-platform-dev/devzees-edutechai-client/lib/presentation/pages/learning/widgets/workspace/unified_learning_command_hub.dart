@@ -171,31 +171,25 @@ class _UnifiedLearningCommandHubState extends ConsumerState<UnifiedLearningComma
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        // Goal Info & Badges
+        // Goal Info & Badges: takes available space gracefully
         Expanded(
-          flex: 4,
           child: _buildGoalContextBlock(session),
         ),
         const SizedBox(width: 16),
-        // 4 High-Density HUD Metrics + Export
-        Flexible(
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _buildLevelPill(levelData),
-                const SizedBox(width: 8),
-                _buildXpStreakPill(session.xpEarned),
-                const SizedBox(width: 8),
-                _buildLevelProgressPill(levelData, lvlPct),
-                const SizedBox(width: 8),
-                _buildTopicProgressPill(session.stepsCompleted, totalSteps, topicPct),
-                const SizedBox(width: 8),
-                _buildExportButton(session, totalSteps),
-              ],
-            ),
-          ),
+        // 4 High-Density HUD Metrics + Export: rendered with natural space without being starved or clipped
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _buildLevelPill(levelData),
+            const SizedBox(width: 8),
+            _buildXpStreakPill(session.xpEarned),
+            const SizedBox(width: 8),
+            _buildLevelProgressPill(levelData, lvlPct),
+            const SizedBox(width: 8),
+            _buildTopicProgressPill(session.stepsCompleted, totalSteps, topicPct),
+            const SizedBox(width: 8),
+            _buildExportButton(session, totalSteps),
+          ],
         ),
       ],
     );
