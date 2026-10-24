@@ -1,0 +1,202 @@
+[
+  {
+    "timestamp": "2026-10-08 07:08:33.092",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "orchestrator",
+    "model": "gemini-3.6-flash",
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  },
+  {
+    "timestamp": "2026-10-08 07:08:35.446",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "orchestrator",
+    "model": "gemini-3.6-flash",
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  },
+  {
+    "timestamp": "2026-10-08 07:08:37.975",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "orchestrator",
+    "model": "gemini-3.6-flash",
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  },
+  {
+    "timestamp": "2026-10-08 07:08:42.637",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "orchestrator",
+    "model": "gemini-3.6-flash",
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  },
+  {
+    "timestamp": "2026-10-08 07:08:43.088",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "orchestrator",
+    "model": "gemini-3.6-flash",
+    "stream": false,
+    "response_format": null,
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  },
+  {
+    "timestamp": "2026-10-08 07:08:44.589",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "orchestrator",
+    "model": "gemini-3.6-flash",
+    "stream": false,
+    "response_format": null,
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  },
+  {
+    "timestamp": "2026-10-08 07:08:47.026",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "orchestrator",
+    "model": "gemini-3.6-flash",
+    "stream": false,
+    "response_format": null,
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  },
+  {
+    "timestamp": "2026-10-08 07:08:51.543",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "orchestrator",
+    "model": "gemini-3.6-flash",
+    "stream": false,
+    "response_format": null,
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  },
+  {
+    "timestamp": "2026-10-08 07:08:52.121",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "tutor_stream_explanation",
+    "model": "gemini-3.6-flash",
+    "stream": true,
+    "response_format": null,
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  },
+  {
+    "timestamp": "2026-10-08 07:08:53.583",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "tutor_stream_explanation",
+    "model": "gemini-3.6-flash",
+    "stream": true,
+    "response_format": null,
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  },
+  {
+    "timestamp": "2026-10-08 07:08:56.199",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "tutor_stream_explanation",
+    "model": "gemini-3.6-flash",
+    "stream": true,
+    "response_format": null,
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  },
+  {
+    "timestamp": "2026-10-08 07:09:01.168",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "tutor_stream_explanation",
+    "model": "gemini-3.6-flash",
+    "stream": true,
+    "response_format": null,
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  },
+  {
+    "timestamp": "2026-10-08 07:09:01.979",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "tutor_stream_explanation",
+    "model": "gemini-3.6-flash",
+    "stream": true,
+    "response_format": null,
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  },
+  {
+    "timestamp": "2026-10-08 07:09:03.699",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "tutor_stream_explanation",
+    "model": "gemini-3.6-flash",
+    "stream": true,
+    "response_format": null,
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  },
+  {
+    "timestamp": "2026-10-08 07:09:06.347",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "tutor_stream_explanation",
+    "model": "gemini-3.6-flash",
+    "stream": true,
+    "response_format": null,
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  },
+  {
+    "timestamp": "2026-10-08 07:09:11.108",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "method": "POST",
+    "caller": "tutor_stream_explanation",
+    "model": "gemini-3.6-flash",
+    "stream": true,
+    "response_format": null,
+    "messages_count": 2,
+    "status_code": 429,
+    "error": null
+  }
+]

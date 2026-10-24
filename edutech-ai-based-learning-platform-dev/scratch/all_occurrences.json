@@ -1,0 +1,1880 @@
+[
+  {
+    "file": "API-Documentation.md",
+    "line": 1,
+    "match": "EduTechAI",
+    "content": "# EduTechAI Documentation"
+  },
+  {
+    "file": "API-Documentation.md",
+    "line": 13,
+    "match": "edutechai",
+    "content": "**Currently Integrated APIs (in `devzees-edutechai-client`):**"
+  },
+  {
+    "file": "API-Documentation.md",
+    "line": 504,
+    "match": "EduTechAI",
+    "content": "Export the learning session as an executive-grade PDF study guide with EduTechAI branding."
+  },
+  {
+    "file": "README.md",
+    "line": 1,
+    "match": "EduTechAI",
+    "content": "# \ud83c\udf93 EduTechAI \u2014 AI-Based Adaptive Learning Platform"
+  },
+  {
+    "file": "README.md",
+    "line": 3,
+    "match": "EduTechAI",
+    "content": "An adaptive, interactive educational workspace powered by **autonomous AI agents** that collaborate in real-time to deliver personalized learning experiences. EduTechAI breaks down any topic into progressive milestone steps and uses Socratic teaching, curated YouTube videos, academic research, and gamified quizzes to guide students from curiosity to comprehension."
+  },
+  {
+    "file": "README.md",
+    "line": 46,
+    "match": "EduTechAI",
+    "content": "EduTechAI is not a simple chatbot. It is a **multi-agent system** where six specialized AI agents collaborate \u2014 each with a distinct responsibility \u2014 orchestrated around a shared memory architecture. When a student enters a topic (e.g., \"How does photosynthesis work?\"), the system:"
+  },
+  {
+    "file": "README.md",
+    "line": 84,
+    "match": "EduTechAI",
+    "content": "EduTechAI uses a **supervisor\u2013worker** agent pattern. There is **no direct agent-to-agent communication**. All agents read from and write to a central **SharedMemory** object."
+  },
+  {
+    "file": "README.md",
+    "line": 338,
+    "match": "EduTechAI",
+    "content": "EduTechAI includes a full gamification layer to keep students motivated and engaged."
+  },
+  {
+    "file": "README.md",
+    "line": 405,
+    "match": "EduTechAI",
+    "content": "EduTechAI integrates a comprehensive **Role-Based Access Control (RBAC)** architecture governed by 33 granular system privileges. Each subscription plan unlocks tailored features, agent capacities, and specialized export tools."
+  },
+  {
+    "file": "README.md",
+    "line": 531,
+    "match": "EduTechAI",
+    "content": "EduTechAI supports **free navigation between steps** via the Milestone Step Navigation Bar at the top of the workspace."
+  },
+  {
+    "file": "README.md",
+    "line": 577,
+    "match": "EduTechAI",
+    "content": "EduTechAI/"
+  },
+  {
+    "file": "README.md",
+    "line": 622,
+    "match": "edutechai",
+    "content": "\u251c\u2500\u2500 edutechai.db            # SQLite database"
+  },
+  {
+    "file": "README.md",
+    "line": 641,
+    "match": "edutech",
+    "content": "git clone https://github.com/zees007/edutech-ai-based-learning-platform.git"
+  },
+  {
+    "file": "README.md",
+    "line": 642,
+    "match": "edutech",
+    "content": "cd edutech-ai-based-learning-platform"
+  },
+  {
+    "file": "README.md",
+    "line": 710,
+    "match": "edutechai",
+    "content": "edutechai"
+  },
+  {
+    "file": "README.md",
+    "line": 752,
+    "match": "EduTechAI",
+    "content": "EduTechAI uses a **provider-agnostic LLM client** that works with any OpenAI-compatible API. Switch providers by editing `.env` \u2014 zero code changes needed."
+  },
+  {
+    "file": "README.md",
+    "line": 785,
+    "match": "edutechai",
+    "content": "DATABASE_URL=sqlite+aiosqlite:///./data/edutechai.db"
+  },
+  {
+    "file": "README.md",
+    "line": 791,
+    "match": "edutechai",
+    "content": "DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/edutechai"
+  },
+  {
+    "file": "README.md",
+    "line": 817,
+    "match": "EduTechAI",
+    "content": "Built with \u2764\ufe0f by <strong>EduTechAI</strong> \u2014 Making learning adaptive, engaging, and fun."
+  },
+  {
+    "file": "TECHNICAL.md",
+    "line": 1,
+    "match": "EduTechAI",
+    "content": "# \ud83c\udfd7\ufe0f EduTechAI \u2014 Deep Technical Architecture & Multi-Agent Specification"
+  },
+  {
+    "file": "TECHNICAL.md",
+    "line": 3,
+    "match": "EduTechAI",
+    "content": "This document provides comprehensive technical documentation for the EduTechAI autonomous multi-agent educational platform. It details the underlying architectural patterns, agent specifications, state management, prompt engineering frameworks, and data flows."
+  },
+  {
+    "file": "TECHNICAL.md",
+    "line": 62,
+    "match": "EduTechAI",
+    "content": "EduTechAI implements the **Blackboard Architectural Pattern** for autonomous multi-agent coordination. In traditional agent swarms, direct agent-to-agent communication creates $O(N^2)$ network dependencies and complex message-passing topologies."
+  },
+  {
+    "file": "TECHNICAL.md",
+    "line": 64,
+    "match": "EduTechAI",
+    "content": "In EduTechAI:"
+  },
+  {
+    "file": "TECHNICAL.md",
+    "line": 96,
+    "match": "EduTechAI",
+    "content": "Historically, multi-agent frameworks decoupled agent outputs into fragmented structures (such as a separate `step_results: dict[int, StepResult]` map). In EduTechAI, this schema was modernized into a **single-source-of-truth model**:"
+  },
+  {
+    "file": "TECHNICAL.md",
+    "line": 427,
+    "match": "EduTechAI",
+    "content": "EduTechAI employs a fine-grained RBAC architecture defining **33 privilege constants** grouped into 6 system domains (`app/privileges_config.py`)."
+  },
+  {
+    "file": "TECHNICAL.md",
+    "line": 557,
+    "match": "EduTechAI",
+    "content": "EduTechAI integrates a multi-tier academic literature engine designed to connect students with landmark open-access preprints, peer-reviewed articles, and research insights. The architecture operates symmetrically across both the **Flutter Workspace Client** and the **FastAPI Multi-Agent Server**."
+  },
+  {
+    "file": "TECHNICAL.md",
+    "line": 712,
+    "match": "edutechai",
+    "content": "- **Module:** `devzees-edutechai-server/app/routers/learning.py`"
+  },
+  {
+    "file": "TECHNICAL.md",
+    "line": 795,
+    "match": "EduTechAI",
+    "content": "EduTechAI integrates a comprehensive gamification framework motivating students through immediate positive reinforcement:"
+  },
+  {
+    "file": ".vscode/launch.json",
+    "line": 8,
+    "match": "edutechai",
+    "content": "\"program\": \"${workspaceFolder}/devzees-edutechai-server/main.py\","
+  },
+  {
+    "file": ".vscode/launch.json",
+    "line": 10,
+    "match": "edutechai",
+    "content": "\"cwd\": \"${workspaceFolder}/devzees-edutechai-server\","
+  },
+  {
+    "file": ".vscode/launch.json",
+    "line": 11,
+    "match": "edutechai",
+    "content": "\"envFile\": \"${workspaceFolder}/devzees-edutechai-server/.env\""
+  },
+  {
+    "file": ".vscode/launch.json",
+    "line": 17,
+    "match": "edutechai",
+    "content": "\"program\": \"${workspaceFolder}/devzees-edutechai-client/lib/main.dart\","
+  },
+  {
+    "file": ".vscode/launch.json",
+    "line": 18,
+    "match": "edutechai",
+    "content": "\"cwd\": \"${workspaceFolder}/devzees-edutechai-client\","
+  },
+  {
+    "file": ".vscode/launch.json",
+    "line": 30,
+    "match": "edutechai",
+    "content": "\"program\": \"${workspaceFolder}/devzees-edutechai-client/lib/main.dart\","
+  },
+  {
+    "file": ".vscode/launch.json",
+    "line": 31,
+    "match": "edutechai",
+    "content": "\"cwd\": \"${workspaceFolder}/devzees-edutechai-client\""
+  },
+  {
+    "file": ".vscode/launch.json",
+    "line": 40,
+    "match": "edutechai",
+    "content": "\"${workspaceFolder}/devzees-edutechai-server/ui.py\""
+  },
+  {
+    "file": ".vscode/launch.json",
+    "line": 43,
+    "match": "edutechai",
+    "content": "\"cwd\": \"${workspaceFolder}/devzees-edutechai-server\","
+  },
+  {
+    "file": ".vscode/launch.json",
+    "line": 44,
+    "match": "edutechai",
+    "content": "\"envFile\": \"${workspaceFolder}/devzees-edutechai-server/.env\""
+  },
+  {
+    "file": ".vscode/settings.json",
+    "line": 2,
+    "match": "edutechai",
+    "content": "\"python.defaultInterpreterPath\": \"${workspaceFolder}\\\\devzees-edutechai-server\\\\.venv\\\\Scripts\\\\python.exe\","
+  },
+  {
+    "file": ".vscode/settings.json",
+    "line": 4,
+    "match": "edutechai",
+    "content": "\"devzees-edutechai-server\""
+  },
+  {
+    "file": "devzees-edutechai-client/README.md",
+    "line": 1,
+    "match": "EduTechAI",
+    "content": "# EduTechAI Client (Flutter)"
+  },
+  {
+    "file": "devzees-edutechai-client/README.md",
+    "line": 3,
+    "match": "EduTechAI",
+    "content": "The official Flutter client for the EduTechAI platform. This application serves as the primary interface for users to access AI-powered educational tools."
+  },
+  {
+    "file": "devzees-edutechai-client/ios/Runner/Info.plist",
+    "line": 10,
+    "match": "Edutechai",
+    "content": "<string>Devzees Edutechai Client</string>"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/main.dart",
+    "line": 25,
+    "match": "EduTech AI",
+    "content": "title: 'EduTech AI',"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/admin/admin_page.dart",
+    "line": 158,
+    "match": "EduTechAI",
+    "content": "'\ud83d\udee1\ufe0f EduTechAI Admin Console',"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_canvas.dart",
+    "line": 118,
+    "match": "EduTech AI",
+    "content": "'\u26a1 EduTech AI \u2014 Providing Access Flowchart',"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_intro_header.dart",
+    "line": 53,
+    "match": "EduTech AI",
+    "content": "\"EduTech AI is an autonomous, multi-agent academic ecosystem. Log in or create a new student account to instantiate your personal supervisor-worker agent swarm.\","
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_top_navbar.dart",
+    "line": 33,
+    "match": "EduTech",
+    "content": "'EduTech',"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart",
+    "line": 17,
+    "match": "EduTech AI",
+    "content": "GradientText('About EduTech AI', style: AppTextStyles.h2),"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart",
+    "line": 71,
+    "match": "EduTech AI",
+    "content": "'Traditional online learning often relies on passive video watching and static, one-size-fits-all quizzes. EduTech AI was built to pioneer a new paradigm: Interactive Multi-Agent Learning.\\n\\nWe combine autonomous LLM supervisor orchestrators with specialized worker agents that act as your personal 24/7 tutor\u2014breaking down complex subjects into bite-sized milestones and testing your understanding with Socratic questioning.',"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart",
+    "line": 91,
+    "match": "EduTech AI",
+    "content": "'Built on top of a state-persisted supervisor-worker architecture, EduTech AI connects directly to leading academic databases (arXiv, OpenAlex, Semantic Scholar) and curated video timestamps.\\n\\nWhether you are a high school student grasping basic physics or a researcher analyzing machine learning papers, our system adapts to your cognitive level in real time.',"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart",
+    "line": 31,
+    "match": "EduTech AI",
+    "content": "'Join thousands of students and professionals mastering complex topics faster with EduTech AI.',"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart",
+    "line": 62,
+    "match": "EduTech AI",
+    "content": "const Text('EduTech AI', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18)),"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart",
+    "line": 64,
+    "match": "EduTech AI",
+    "content": "Text('\u00a9 2024 EduTech AI. Empowering cognitive research through education.', style: AppTextStyles.body2.copyWith(fontSize: 12)),"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/home/widgets/features_section.dart",
+    "line": 18,
+    "match": "EduTech AI",
+    "content": "GradientText('Why EduTech AI?', style: AppTextStyles.h2),"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/home/widgets/home_navbar.dart",
+    "line": 49,
+    "match": "EduTech",
+    "content": "'EduTech',"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/learning/widgets/export/export_session_modal.dart",
+    "line": 482,
+    "match": "EduTechAI",
+    "content": "'Official executive study report with EduTechAI logo, quiz tables, and curated sources.',"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/learning/widgets/main_content/journey_prompt_card.dart",
+    "line": 326,
+    "match": "EduTechAI",
+    "content": "hintText: 'Ask EduTechAI anything... (e.g., I want to learn Python programming from zero)',"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/learning/widgets/main_content/learning_main_content.dart",
+    "line": 146,
+    "match": "EduTechAI",
+    "content": "'EduTechAI ',"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/learning/widgets/sidebar/sidebar_header.dart",
+    "line": 39,
+    "match": "EduTech",
+    "content": "'EduTech',"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/pages/learning/widgets/workspace/knowledge_check_quiz.dart",
+    "line": 50,
+    "match": "EduTech AI",
+    "content": "/// Redesigned Knowledge Check Quiz matching the EduTech AI dark glassmorphic theme."
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/widgets/app_gradient_spinner.dart",
+    "line": 6,
+    "match": "EduTech AI",
+    "content": "/// A sleek, high-fidelity spinner with the EduTech AI app theme gradient"
+  },
+  {
+    "file": "devzees-edutechai-client/lib/presentation/widgets/n8n_canvas.dart",
+    "line": 125,
+    "match": "EDUTECH AI",
+    "content": "'\u26a1 EDUTECH AI \u2014 AUTONOMOUS MULTI-AGENT FLOW',"
+  },
+  {
+    "file": "devzees-edutechai-client/test/markdown_preview_test.dart",
+    "line": 69,
+    "match": "EduTechAI",
+    "content": "# \u26a1 EduTechAI \u2014 Learning Journey Summary"
+  },
+  {
+    "file": "devzees-edutechai-server/admin_ui.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Interactive Admin Panel (Streamlit Frontend)"
+  },
+  {
+    "file": "devzees-edutechai-server/admin_ui.py",
+    "line": 112,
+    "match": "EduTechAI",
+    "content": "st.markdown('<div class=\"admin-header\">\ud83d\udee1\ufe0f EduTechAI Admin Console</div>', unsafe_allow_html=True)"
+  },
+  {
+    "file": "devzees-edutechai-server/admin_ui.py",
+    "line": 414,
+    "match": "EduTechAI",
+    "content": "page_title=\"EduTechAI \u2014 Admin Portal\","
+  },
+  {
+    "file": "devzees-edutechai-server/config.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Application Configuration"
+  },
+  {
+    "file": "devzees-edutechai-server/config.py",
+    "line": 110,
+    "match": "edutechai",
+    "content": "database_url: str = \"sqlite+aiosqlite:///./data/edutechai.db\""
+  },
+  {
+    "file": "devzees-edutechai-server/config.py",
+    "line": 111,
+    "match": "edutechAI",
+    "content": "database_schema: str = \"edutechAI\""
+  },
+  {
+    "file": "devzees-edutechai-server/home_ui.py",
+    "line": 3,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Glassy AI-Driven Landing Page (n8n.io Inspired)"
+  },
+  {
+    "file": "devzees-edutechai-server/home_ui.py",
+    "line": 97,
+    "match": "edutech",
+    "content": "#MainMenu, .stDeployButton, [data-testid=\"stToolbarActions\"], [data-testid=\"stDecoration\"], [data-testid=\"stStatusWidget\"], footer, #edutech-sidebar-master-toggle, [data-testid=\"stHeaderActionElements\"], a[aria-label=\"Link to heading\"] {"
+  },
+  {
+    "file": "devzees-edutechai-server/home_ui.py",
+    "line": 1202,
+    "match": "EduTech AI",
+    "content": "/* \u2500\u2500 Agent Cards \u2014 Glassmorphism Gradient Theme (Matching Why EduTech AI?) \u2500\u2500\u2500 */"
+  },
+  {
+    "file": "devzees-edutechai-server/home_ui.py",
+    "line": 3146,
+    "match": "EduTech",
+    "content": "st.markdown('<div class=\"et-logo\">\u26a1 <span class=\"accent\">EduTech</span> <span class=\"badge-ai\">AI</span></div>', unsafe_allow_html=True)"
+  },
+  {
+    "file": "devzees-edutechai-server/home_ui.py",
+    "line": 3200,
+    "match": "EduTech AI",
+    "content": "<span>\u26a1 EduTech AI \u2014 Autonomous Multi-Agent Flow</span>"
+  },
+  {
+    "file": "devzees-edutechai-server/home_ui.py",
+    "line": 3298,
+    "match": "EduTech AI",
+    "content": "st.markdown('<div class=\"section-title\"><span class=\"gradient-text\">Why EduTech AI?</span></div>', unsafe_allow_html=True)"
+  },
+  {
+    "file": "devzees-edutechai-server/home_ui.py",
+    "line": 3366,
+    "match": "EduTech AI",
+    "content": "st.markdown('<div class=\"section-title\"><span class=\"gradient-text\">About EduTech AI</span></div>', unsafe_allow_html=True)"
+  },
+  {
+    "file": "devzees-edutechai-server/home_ui.py",
+    "line": 3390,
+    "match": "EduTech AI",
+    "content": "EduTech AI was built to pioneer a new paradigm: <b>Interactive Multi-Agent Learning</b>."
+  },
+  {
+    "file": "devzees-edutechai-server/home_ui.py",
+    "line": 3399,
+    "match": "EduTech AI",
+    "content": "Built on top of a state-persisted supervisor-worker architecture, EduTech AI connects directly to leading academic databases (arXiv, OpenAlex, Semantic Scholar) and curated video timestamps."
+  },
+  {
+    "file": "devzees-edutechai-server/home_ui.py",
+    "line": 3493,
+    "match": "EduTech AI",
+    "content": "<p>Join thousands of students and professionals mastering complex topics faster with EduTech AI.</p>"
+  },
+  {
+    "file": "devzees-edutechai-server/home_ui.py",
+    "line": 3512,
+    "match": "EduTech AI",
+    "content": "<div class=\"et-footer-left\"><span>EduTech AI</span><br/>\u00a9 2024 EduTech AI. Empowering cognitive research through education.</div>"
+  },
+  {
+    "file": "devzees-edutechai-server/home_ui.py",
+    "line": 3554,
+    "match": "EduTech",
+    "content": "st.markdown('<div class=\"et-logo-simple\">\u26a1 <span class=\"accent\">EduTech</span> <span class=\"badge-ai\">AI</span></div>', unsafe_allow_html=True)"
+  },
+  {
+    "file": "devzees-edutechai-server/home_ui.py",
+    "line": 3597,
+    "match": "EduTech AI",
+    "content": "<p class=\"auth-subtitle\">EduTech AI is an autonomous, multi-agent academic ecosystem. Log in or create a new student account to instantiate your personal supervisor-worker agent swarm.</p>"
+  },
+  {
+    "file": "devzees-edutechai-server/home_ui.py",
+    "line": 3618,
+    "match": "EduTech AI",
+    "content": "<span>\u26a1 EduTech AI \u2014 Providing Access Flowchart</span>"
+  },
+  {
+    "file": "devzees-edutechai-server/main.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Entry Point"
+  },
+  {
+    "file": "devzees-edutechai-server/main.py",
+    "line": 16,
+    "match": "EduTechAI",
+    "content": "\"\"\"Start the EduTechAI server.\"\"\""
+  },
+  {
+    "file": "devzees-edutechai-server/pyproject.toml",
+    "line": 2,
+    "match": "edutechai",
+    "content": "name = \"edutechai\""
+  },
+  {
+    "file": "devzees-edutechai-server/pyproject.toml",
+    "line": 48,
+    "match": "edutechai",
+    "content": "edutechai = \"main:main\""
+  },
+  {
+    "file": "devzees-edutechai-server/requirements.txt",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "# \u2551                  EduTechAI Dependencies                     \u2551"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Interactive Learning Workspace (Streamlit Frontend)"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 32,
+    "match": "EduTechAI",
+    "content": "page_title=\"EduTechAI \u2014 Learning Workspace\","
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 2450,
+    "match": "edutech",
+    "content": "#edutech-collapsed-mini-rail {"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 2924,
+    "match": "edutech",
+    "content": "#edutech-collapsed-mini-rail {"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 2940,
+    "match": "edutech",
+    "content": "#edutech-collapsed-mini-rail .mr-item:not(#mr-btn-expand) {"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 2943,
+    "match": "edutech",
+    "content": "#edutech-collapsed-mini-rail .mr-item#mr-btn-expand {"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 3948,
+    "match": "edutech",
+    "content": "var topAnchor = doc.querySelector('#edutech-top-page-anchor')"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 4455,
+    "match": "edutech",
+    "content": "st.markdown('<div id=\"edutech-top-page-anchor\"></div>', unsafe_allow_html=True)"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 4567,
+    "match": "edutech",
+    "content": "const collapseTarget = e.target && e.target.closest ? e.target.closest('#edutech-sb-collapse-btn, .sidebar-top-collapse-btn') : null;"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 4578,
+    "match": "edutech",
+    "content": "const histTarget = e.target && e.target.closest ? e.target.closest('#edutech-hist-collapse-header') : null;"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 4597,
+    "match": "edutech",
+    "content": "const isSearchOrInput = Boolean(e.target.closest('input, textarea, [data-baseweb=\"select\"], [data-baseweb=\"menu\"], #edutech-hist-collapse-header, div[class*=\"st-key-sb_hist_hidden_toggle_btn\"], div[data-testid=\"stPopover\"], div[class*=\"st-key-sb_flt_\"], div[class*=\"st-key-sb_load_more_btn\"], div[class*=\"st-key-sb_del_\"]'));"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 4627,
+    "match": "edutech",
+    "content": "const oldToggle = doc.getElementById('edutech-sidebar-master-toggle');"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 4633,
+    "match": "edutech",
+    "content": "let miniRail = doc.getElementById('edutech-collapsed-mini-rail');"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 4636,
+    "match": "edutech",
+    "content": "miniRail.id = 'edutech-collapsed-mini-rail';"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 4711,
+    "match": "edutech",
+    "content": "const mr = doc.getElementById('edutech-collapsed-mini-rail');"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 4744,
+    "match": "EduTech",
+    "content": "\u26a1 <span class=\"accent\">EduTech</span> <span class=\"badge-ai\">AI</span>"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 4747,
+    "match": "edutech",
+    "content": "<button id=\"edutech-sb-collapse-btn\" class=\"sidebar-top-collapse-btn\" title=\"Collapse sidebar\" type=\"button\">"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 4788,
+    "match": "edutech",
+    "content": "<div id=\"edutech-hist-collapse-header\" class=\"sidebar-section-title clickable-hist-header\" title=\"Toggle Learning History\">"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 5060,
+    "match": "EduTechAI",
+    "content": "<h1>EduTechAI <span class=\"gradient-text\">Learning Workspace</span></h1>"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 5213,
+    "match": "EduTechAI",
+    "content": "placeholder=\"Ask EduTechAI anything... (e.g., I want to learn Python programming from zero)\","
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 5308,
+    "match": "EduTechAI",
+    "content": "|| pdoc.querySelector('input[placeholder*=\"Ask EduTechAI\"]')"
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 6148,
+    "match": "edutech",
+    "content": "email_val = uemail or \"student@edutech.ai\""
+  },
+  {
+    "file": "devzees-edutechai-server/ui.py",
+    "line": 6164,
+    "match": "edutech",
+    "content": "if uemail in [\"student@edutech.ai\", \"pro@edutech.ai\"]:"
+  },
+  {
+    "file": "devzees-edutechai-server/.streamlit/secrets.toml.example",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "# \u2551             EduTechAI \u2014 Streamlit Cloud Secrets              \u2551"
+  },
+  {
+    "file": "devzees-edutechai-server/.streamlit/secrets.toml.example",
+    "line": 32,
+    "match": "edutechai",
+    "content": "DATABASE_URL = \"sqlite+aiosqlite:///./data/edutechai.db\""
+  },
+  {
+    "file": "devzees-edutechai-server/.streamlit/secrets.toml.example",
+    "line": 33,
+    "match": "edutechAI",
+    "content": "DATABASE_SCHEMA = \"edutechAI\""
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/pyvenv.cfg",
+    "line": 6,
+    "match": "edutechai",
+    "content": "prompt = devzees-edutechai-server"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate",
+    "line": 81,
+    "match": "edutech",
+    "content": "VIRTUAL_ENV='E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv'"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate",
+    "line": 101,
+    "match": "edutechai",
+    "content": "if [ \"xdevzees-edutechai-server\" != x ] ; then"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate",
+    "line": 102,
+    "match": "edutechai",
+    "content": "VIRTUAL_ENV_PROMPT=\"devzees-edutechai-server\""
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate.bat",
+    "line": 29,
+    "match": "edutech",
+    "content": "@for %%i in (\"E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\") do @set \"VIRTUAL_ENV=%%~fi\""
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate.bat",
+    "line": 31,
+    "match": "edutechai",
+    "content": "@set \"VIRTUAL_ENV_PROMPT=devzees-edutechai-server\""
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate.csh",
+    "line": 34,
+    "match": "edutech",
+    "content": "setenv VIRTUAL_ENV 'E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv'"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate.csh",
+    "line": 41,
+    "match": "edutechai",
+    "content": "if ('devzees-edutechai-server' != \"\") then"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate.csh",
+    "line": 42,
+    "match": "edutechai",
+    "content": "setenv VIRTUAL_ENV_PROMPT 'devzees-edutechai-server'"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate.fish",
+    "line": 82,
+    "match": "edutech",
+    "content": "set -gx VIRTUAL_ENV 'E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv'"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate.fish",
+    "line": 97,
+    "match": "edutechai",
+    "content": "if test -n 'devzees-edutechai-server'"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate.fish",
+    "line": 98,
+    "match": "edutechai",
+    "content": "set -gx VIRTUAL_ENV_PROMPT 'devzees-edutechai-server'"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate.nu",
+    "line": 72,
+    "match": "edutech",
+    "content": "let virtual_env = 'E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv'"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate.nu",
+    "line": 77,
+    "match": "edutechai",
+    "content": "let virtual_env_prompt = if ('devzees-edutechai-server' | is-empty) {"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate.nu",
+    "line": 80,
+    "match": "edutechai",
+    "content": "'devzees-edutechai-server'"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate.ps1",
+    "line": 61,
+    "match": "edutechai",
+    "content": "if (\"devzees-edutechai-server\" -ne \"\") {"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate.ps1",
+    "line": 62,
+    "match": "edutechai",
+    "content": "$env:VIRTUAL_ENV_PROMPT = \"devzees-edutechai-server\""
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate.xsh",
+    "line": 39,
+    "match": "edutechai",
+    "content": "self.embedded_virtual_prompt = b\"devzees-edutechai-server\".decode(\"utf-8\")"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/activate_this.py",
+    "line": 49,
+    "match": "edutechai",
+    "content": "os.environ[\"VIRTUAL_ENV_PROMPT\"] = \"devzees-edutechai-server\" or os.path.basename(base)  # noqa: SIM222"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/alembic.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/alembic.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u000050<\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/cffi-gen-src.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/cffi-gen-src.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000I\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/chroma.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/chroma.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000:m\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/distro.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/distro.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000\ti<\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/dmypy.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0002\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/dmypy.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u00005\"\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/dotenv.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/dotenv.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000\u93dd\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/email_validator.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0003\u0002\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/email_validator.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000\u001e\u0003\u0019\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/f2py.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/f2py.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000\u000fyh\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/fastapi.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/fastapi.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u00003=`e~\u0001\u0000\u0000~\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/hf.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0002\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/hf.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u00009T2\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/httpx.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/httpx.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u00002,\u007fx\u0001\u0000\u0000x\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/huggingface-cli.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0002\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/huggingface-cli.exe",
+    "line": 253,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000\\-\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/idna.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/idna.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000?L{\u0001\u0000\u0000{\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/jsonschema.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/jsonschema.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000Z\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/mako-render.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/mako-render.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000{\u0011R{\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/markdown-it.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0002\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/markdown-it.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000|Y\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/markdown_py.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/markdown_py.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000W\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/mypy.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0002\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/mypy.exe",
+    "line": 253,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000%<\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/mypyc.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/mypyc.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u00006\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/normalizer.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0002\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/normalizer.exe",
+    "line": 253,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000d\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/numpy-config.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/numpy-config.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000\u000e\b\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/onnxruntime_test.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0002\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/onnxruntime_test.exe",
+    "line": 253,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000~\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/pisa.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/pisa.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000\u0004<\u0407\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/py.test.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u000b\u0002\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/py.test.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000l&\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/pybase64.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/pybase64.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000d)\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/pybidi.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/pybidi.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u00005rw\u0001\u0000\u0000w\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/pygmentize.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/pygmentize.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000j\u0012O\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/pyproject-build.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0005\u0002\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/pyproject-build.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000\b\u07f1'\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/pytest.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u000b\u0002\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/pytest.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000l&\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/streamlit.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/streamlit.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/stubgen.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/stubgen.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000v\u007f\u0001\u0000\u0000\u007f\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/stubtest.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/stubtest.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000\u01ad\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/svg2pdf.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/svg2pdf.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000\u037cy\u0001\u0000\u0000y\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/tiny-agents.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u000b\u0002\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/tiny-agents.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000\f\u0004\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/tqdm.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/tqdm.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000K{\u0001\u0000\u0000{\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/typer.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/typer.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000'N|\u0001\u0000\u0000|\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/uvicorn.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/uvicorn.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000\u007f\u0001\u0000\u0000\u007f\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/watchfiles.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/watchfiles.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000o\u007f\u0001\u0000\u0000\u007f\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/watchmedo.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/watchmedo.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000\t^\u000f\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/websockets.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/websockets.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000*\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/wsdump.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/wsdump.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000OM\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/xhtml2pdf.exe",
+    "line": 251,
+    "match": "edutech",
+    "content": "\u0000\u0000\u0000 \u0000\u0000\u0018\u0000\u0000\u0000H\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0001\u0000`\u0000\u0000\u001e\u0001\u0000x\u0000\u0000<\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0001\u0000\t\u0004\u0000\u0000\u0000\u0000\u0000d\u0000\u0000i\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/xhtml2pdf.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000\u0004<\u0407\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/youtube_transcript_api.exe",
+    "line": 252,
+    "match": "edutech",
+    "content": "\u0002\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0005\u0000\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u000e\u0000U\u0000V\u0000_\u0000P\u0000Y\u0000T\u0000H\u0000O\u0000N\u0000_\u0000P\u0000A\u0000T\u0000H\u0000\u000e\u0000U\u0000V\u0000_\u0000S\u0000C\u0000R\u0000I\u0000P\u0000T\u0000_\u0000D\u0000A\u0000T\u0000A\u0000\u0012\u0000U\u0000V\u0000_\u0000T\u0000R\u0000A\u0000M\u0000P\u0000O\u0000L\u0000I\u0000N\u0000E\u0000_\u0000K\u0000I\u0000N\u0000D\u0000\u0000\u0000E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exePADPK\u0003\u0004"
+  },
+  {
+    "file": "devzees-edutechai-server/.venv/Scripts/youtube_transcript_api.exe",
+    "line": 253,
+    "match": "edutech",
+    "content": "\u0000\u0000\b\u0000\u0000\u0000\u0000!\u0000{6\u0006\u0001\u0000\u0000\u0001\u0000\u0000\u000b\u0000\u0000\u0000__main__.py#!E:\\studypilotGit\\edutech-ai-based-learning-platform-dev\\devzees-edutechai-server\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "file": "devzees-edutechai-server/agents/academic_researcher.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Academic Resource Agent"
+  },
+  {
+    "file": "devzees-edutechai-server/agents/base.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Base Agent"
+  },
+  {
+    "file": "devzees-edutechai-server/agents/base.py",
+    "line": 21,
+    "match": "EduTechAI",
+    "content": "Base class for all EduTechAI agents."
+  },
+  {
+    "file": "devzees-edutechai-server/agents/orchestrator.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Orchestrator Agent (Supervisor)"
+  },
+  {
+    "file": "devzees-edutechai-server/agents/quiz_agent.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Quiz Agent"
+  },
+  {
+    "file": "devzees-edutechai-server/agents/socratic_tutor.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Socratic Tutor Agent"
+  },
+  {
+    "file": "devzees-edutechai-server/agents/synthesizer.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Synthesizer Agent"
+  },
+  {
+    "file": "devzees-edutechai-server/agents/youtube_curator.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 YouTube & Media Curator Agent"
+  },
+  {
+    "file": "devzees-edutechai-server/agents/__init__.py",
+    "line": 1,
+    "match": "EduTechAI",
+    "content": "\"\"\"EduTechAI \u2014 Agents Package.\"\"\""
+  },
+  {
+    "file": "devzees-edutechai-server/alembic/env.py",
+    "line": 36,
+    "match": "edutechAI",
+    "content": "\"\"\"Filter to ensure Alembic only inspects edutechAI schema and ignores Supabase system schemas.\"\"\""
+  },
+  {
+    "file": "devzees-edutechai-server/api-collection/EduTech-AI/opencollection.yml",
+    "line": 4,
+    "match": "EduTech",
+    "content": "name: EduTech-AI"
+  },
+  {
+    "file": "devzees-edutechai-server/api-collection/EduTech-AI/environments/edutech-ai.yml",
+    "line": 1,
+    "match": "edutech",
+    "content": "name: edutech-ai"
+  },
+  {
+    "file": "devzees-edutechai-server/app/dependencies.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 FastAPI Authentication & Authorization Security Dependencies"
+  },
+  {
+    "file": "devzees-edutechai-server/app/exceptions.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Standardised Exception Handling & API Error Format"
+  },
+  {
+    "file": "devzees-edutechai-server/app/main.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 FastAPI Application Factory"
+  },
+  {
+    "file": "devzees-edutechai-server/app/main.py",
+    "line": 29,
+    "match": "EduTechAI",
+    "content": "logger.info(\"Starting EduTechAI...\")"
+  },
+  {
+    "file": "devzees-edutechai-server/app/main.py",
+    "line": 43,
+    "match": "EduTechAI",
+    "content": "logger.info(\"EduTechAI shutdown complete.\")"
+  },
+  {
+    "file": "devzees-edutechai-server/app/main.py",
+    "line": 51,
+    "match": "EduTechAI",
+    "content": "title=\"EduTechAI\","
+  },
+  {
+    "file": "devzees-edutechai-server/app/privileges_config.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 System Privileges Configuration & Endpoint Reference"
+  },
+  {
+    "file": "devzees-edutechai-server/app/__init__.py",
+    "line": 1,
+    "match": "EduTechAI",
+    "content": "\"\"\"EduTechAI \u2014 FastAPI Application Package.\"\"\""
+  },
+  {
+    "file": "devzees-edutechai-server/app/routers/auth.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Authentication & Authorization REST Router"
+  },
+  {
+    "file": "devzees-edutechai-server/app/routers/exports.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Learning Session Export Endpoints"
+  },
+  {
+    "file": "devzees-edutechai-server/app/routers/learning.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Learning REST Endpoints"
+  },
+  {
+    "file": "devzees-edutechai-server/app/routers/quiz.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Quiz REST Endpoints"
+  },
+  {
+    "file": "devzees-edutechai-server/app/routers/roles.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Role Management REST Router"
+  },
+  {
+    "file": "devzees-edutechai-server/app/routers/subscriptions.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Subscription Management REST Router"
+  },
+  {
+    "file": "devzees-edutechai-server/app/routers/users.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 User Management REST Router"
+  },
+  {
+    "file": "devzees-edutechai-server/app/routers/websocket.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 WebSocket Streaming Endpoint"
+  },
+  {
+    "file": "devzees-edutechai-server/app/routers/__init__.py",
+    "line": 1,
+    "match": "EduTechAI",
+    "content": "\"\"\"EduTechAI \u2014 API Routers Package.\"\"\""
+  },
+  {
+    "file": "devzees-edutechai-server/models/auth_schemas.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Authentication & Authorization Pydantic Schemas (DTOs)"
+  },
+  {
+    "file": "devzees-edutechai-server/models/base_entity.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Shared Base Entity"
+  },
+  {
+    "file": "devzees-edutechai-server/models/db_models.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 SQLAlchemy ORM Models"
+  },
+  {
+    "file": "devzees-edutechai-server/models/role_schemas.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Role & Privilege Management Pydantic Schemas (DTOs)"
+  },
+  {
+    "file": "devzees-edutechai-server/models/schemas.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Pydantic Schemas"
+  },
+  {
+    "file": "devzees-edutechai-server/models/shared_memory.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 SharedMemory"
+  },
+  {
+    "file": "devzees-edutechai-server/models/subscription_schemas.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Subscription Pydantic Schemas (DTOs)"
+  },
+  {
+    "file": "devzees-edutechai-server/models/user_schemas.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 User Management Pydantic Schemas (DTOs)"
+  },
+  {
+    "file": "devzees-edutechai-server/models/__init__.py",
+    "line": 1,
+    "match": "EduTechAI",
+    "content": "\"\"\"EduTechAI \u2014 Data Models Package.\"\"\""
+  },
+  {
+    "file": "devzees-edutechai-server/scripts/scripts.txt",
+    "line": 3,
+    "match": "edutechAI",
+    "content": "DROP TABLE IF EXISTS \"edutechAI\".payment_transactions CASCADE;"
+  },
+  {
+    "file": "devzees-edutechai-server/scripts/scripts.txt",
+    "line": 4,
+    "match": "edutechAI",
+    "content": "DROP TABLE IF EXISTS \"edutechAI\".subscriptions CASCADE;"
+  },
+  {
+    "file": "devzees-edutechai-server/scripts/scripts.txt",
+    "line": 5,
+    "match": "edutechAI",
+    "content": "DROP TABLE IF EXISTS \"edutechAI\".gamification CASCADE;"
+  },
+  {
+    "file": "devzees-edutechai-server/scripts/scripts.txt",
+    "line": 6,
+    "match": "edutechAI",
+    "content": "DROP TABLE IF EXISTS \"edutechAI\".step_progress CASCADE;"
+  },
+  {
+    "file": "devzees-edutechai-server/scripts/scripts.txt",
+    "line": 7,
+    "match": "edutechAI",
+    "content": "DROP TABLE IF EXISTS \"edutechAI\".sessions CASCADE;"
+  },
+  {
+    "file": "devzees-edutechai-server/scripts/scripts.txt",
+    "line": 8,
+    "match": "edutechAI",
+    "content": "DROP TABLE IF EXISTS \"edutechAI\".user_roles CASCADE;"
+  },
+  {
+    "file": "devzees-edutechai-server/scripts/scripts.txt",
+    "line": 9,
+    "match": "edutechAI",
+    "content": "DROP TABLE IF EXISTS \"edutechAI\".role_privileges CASCADE;"
+  },
+  {
+    "file": "devzees-edutechai-server/scripts/scripts.txt",
+    "line": 10,
+    "match": "edutechAI",
+    "content": "DROP TABLE IF EXISTS \"edutechAI\".roles CASCADE;"
+  },
+  {
+    "file": "devzees-edutechai-server/scripts/scripts.txt",
+    "line": 11,
+    "match": "edutechAI",
+    "content": "DROP TABLE IF EXISTS \"edutechAI\".privileges CASCADE;"
+  },
+  {
+    "file": "devzees-edutechai-server/scripts/scripts.txt",
+    "line": 12,
+    "match": "edutechAI",
+    "content": "DROP TABLE IF EXISTS \"edutechAI\".users CASCADE;"
+  },
+  {
+    "file": "devzees-edutechai-server/scripts/scripts.txt",
+    "line": 13,
+    "match": "edutechAI",
+    "content": "DROP TABLE IF EXISTS \"edutechAI\".alembic_version CASCADE;"
+  },
+  {
+    "file": "devzees-edutechai-server/services/academic_client.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Academic Client Service"
+  },
+  {
+    "file": "devzees-edutechai-server/services/academic_client.py",
+    "line": 105,
+    "match": "edutechai",
+    "content": "params[\"mailto\"] = \"hello@edutechai.com\""
+  },
+  {
+    "file": "devzees-edutechai-server/services/academic_client.py",
+    "line": 200,
+    "match": "EduTechAI",
+    "content": "async with httpx.AsyncClient(headers={\"User-Agent\": \"EduTechAI/1.0\"}) as client:"
+  },
+  {
+    "file": "devzees-edutechai-server/services/auth_service.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 JWT Authentication & Authorization Service Layer"
+  },
+  {
+    "file": "devzees-edutechai-server/services/database.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Database Service"
+  },
+  {
+    "file": "devzees-edutechai-server/services/database.py",
+    "line": 7,
+    "match": "edutechai",
+    "content": "DATABASE_URL=postgresql+asyncpg://user:pass@localhost:5432/edutechai"
+  },
+  {
+    "file": "devzees-edutechai-server/services/export_service.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Export Service Layer"
+  },
+  {
+    "file": "devzees-edutechai-server/services/export_service.py",
+    "line": 720,
+    "match": "EduTechAI",
+    "content": "md = \"# \u26a1 EduTechAI \u2014 Learning Journey Summary\\n\\n\""
+  },
+  {
+    "file": "devzees-edutechai-server/services/export_service.py",
+    "line": 887,
+    "match": "EduTechAI",
+    "content": "md += \"*Generated by EduTechAI \u2014 Your AI-Powered Learning Companion* \u26a1\\n\""
+  },
+  {
+    "file": "devzees-edutechai-server/services/export_service.py",
+    "line": 1321,
+    "match": "EduTechAI",
+    "content": "body_html += '<p class=\"footer-note\">Generated by EduTechAI &mdash; Your AI-Powered Learning Companion</p>'"
+  },
+  {
+    "file": "devzees-edutechai-server/services/export_service.py",
+    "line": 1873,
+    "match": "EduTech",
+    "content": "<span class=\"logo-brand-accent\">EduTech</span><span class=\"logo-brand-ai\">AI</span>"
+  },
+  {
+    "file": "devzees-edutechai-server/services/export_service.py",
+    "line": 2213,
+    "match": "EduTechAI",
+    "content": "<title>{topic_esc} \u2014 EduTechAI Learning Journey</title>"
+  },
+  {
+    "file": "devzees-edutechai-server/services/export_service.py",
+    "line": 2804,
+    "match": "EduTech",
+    "content": "<span class=\"brand-logo\">\u26a1 EduTech<span class=\"brand-accent\">AI</span></span>"
+  },
+  {
+    "file": "devzees-edutechai-server/services/export_service.py",
+    "line": 2874,
+    "match": "EduTechAI",
+    "content": "<p class=\"page-footer\">Generated by EduTechAI \u2014 Your AI-Powered Learning Companion</p>"
+  },
+  {
+    "file": "devzees-edutechai-server/services/gamification.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Gamification Service"
+  },
+  {
+    "file": "devzees-edutechai-server/services/llm_client.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Provider-Agnostic LLM Client"
+  },
+  {
+    "file": "devzees-edutechai-server/services/payment_service.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Payment Service & Factory Manager"
+  },
+  {
+    "file": "devzees-edutechai-server/services/role_service.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Role Service Layer"
+  },
+  {
+    "file": "devzees-edutechai-server/services/session_manager.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Session Manager Service"
+  },
+  {
+    "file": "devzees-edutechai-server/services/subscription_service.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Subscription Service Layer"
+  },
+  {
+    "file": "devzees-edutechai-server/services/subscription_ui.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Subscription Upgrade & Billing UI Components"
+  },
+  {
+    "file": "devzees-edutechai-server/services/subscription_ui.py",
+    "line": 33,
+    "match": "EduTechAI",
+    "content": "@st.dialog(\"\u26a1 Upgrade Your EduTechAI Subscription\", width=\"medium\")"
+  },
+  {
+    "file": "devzees-edutechai-server/services/subscription_ui.py",
+    "line": 40,
+    "match": "edutech",
+    "content": "user_email = getattr(up, \"email\", \"student@edutech.ai\") if up else \"student@edutech.ai\""
+  },
+  {
+    "file": "devzees-edutechai-server/services/user_service.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 User Service Layer"
+  },
+  {
+    "file": "devzees-edutechai-server/services/vector_store.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Vector Store Service (ChromaDB)"
+  },
+  {
+    "file": "devzees-edutechai-server/services/web_search.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Web Search Grounding Service"
+  },
+  {
+    "file": "devzees-edutechai-server/services/youtube_client.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 YouTube Client Service"
+  },
+  {
+    "file": "devzees-edutechai-server/services/__init__.py",
+    "line": 1,
+    "match": "EduTechAI",
+    "content": "\"\"\"EduTechAI \u2014 Services Package.\"\"\""
+  },
+  {
+    "file": "devzees-edutechai-server/services/payment_providers/base.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Abstract Base Payment Provider Interface"
+  },
+  {
+    "file": "devzees-edutechai-server/services/payment_providers/paddle_provider.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Paddle Payment Gateway Provider Implementation"
+  },
+  {
+    "file": "devzees-edutechai-server/services/payment_providers/razorpay_provider.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Razorpay Payment Gateway Provider (Stub / Architecture Ready)"
+  },
+  {
+    "file": "devzees-edutechai-server/services/payment_providers/sandbox_provider.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Sandbox Payment Gateway Provider Implementation"
+  },
+  {
+    "file": "devzees-edutechai-server/services/payment_providers/__init__.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI Payment Providers Package"
+  },
+  {
+    "file": "devzees-edutechai-server/tests/test_auth.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Tests for JWT Authentication & Authorization APIs and Dependencies"
+  },
+  {
+    "file": "devzees-edutechai-server/tests/test_exports.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Tests for Learning Session Export (Markdown, PDF, HTML)"
+  },
+  {
+    "file": "devzees-edutechai-server/tests/test_exports.py",
+    "line": 100,
+    "match": "EduTechAI",
+    "content": "assert \"# \u26a1 EduTechAI \u2014 Learning Journey Summary\" in md"
+  },
+  {
+    "file": "devzees-edutechai-server/tests/test_exports.py",
+    "line": 130,
+    "match": "EduTechAI",
+    "content": "assert \"EduTechAI\" in html_content"
+  },
+  {
+    "file": "devzees-edutechai-server/tests/test_exports.py",
+    "line": 223,
+    "match": "EduTechAI",
+    "content": "assert \"# \u26a1 EduTechAI\" in md_res.text"
+  },
+  {
+    "file": "devzees-edutechai-server/tests/test_exports.py",
+    "line": 234,
+    "match": "EduTechAI",
+    "content": "assert \"EduTechAI\" in html_res.text"
+  },
+  {
+    "file": "devzees-edutechai-server/tests/test_payment_system.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Unit & Integration Tests for Payment Gateway System, Checkout, Coupons & Ledger"
+  },
+  {
+    "file": "devzees-edutechai-server/tests/test_roles.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Tests for Role & Privilege Management APIs"
+  },
+  {
+    "file": "devzees-edutechai-server/tests/test_sessions.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Tests for User-Linked Session Management, Paginated History, and Resume"
+  },
+  {
+    "file": "devzees-edutechai-server/tests/test_subscriptions.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Unit & Integration Tests for User Subscriptions, Role Assignments, and Privileges"
+  },
+  {
+    "file": "devzees-edutechai-server/tests/test_users.py",
+    "line": 2,
+    "match": "EduTechAI",
+    "content": "EduTechAI \u2014 Tests for User Management APIs & Exception Handling"
+  }
+]

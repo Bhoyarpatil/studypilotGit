@@ -1,0 +1,586 @@
+=== .vscode/launch.json (10 matches) ===
+  Line 8:       "program": "${workspaceFolder}/devzees-edutechai-server/main.py",
+  Line 10:       "cwd": "${workspaceFolder}/devzees-edutechai-server",
+  Line 11:       "envFile": "${workspaceFolder}/devzees-edutechai-server/.env"
+  Line 17:       "program": "${workspaceFolder}/devzees-edutechai-client/lib/main.dart",
+  Line 18:       "cwd": "${workspaceFolder}/devzees-edutechai-client",
+  Line 30:       "program": "${workspaceFolder}/devzees-edutechai-client/lib/main.dart",
+  Line 31:       "cwd": "${workspaceFolder}/devzees-edutechai-client"
+  Line 40:         "${workspaceFolder}/devzees-edutechai-server/ui.py"
+  Line 43:       "cwd": "${workspaceFolder}/devzees-edutechai-server",
+  Line 44:       "envFile": "${workspaceFolder}/devzees-edutechai-server/.env"
+
+=== .vscode/settings.json (2 matches) ===
+  Line 2:   "python.defaultInterpreterPath": "${workspaceFolder}\\devzees-edutechai-server\\.venv\\Scripts\\python.exe",
+  Line 4:     "devzees-edutechai-server"
+
+=== API-Documentation.md (3 matches) ===
+  Line 1: # EduTechAI Documentation
+  Line 13: **Currently Integrated APIs (in `devzees-edutechai-client`):**
+  Line 504: Export the learning session as an executive-grade PDF study guide with EduTechAI branding.
+
+=== README.md (16 matches) ===
+  Line 1: # 🎓 EduTechAI — AI-Based Adaptive Learning Platform
+  Line 3: An adaptive, interactive educational workspace powered by **autonomous AI agents** that collaborate in real-time to deliver personalized learning experiences. EduTechAI breaks down any topic into progressive milestone steps and uses Socratic teaching, curated YouTube videos, academic research, and gamified quizzes to guide students from curiosity to comprehension.
+  Line 46: EduTechAI is not a simple chatbot. It is a **multi-agent system** where six specialized AI agents collaborate — each with a distinct responsibility — orchestrated around a shared memory architecture. When a student enters a topic (e.g., "How does photosynthesis work?"), the system:
+  Line 84: EduTechAI uses a **supervisor–worker** agent pattern. There is **no direct agent-to-agent communication**. All agents read from and write to a central **SharedMemory** object.
+  Line 338: EduTechAI includes a full gamification layer to keep students motivated and engaged.
+  Line 405: EduTechAI integrates a comprehensive **Role-Based Access Control (RBAC)** architecture governed by 33 granular system privileges. Each subscription plan unlocks tailored features, agent capacities, and specialized export tools.
+  Line 531: EduTechAI supports **free navigation between steps** via the Milestone Step Navigation Bar at the top of the workspace.
+  Line 577: EduTechAI/
+  Line 622:     ├── edutechai.db            # SQLite database
+  Line 641:    git clone https://github.com/zees007/edutech-ai-based-learning-platform.git
+  Line 642:    cd edutech-ai-based-learning-platform
+  Line 710: edutechai
+  Line 752: EduTechAI uses a **provider-agnostic LLM client** that works with any OpenAI-compatible API. Switch providers by editing `.env` — zero code changes needed.
+  Line 785: DATABASE_URL=sqlite+aiosqlite:///./data/edutechai.db
+  Line 791: DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/edutechai
+  Line 817:   Built with ❤️ by <strong>EduTechAI</strong> — Making learning adaptive, engaging, and fun.
+
+=== TECHNICAL.md (9 matches) ===
+  Line 1: # 🏗️ EduTechAI — Deep Technical Architecture & Multi-Agent Specification
+  Line 3: This document provides comprehensive technical documentation for the EduTechAI autonomous multi-agent educational platform. It details the underlying architectural patterns, agent specifications, state management, prompt engineering frameworks, and data flows.
+  Line 62: EduTechAI implements the **Blackboard Architectural Pattern** for autonomous multi-agent coordination. In traditional agent swarms, direct agent-to-agent communication creates $O(N^2)$ network dependencies and complex message-passing topologies. 
+  Line 64: In EduTechAI:
+  Line 96: Historically, multi-agent frameworks decoupled agent outputs into fragmented structures (such as a separate `step_results: dict[int, StepResult]` map). In EduTechAI, this schema was modernized into a **single-source-of-truth model**:
+  Line 427: EduTechAI employs a fine-grained RBAC architecture defining **33 privilege constants** grouped into 6 system domains (`app/privileges_config.py`).
+  Line 557: EduTechAI integrates a multi-tier academic literature engine designed to connect students with landmark open-access preprints, peer-reviewed articles, and research insights. The architecture operates symmetrically across both the **Flutter Workspace Client** and the **FastAPI Multi-Agent Server**.
+  Line 712: - **Module:** `devzees-edutechai-server/app/routers/learning.py`
+  Line 795: EduTechAI integrates a comprehensive gamification framework motivating students through immediate positive reinforcement:
+
+=== devzees-edutechai-client/README.md (2 matches) ===
+  Line 1: # EduTechAI Client (Flutter)
+  Line 3: The official Flutter client for the EduTechAI platform. This application serves as the primary interface for users to access AI-powered educational tools.
+
+=== devzees-edutechai-client/android/app/build.gradle.kts (2 matches) ===
+  Line 8:     namespace = "com.example.devzees_edutechai_client"
+  Line 19:         applicationId = "com.example.devzees_edutechai_client"
+
+=== devzees-edutechai-client/android/app/src/main/AndroidManifest.xml (1 matches) ===
+  Line 5:         android:label="devzees_edutechai_client"
+
+=== devzees-edutechai-client/android/app/src/main/kotlin/com/example/devzees_edutechai_client/MainActivity.kt (1 matches) ===
+  Line 1: package com.example.devzees_edutechai_client
+
+=== devzees-edutechai-client/ios/Runner.xcodeproj/project.pbxproj (6 matches) ===
+  Line 385: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient;
+  Line 401: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;
+  Line 418: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;
+  Line 433: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;
+  Line 564: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient;
+  Line 586: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient;
+
+=== devzees-edutechai-client/ios/Runner/Info.plist (2 matches) ===
+  Line 10: 	<string>Devzees Edutechai Client</string>
+  Line 18: 	<string>devzees_edutechai_client</string>
+
+=== devzees-edutechai-client/lib/core/router/app_router.dart (4 matches) ===
+  Line 2: import 'package:devzees_edutechai_client/presentation/pages/home/home_page.dart';
+  Line 3: import 'package:devzees_edutechai_client/presentation/pages/auth/auth_page.dart';
+  Line 4: import 'package:devzees_edutechai_client/presentation/pages/learning/learning_page.dart';
+  Line 5: import 'package:devzees_edutechai_client/presentation/pages/admin/admin_page.dart';
+
+=== devzees-edutechai-client/lib/core/theme/text_styles.dart (1 matches) ===
+  Line 3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+
+=== devzees-edutechai-client/lib/main.dart (4 matches) ===
+  Line 3: import 'package:devzees_edutechai_client/core/theme/app_theme.dart';
+  Line 4: import 'package:devzees_edutechai_client/core/router/app_router.dart';
+  Line 6: import 'package:devzees_edutechai_client/core/services/api_client.dart';
+  Line 25:       title: 'EduTech AI',
+
+=== devzees-edutechai-client/lib/presentation/pages/admin/admin_page.dart (5 matches) ===
+  Line 3: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+  Line 4: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 5: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+  Line 6: import 'package:devzees_edutechai_client/presentation/widgets/glow_background.dart';
+  Line 158:                             '🛡️ EduTechAI Admin Console',
+
+=== devzees-edutechai-client/lib/presentation/pages/auth/auth_page.dart (3 matches) ===
+  Line 2: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 3: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+  Line 9: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+
+=== devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_canvas.dart (3 matches) ===
+  Line 2: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 3: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+  Line 118:                           '⚡ EduTech AI — Providing Access Flowchart',
+
+=== devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_intro_header.dart (4 matches) ===
+  Line 2: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 3: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+  Line 4: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+  Line 53:             "EduTech AI is an autonomous, multi-agent academic ecosystem. Log in or create a new student account to instantiate your personal supervisor-worker agent swarm.",
+
+=== devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_top_navbar.dart (4 matches) ===
+  Line 3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 4: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+  Line 5: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+  Line 33:                 'EduTech',
+
+=== devzees-edutechai-client/lib/presentation/pages/home/home_page.dart (3 matches) ===
+  Line 3: import 'package:devzees_edutechai_client/presentation/widgets/glow_background.dart';
+  Line 4: import 'package:devzees_edutechai_client/presentation/widgets/n8n_canvas.dart';
+  Line 5: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+
+=== devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart (8 matches) ===
+  Line 2: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+  Line 3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 4: import 'package:devzees_edutechai_client/presentation/widgets/glass_card.dart';
+  Line 5: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+  Line 6: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+  Line 17:         GradientText('About EduTech AI', style: AppTextStyles.h2),
+  Line 71:                       'Traditional online learning often relies on passive video watching and static, one-size-fits-all quizzes. EduTech AI was built to pioneer a new paradigm: Interactive Multi-Agent Learning.\n\nWe combine autonomous LLM supervisor orchestrators with specialized worker agents that act as your personal 24/7 tutor—breaking down complex subjects into bite-sized milestones and testing your understanding with Socratic questioning.',
+  Line 91:                       'Built on top of a state-persisted supervisor-worker architecture, EduTech AI connects directly to leading academic databases (arXiv, OpenAlex, Semantic Scholar) and curated video timestamps.\n\nWhether you are a high school student grasping basic physics or a researcher analyzing machine learning papers, our system adapts to your cognitive level in real time.',
+
+=== devzees-edutechai-client/lib/presentation/pages/home/widgets/agents_section.dart (5 matches) ===
+  Line 2: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+  Line 3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 4: import 'package:devzees_edutechai_client/presentation/widgets/glass_card.dart';
+  Line 5: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+  Line 6: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+
+=== devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart (9 matches) ===
+  Line 2: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+  Line 3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 4: import 'package:devzees_edutechai_client/presentation/widgets/glass_card.dart';
+  Line 5: import 'package:devzees_edutechai_client/presentation/widgets/gradient_button.dart';
+  Line 6: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+  Line 7: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+  Line 31:                 'Join thousands of students and professionals mastering complex topics faster with EduTech AI.',
+  Line 62:                   const Text('EduTech AI', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18)),
+  Line 64:                   Text('© 2024 EduTech AI. Empowering cognitive research through education.', style: AppTextStyles.body2.copyWith(fontSize: 12)),
+
+=== devzees-edutechai-client/lib/presentation/pages/home/widgets/features_section.dart (6 matches) ===
+  Line 2: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+  Line 3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 4: import 'package:devzees_edutechai_client/presentation/widgets/glass_card.dart';
+  Line 5: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+  Line 6: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+  Line 18:         GradientText('Why EduTech AI?', style: AppTextStyles.h2),
+
+=== devzees-edutechai-client/lib/presentation/pages/home/widgets/hero_section.dart (4 matches) ===
+  Line 2: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+  Line 3: import 'package:devzees_edutechai_client/presentation/widgets/gradient_button.dart';
+  Line 4: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+  Line 5: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+
+=== devzees-edutechai-client/lib/presentation/pages/home/widgets/home_navbar.dart (6 matches) ===
+  Line 3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 4: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+  Line 5: import 'package:devzees_edutechai_client/presentation/widgets/gradient_button.dart';
+  Line 6: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+  Line 7: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+  Line 49:                       'EduTech',
+
+=== devzees-edutechai-client/lib/presentation/pages/home/widgets/pricing_section.dart (6 matches) ===
+  Line 2: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+  Line 3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 4: import 'package:devzees_edutechai_client/presentation/widgets/glass_card.dart';
+  Line 5: import 'package:devzees_edutechai_client/presentation/widgets/gradient_button.dart';
+  Line 6: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+  Line 7: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+
+=== devzees-edutechai-client/lib/presentation/pages/learning/learning_page.dart (6 matches) ===
+  Line 3: import 'package:devzees_edutechai_client/presentation/widgets/glow_background.dart';
+  Line 4: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+  Line 5: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 6: import 'package:devzees_edutechai_client/core/providers/learning_provider.dart';
+  Line 7: import 'package:devzees_edutechai_client/core/providers/gamification_provider.dart';
+  Line 13: import 'package:devzees_edutechai_client/core/providers/active_session_provider.dart';
+
+=== devzees-edutechai-client/lib/presentation/pages/learning/widgets/export/export_session_modal.dart (1 matches) ===
+  Line 482:                               'Official executive study report with EduTechAI logo, quiz tables, and curated sources.',
+
+=== devzees-edutechai-client/lib/presentation/pages/learning/widgets/gamification/journey_complete_celebration.dart (5 matches) ===
+  Line 4: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 5: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+  Line 6: import 'package:devzees_edutechai_client/core/providers/gamification_provider.dart';
+  Line 7: import 'package:devzees_edutechai_client/core/services/export_service.dart';
+  Line 8: import 'package:devzees_edutechai_client/core/services/export_helper.dart';
+
+=== devzees-edutechai-client/lib/presentation/pages/learning/widgets/main_content/journey_prompt_card.dart (1 matches) ===
+  Line 326:         hintText: 'Ask EduTechAI anything... (e.g., I want to learn Python programming from zero)',
+
+=== devzees-edutechai-client/lib/presentation/pages/learning/widgets/main_content/learning_main_content.dart (1 matches) ===
+  Line 146:                                   'EduTechAI ',
+
+=== devzees-edutechai-client/lib/presentation/pages/learning/widgets/sidebar/sidebar_header.dart (1 matches) ===
+  Line 39:                   'EduTech',
+
+=== devzees-edutechai-client/lib/presentation/pages/learning/widgets/workspace/knowledge_check_quiz.dart (1 matches) ===
+  Line 50: /// Redesigned Knowledge Check Quiz matching the EduTech AI dark glassmorphic theme.
+
+=== devzees-edutechai-client/lib/presentation/widgets/app_gradient_spinner.dart (1 matches) ===
+  Line 6: /// A sleek, high-fidelity spinner with the EduTech AI app theme gradient
+
+=== devzees-edutechai-client/lib/presentation/widgets/gradient_button.dart (2 matches) ===
+  Line 2: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 3: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+
+=== devzees-edutechai-client/lib/presentation/widgets/gradient_text.dart (1 matches) ===
+  Line 2: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+
+=== devzees-edutechai-client/lib/presentation/widgets/n8n_canvas.dart (2 matches) ===
+  Line 2: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 125:               '⚡ EDUTECH AI — AUTONOMOUS MULTI-AGENT FLOW',
+
+=== devzees-edutechai-client/linux/CMakeLists.txt (2 matches) ===
+  Line 7: set(BINARY_NAME "devzees_edutechai_client")
+  Line 10: set(APPLICATION_ID "com.example.devzees_edutechai_client")
+
+=== devzees-edutechai-client/linux/runner/my_application.cc (2 matches) ===
+  Line 48:     gtk_header_bar_set_title(header_bar, "devzees_edutechai_client");
+  Line 52:     gtk_window_set_title(window, "devzees_edutechai_client");
+
+=== devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj (9 matches) ===
+  Line 68: 		33CC10ED2044A3C60003C045 /* devzees_edutechai_client.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "devzees_edutechai_client.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+  Line 137: 				33CC10ED2044A3C60003C045 /* devzees_edutechai_client.app */,
+  Line 227: 			productReference = 33CC10ED2044A3C60003C045 /* devzees_edutechai_client.app */;
+  Line 398: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;
+  Line 401: 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/devzees_edutechai_client.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/devzees_edutechai_client";
+  Line 412: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;
+  Line 415: 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/devzees_edutechai_client.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/devzees_edutechai_client";
+  Line 426: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;
+  Line 429: 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/devzees_edutechai_client.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/devzees_edutechai_client";
+
+=== devzees-edutechai-client/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme (5 matches) ===
+  Line 18:                      BuildableName = "devzees_edutechai_client.app"
+  Line 36:                BuildableName = "devzees_edutechai_client.app"
+  Line 52:             BuildableName = "devzees_edutechai_client.app"
+  Line 87:             BuildableName = "devzees_edutechai_client.app"
+  Line 104:             BuildableName = "devzees_edutechai_client.app"
+
+=== devzees-edutechai-client/macos/Runner/Configs/AppInfo.xcconfig (2 matches) ===
+  Line 8: PRODUCT_NAME = devzees_edutechai_client
+  Line 11: PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient
+
+=== devzees-edutechai-client/pubspec.yaml (1 matches) ===
+  Line 1: name: devzees_edutechai_client
+
+=== devzees-edutechai-client/test/markdown_preview_test.dart (4 matches) ===
+  Line 5: import 'package:devzees_edutechai_client/presentation/pages/learning/widgets/export/markdown_preview_dialog.dart';
+  Line 6: import 'package:devzees_edutechai_client/presentation/pages/learning/widgets/workspace/mermaid_web_view.dart';
+  Line 7: import 'package:devzees_edutechai_client/presentation/pages/learning/widgets/workspace/keep_alive_wrapper.dart';
+  Line 69: # ⚡ EduTechAI — Learning Journey Summary
+
+=== devzees-edutechai-client/test/mobile_step_header_test.dart (5 matches) ===
+  Line 3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+  Line 4: import 'package:devzees_edutechai_client/data/models/learning/milestone_step.dart';
+  Line 5: import 'package:devzees_edutechai_client/presentation/pages/learning/widgets/main_content/neural_inference_loader.dart';
+  Line 6: import 'package:devzees_edutechai_client/presentation/pages/learning/widgets/workspace/milestone_roadmap_stepper.dart';
+  Line 7: import 'package:devzees_edutechai_client/presentation/widgets/animated_tutor_icon.dart';
+
+=== devzees-edutechai-client/web/index.html (2 matches) ===
+  Line 26:   <meta name="apple-mobile-web-app-title" content="devzees_edutechai_client">
+  Line 32:   <title>devzees_edutechai_client</title>
+
+=== devzees-edutechai-client/web/manifest.json (2 matches) ===
+  Line 2:     "name": "devzees_edutechai_client",
+  Line 3:     "short_name": "devzees_edutechai_client",
+
+=== devzees-edutechai-client/windows/CMakeLists.txt (2 matches) ===
+  Line 3: project(devzees_edutechai_client LANGUAGES CXX)
+  Line 7: set(BINARY_NAME "devzees_edutechai_client")
+
+=== devzees-edutechai-client/windows/runner/Runner.rc (4 matches) ===
+  Line 93:             VALUE "FileDescription", "devzees_edutechai_client" "\0"
+  Line 95:             VALUE "InternalName", "devzees_edutechai_client" "\0"
+  Line 97:             VALUE "OriginalFilename", "devzees_edutechai_client.exe" "\0"
+  Line 98:             VALUE "ProductName", "devzees_edutechai_client" "\0"
+
+=== devzees-edutechai-client/windows/runner/main.cpp (1 matches) ===
+  Line 30:   if (!window.Create(L"devzees_edutechai_client", origin, size)) {
+
+=== devzees-edutechai-server/.streamlit/secrets.toml.example (3 matches) ===
+  Line 2: # ║             EduTechAI — Streamlit Cloud Secrets              ║
+  Line 32: DATABASE_URL = "sqlite+aiosqlite:///./data/edutechai.db"
+  Line 33: DATABASE_SCHEMA = "edutechAI"
+
+=== devzees-edutechai-server/admin_ui.py (3 matches) ===
+  Line 2: EduTechAI — Interactive Admin Panel (Streamlit Frontend)
+  Line 112:         st.markdown('<div class="admin-header">🛡️ EduTechAI Admin Console</div>', unsafe_allow_html=True)
+  Line 414:         page_title="EduTechAI — Admin Portal",
+
+=== devzees-edutechai-server/agents/__init__.py (1 matches) ===
+  Line 1: """EduTechAI — Agents Package."""
+
+=== devzees-edutechai-server/agents/academic_researcher.py (1 matches) ===
+  Line 2: EduTechAI — Academic Resource Agent
+
+=== devzees-edutechai-server/agents/base.py (2 matches) ===
+  Line 2: EduTechAI — Base Agent
+  Line 21:     Base class for all EduTechAI agents.
+
+=== devzees-edutechai-server/agents/orchestrator.py (1 matches) ===
+  Line 2: EduTechAI — Orchestrator Agent (Supervisor)
+
+=== devzees-edutechai-server/agents/quiz_agent.py (1 matches) ===
+  Line 2: EduTechAI — Quiz Agent
+
+=== devzees-edutechai-server/agents/socratic_tutor.py (1 matches) ===
+  Line 2: EduTechAI — Socratic Tutor Agent
+
+=== devzees-edutechai-server/agents/synthesizer.py (1 matches) ===
+  Line 2: EduTechAI — Synthesizer Agent
+
+=== devzees-edutechai-server/agents/youtube_curator.py (1 matches) ===
+  Line 2: EduTechAI — YouTube & Media Curator Agent
+
+=== devzees-edutechai-server/alembic/env.py (1 matches) ===
+  Line 36:     """Filter to ensure Alembic only inspects edutechAI schema and ignores Supabase system schemas."""
+
+=== devzees-edutechai-server/api-collection/EduTech-AI/environments/edutech-ai.yml (1 matches) ===
+  Line 1: name: edutech-ai
+
+=== devzees-edutechai-server/api-collection/EduTech-AI/opencollection.yml (1 matches) ===
+  Line 4:   name: EduTech-AI
+
+=== devzees-edutechai-server/app/__init__.py (1 matches) ===
+  Line 1: """EduTechAI — FastAPI Application Package."""
+
+=== devzees-edutechai-server/app/dependencies.py (1 matches) ===
+  Line 2: EduTechAI — FastAPI Authentication & Authorization Security Dependencies
+
+=== devzees-edutechai-server/app/exceptions.py (1 matches) ===
+  Line 2: EduTechAI — Standardised Exception Handling & API Error Format
+
+=== devzees-edutechai-server/app/main.py (4 matches) ===
+  Line 2: EduTechAI — FastAPI Application Factory
+  Line 29:     logger.info("Starting EduTechAI...")
+  Line 43:     logger.info("EduTechAI shutdown complete.")
+  Line 51:         title="EduTechAI",
+
+=== devzees-edutechai-server/app/privileges_config.py (1 matches) ===
+  Line 2: EduTechAI — System Privileges Configuration & Endpoint Reference
+
+=== devzees-edutechai-server/app/routers/__init__.py (1 matches) ===
+  Line 1: """EduTechAI — API Routers Package."""
+
+=== devzees-edutechai-server/app/routers/auth.py (1 matches) ===
+  Line 2: EduTechAI — Authentication & Authorization REST Router
+
+=== devzees-edutechai-server/app/routers/exports.py (1 matches) ===
+  Line 2: EduTechAI — Learning Session Export Endpoints
+
+=== devzees-edutechai-server/app/routers/learning.py (1 matches) ===
+  Line 2: EduTechAI — Learning REST Endpoints
+
+=== devzees-edutechai-server/app/routers/quiz.py (1 matches) ===
+  Line 2: EduTechAI — Quiz REST Endpoints
+
+=== devzees-edutechai-server/app/routers/roles.py (1 matches) ===
+  Line 2: EduTechAI — Role Management REST Router
+
+=== devzees-edutechai-server/app/routers/subscriptions.py (1 matches) ===
+  Line 2: EduTechAI — Subscription Management REST Router
+
+=== devzees-edutechai-server/app/routers/users.py (1 matches) ===
+  Line 2: EduTechAI — User Management REST Router
+
+=== devzees-edutechai-server/app/routers/websocket.py (1 matches) ===
+  Line 2: EduTechAI — WebSocket Streaming Endpoint
+
+=== devzees-edutechai-server/config.py (3 matches) ===
+  Line 2: EduTechAI — Application Configuration
+  Line 110:     database_url: str = "sqlite+aiosqlite:///./data/edutechai.db"
+  Line 111:     database_schema: str = "edutechAI"
+
+=== devzees-edutechai-server/home_ui.py (14 matches) ===
+  Line 3: EduTechAI — Glassy AI-Driven Landing Page (n8n.io Inspired)
+  Line 97:     #MainMenu, .stDeployButton, [data-testid="stToolbarActions"], [data-testid="stDecoration"], [data-testid="stStatusWidget"], footer, #edutech-sidebar-master-toggle, [data-testid="stHeaderActionElements"], a[aria-label="Link to heading"] {
+  Line 1202:     /* ── Agent Cards — Glassmorphism Gradient Theme (Matching Why EduTech AI?) ─── */
+  Line 3146:         st.markdown('<div class="et-logo">⚡ <span class="accent">EduTech</span> <span class="badge-ai">AI</span></div>', unsafe_allow_html=True)
+  Line 3200: <span>⚡ EduTech AI — Autonomous Multi-Agent Flow</span>
+  Line 3298:     st.markdown('<div class="section-title"><span class="gradient-text">Why EduTech AI?</span></div>', unsafe_allow_html=True)
+  Line 3366:     st.markdown('<div class="section-title"><span class="gradient-text">About EduTech AI</span></div>', unsafe_allow_html=True)
+  Line 3390:                     EduTech AI was built to pioneer a new paradigm: <b>Interactive Multi-Agent Learning</b>.
+  Line 3399:                     Built on top of a state-persisted supervisor-worker architecture, EduTech AI connects directly to leading academic databases (arXiv, OpenAlex, Semantic Scholar) and curated video timestamps.
+  Line 3493:             <p>Join thousands of students and professionals mastering complex topics faster with EduTech AI.</p>
+  Line 3512:             <div class="et-footer-left"><span>EduTech AI</span><br/>© 2024 EduTech AI. Empowering cognitive research through education.</div>
+  Line 3554:         st.markdown('<div class="et-logo-simple">⚡ <span class="accent">EduTech</span> <span class="badge-ai">AI</span></div>', unsafe_allow_html=True)
+  Line 3597:             <p class="auth-subtitle">EduTech AI is an autonomous, multi-agent academic ecosystem. Log in or create a new student account to instantiate your personal supervisor-worker agent swarm.</p>
+  Line 3618: <span>⚡ EduTech AI — Providing Access Flowchart</span>
+
+=== devzees-edutechai-server/main.py (2 matches) ===
+  Line 2: EduTechAI — Entry Point
+  Line 16:     """Start the EduTechAI server."""
+
+=== devzees-edutechai-server/models/__init__.py (1 matches) ===
+  Line 1: """EduTechAI — Data Models Package."""
+
+=== devzees-edutechai-server/models/auth_schemas.py (1 matches) ===
+  Line 2: EduTechAI — Authentication & Authorization Pydantic Schemas (DTOs)
+
+=== devzees-edutechai-server/models/base_entity.py (1 matches) ===
+  Line 2: EduTechAI — Shared Base Entity
+
+=== devzees-edutechai-server/models/db_models.py (1 matches) ===
+  Line 2: EduTechAI — SQLAlchemy ORM Models
+
+=== devzees-edutechai-server/models/role_schemas.py (1 matches) ===
+  Line 2: EduTechAI — Role & Privilege Management Pydantic Schemas (DTOs)
+
+=== devzees-edutechai-server/models/schemas.py (1 matches) ===
+  Line 2: EduTechAI — Pydantic Schemas
+
+=== devzees-edutechai-server/models/shared_memory.py (1 matches) ===
+  Line 2: EduTechAI — SharedMemory
+
+=== devzees-edutechai-server/models/subscription_schemas.py (1 matches) ===
+  Line 2: EduTechAI — Subscription Pydantic Schemas (DTOs)
+
+=== devzees-edutechai-server/models/user_schemas.py (1 matches) ===
+  Line 2: EduTechAI — User Management Pydantic Schemas (DTOs)
+
+=== devzees-edutechai-server/pyproject.toml (2 matches) ===
+  Line 2: name = "edutechai"
+  Line 48: edutechai = "main:main"
+
+=== devzees-edutechai-server/requirements.txt (1 matches) ===
+  Line 2: # ║                  EduTechAI Dependencies                     ║
+
+=== devzees-edutechai-server/scripts/scripts.txt (11 matches) ===
+  Line 3: DROP TABLE IF EXISTS "edutechAI".payment_transactions CASCADE;
+  Line 4: DROP TABLE IF EXISTS "edutechAI".subscriptions CASCADE;
+  Line 5: DROP TABLE IF EXISTS "edutechAI".gamification CASCADE;
+  Line 6: DROP TABLE IF EXISTS "edutechAI".step_progress CASCADE;
+  Line 7: DROP TABLE IF EXISTS "edutechAI".sessions CASCADE;
+  Line 8: DROP TABLE IF EXISTS "edutechAI".user_roles CASCADE;
+  Line 9: DROP TABLE IF EXISTS "edutechAI".role_privileges CASCADE;
+  Line 10: DROP TABLE IF EXISTS "edutechAI".roles CASCADE;
+  Line 11: DROP TABLE IF EXISTS "edutechAI".privileges CASCADE;
+  Line 12: DROP TABLE IF EXISTS "edutechAI".users CASCADE;
+  Line 13: DROP TABLE IF EXISTS "edutechAI".alembic_version CASCADE;
+
+=== devzees-edutechai-server/services/__init__.py (1 matches) ===
+  Line 1: """EduTechAI — Services Package."""
+
+=== devzees-edutechai-server/services/academic_client.py (3 matches) ===
+  Line 2: EduTechAI — Academic Client Service
+  Line 105:             params["mailto"] = "hello@edutechai.com"
+  Line 200:         async with httpx.AsyncClient(headers={"User-Agent": "EduTechAI/1.0"}) as client:
+
+=== devzees-edutechai-server/services/auth_service.py (1 matches) ===
+  Line 2: EduTechAI — JWT Authentication & Authorization Service Layer
+
+=== devzees-edutechai-server/services/database.py (2 matches) ===
+  Line 2: EduTechAI — Database Service
+  Line 7:     DATABASE_URL=postgresql+asyncpg://user:pass@localhost:5432/edutechai
+
+=== devzees-edutechai-server/services/export_service.py (8 matches) ===
+  Line 2: EduTechAI — Export Service Layer
+  Line 720:     md = "# ⚡ EduTechAI — Learning Journey Summary\n\n"
+  Line 887:     md += "*Generated by EduTechAI — Your AI-Powered Learning Companion* ⚡\n"
+  Line 1321:     body_html += '<p class="footer-note">Generated by EduTechAI &mdash; Your AI-Powered Learning Companion</p>'
+  Line 1873:                         <span class="logo-brand-accent">EduTech</span><span class="logo-brand-ai">AI</span>
+  Line 2213:     <title>{topic_esc} — EduTechAI Learning Journey</title>
+  Line 2804:             <span class="brand-logo">⚡ EduTech<span class="brand-accent">AI</span></span>
+  Line 2874:         <p class="page-footer">Generated by EduTechAI — Your AI-Powered Learning Companion</p>
+
+=== devzees-edutechai-server/services/gamification.py (1 matches) ===
+  Line 2: EduTechAI — Gamification Service
+
+=== devzees-edutechai-server/services/llm_client.py (1 matches) ===
+  Line 2: EduTechAI — Provider-Agnostic LLM Client
+
+=== devzees-edutechai-server/services/payment_providers/__init__.py (1 matches) ===
+  Line 2: EduTechAI Payment Providers Package
+
+=== devzees-edutechai-server/services/payment_providers/base.py (1 matches) ===
+  Line 2: EduTechAI — Abstract Base Payment Provider Interface
+
+=== devzees-edutechai-server/services/payment_providers/paddle_provider.py (1 matches) ===
+  Line 2: EduTechAI — Paddle Payment Gateway Provider Implementation
+
+=== devzees-edutechai-server/services/payment_providers/razorpay_provider.py (1 matches) ===
+  Line 2: EduTechAI — Razorpay Payment Gateway Provider (Stub / Architecture Ready)
+
+=== devzees-edutechai-server/services/payment_providers/sandbox_provider.py (1 matches) ===
+  Line 2: EduTechAI — Sandbox Payment Gateway Provider Implementation
+
+=== devzees-edutechai-server/services/payment_service.py (2 matches) ===
+  Line 2: EduTechAI — Payment Service & Factory Manager
+  Line 35:     "EDUTECH100": 100.0, # 100% Off VIP
+
+=== devzees-edutechai-server/services/role_service.py (1 matches) ===
+  Line 2: EduTechAI — Role Service Layer
+
+=== devzees-edutechai-server/services/session_manager.py (1 matches) ===
+  Line 2: EduTechAI — Session Manager Service
+
+=== devzees-edutechai-server/services/subscription_service.py (1 matches) ===
+  Line 2: EduTechAI — Subscription Service Layer
+
+=== devzees-edutechai-server/services/subscription_ui.py (3 matches) ===
+  Line 2: EduTechAI — Subscription Upgrade & Billing UI Components
+  Line 33: @st.dialog("⚡ Upgrade Your EduTechAI Subscription", width="medium")
+  Line 40:     user_email = getattr(up, "email", "student@edutech.ai") if up else "student@edutech.ai"
+
+=== devzees-edutechai-server/services/user_service.py (1 matches) ===
+  Line 2: EduTechAI — User Service Layer
+
+=== devzees-edutechai-server/services/vector_store.py (1 matches) ===
+  Line 2: EduTechAI — Vector Store Service (ChromaDB)
+
+=== devzees-edutechai-server/services/web_search.py (1 matches) ===
+  Line 2: EduTechAI — Web Search Grounding Service
+
+=== devzees-edutechai-server/services/youtube_client.py (1 matches) ===
+  Line 2: EduTechAI — YouTube Client Service
+
+=== devzees-edutechai-server/tests/test_auth.py (1 matches) ===
+  Line 2: EduTechAI — Tests for JWT Authentication & Authorization APIs and Dependencies
+
+=== devzees-edutechai-server/tests/test_exports.py (5 matches) ===
+  Line 2: EduTechAI — Tests for Learning Session Export (Markdown, PDF, HTML)
+  Line 100:     assert "# ⚡ EduTechAI — Learning Journey Summary" in md
+  Line 130:     assert "EduTechAI" in html_content
+  Line 223:         assert "# ⚡ EduTechAI" in md_res.text
+  Line 234:         assert "EduTechAI" in html_res.text
+
+=== devzees-edutechai-server/tests/test_payment_system.py (1 matches) ===
+  Line 2: EduTechAI — Unit & Integration Tests for Payment Gateway System, Checkout, Coupons & Ledger
+
+=== devzees-edutechai-server/tests/test_roles.py (1 matches) ===
+  Line 2: EduTechAI — Tests for Role & Privilege Management APIs
+
+=== devzees-edutechai-server/tests/test_sessions.py (1 matches) ===
+  Line 2: EduTechAI — Tests for User-Linked Session Management, Paginated History, and Resume
+
+=== devzees-edutechai-server/tests/test_subscriptions.py (1 matches) ===
+  Line 2: EduTechAI — Unit & Integration Tests for User Subscriptions, Role Assignments, and Privileges
+
+=== devzees-edutechai-server/tests/test_users.py (1 matches) ===
+  Line 2: EduTechAI — Tests for User Management APIs & Exception Handling
+
+=== devzees-edutechai-server/ui.py (28 matches) ===
+  Line 2: EduTechAI — Interactive Learning Workspace (Streamlit Frontend)
+  Line 32:     page_title="EduTechAI — Learning Workspace",
+  Line 2450:     #edutech-collapsed-mini-rail {
+  Line 2924:         #edutech-collapsed-mini-rail {
+  Line 2940:         #edutech-collapsed-mini-rail .mr-item:not(#mr-btn-expand) {
+  Line 2943:         #edutech-collapsed-mini-rail .mr-item#mr-btn-expand {
+  Line 3948:                 var topAnchor = doc.querySelector('#edutech-top-page-anchor')
+  Line 4455:     st.markdown('<div id="edutech-top-page-anchor"></div>', unsafe_allow_html=True)
+  Line 4567:                     const collapseTarget = e.target && e.target.closest ? e.target.closest('#edutech-sb-collapse-btn, .sidebar-top-collapse-btn') : null;
+  Line 4578:                     const histTarget = e.target && e.target.closest ? e.target.closest('#edutech-hist-collapse-header') : null;
+  Line 4597:                             const isSearchOrInput = Boolean(e.target.closest('input, textarea, [data-baseweb="select"], [data-baseweb="menu"], #edutech-hist-collapse-header, div[class*="st-key-sb_hist_hidden_toggle_btn"], div[data-testid="stPopover"], div[class*="st-key-sb_flt_"], div[class*="st-key-sb_load_more_btn"], div[class*="st-key-sb_del_"]'));
+  Line 4600:                             if (isActionButton && !isSearchOrInput && !win._edutechMobileCollapseDebounce) {
+  Line 4601:                                 win._edutechMobileCollapseDebounce = true;
+  Line 4607:                                     win._edutechMobileCollapseDebounce = false;
+  Line 4627:                 const oldToggle = doc.getElementById('edutech-sidebar-master-toggle');
+  Line 4633:                 let miniRail = doc.getElementById('edutech-collapsed-mini-rail');
+  Line 4636:                     miniRail.id = 'edutech-collapsed-mini-rail';
+  Line 4711:                     const mr = doc.getElementById('edutech-collapsed-mini-rail');
+  Line 4718:                 if (!win._edutechRailTracking) {
+  Line 4719:                     win._edutechRailTracking = true;
+  Line 4744:                         ⚡ <span class="accent">EduTech</span> <span class="badge-ai">AI</span>
+  Line 4747:                 <button id="edutech-sb-collapse-btn" class="sidebar-top-collapse-btn" title="Collapse sidebar" type="button">
+  Line 4788:             <div id="edutech-hist-collapse-header" class="sidebar-section-title clickable-hist-header" title="Toggle Learning History">
+  Line 5060:                 <h1>EduTechAI <span class="gradient-text">Learning Workspace</span></h1>
+  Line 5213:                         placeholder="Ask EduTechAI anything... (e.g., I want to learn Python programming from zero)",
+  Line 5308:                                    || pdoc.querySelector('input[placeholder*="Ask EduTechAI"]') 
+  Line 6148:                     email_val = uemail or "student@edutech.ai"
+  Line 6164:                     if uemail in ["student@edutech.ai", "pro@edutech.ai"]:
+

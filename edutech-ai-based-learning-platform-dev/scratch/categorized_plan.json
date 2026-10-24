@@ -1,0 +1,2058 @@
+{
+  "visible_ui": [
+    [
+      "devzees-edutechai-client/lib/main.dart",
+      25,
+      "      title: 'EduTech AI',",
+      "MaterialApp window/tab title"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/admin/admin_page.dart",
+      158,
+      "                            '\ud83d\udee1\ufe0f EduTechAI Admin Console',",
+      "Admin Console header Text"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_canvas.dart",
+      118,
+      "                          '\u26a1 EduTech AI \u2014 Providing Access Flowchart',",
+      "Auth canvas flow title Text"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_intro_header.dart",
+      53,
+      "            \"EduTech AI is an autonomous, multi-agent academic ecosystem. Log in or create a new student account to instantiate your personal supervisor-worker agent swarm.\",",
+      "Auth subtitle paragraph Text"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_top_navbar.dart",
+      33,
+      "                'EduTech',",
+      "Auth navbar brand logo GradientText"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart",
+      17,
+      "        GradientText('About EduTech AI', style: AppTextStyles.h2),",
+      "About section heading & descriptive paragraphs"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart",
+      71,
+      "                      'Traditional online learning often relies on passive video watching and static, one-size-fits-all quizzes. EduTech AI was built to pioneer a new paradigm: Interactive Multi-Agent Learning.\\n\\nWe combine autonomous LLM supervisor orchestrators with specialized worker agents that act as your personal 24/7 tutor\u2014breaking down complex subjects into bite-sized milestones and testing your understanding with Socratic questioning.',",
+      "About section heading & descriptive paragraphs"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart",
+      91,
+      "                      'Built on top of a state-persisted supervisor-worker architecture, EduTech AI connects directly to leading academic databases (arXiv, OpenAlex, Semantic Scholar) and curated video timestamps.\\n\\nWhether you are a high school student grasping basic physics or a researcher analyzing machine learning papers, our system adapts to your cognitive level in real time.',",
+      "About section heading & descriptive paragraphs"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart",
+      31,
+      "                'Join thousands of students and professionals mastering complex topics faster with EduTech AI.',",
+      "Footer CTA text, brand text, copyright notice"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart",
+      62,
+      "                  const Text('EduTech AI', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18)),",
+      "Footer CTA text, brand text, copyright notice"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart",
+      64,
+      "                  Text('\u00a9 2024 EduTech AI. Empowering cognitive research through education.', style: AppTextStyles.body2.copyWith(fontSize: 12)),",
+      "Footer CTA text, brand text, copyright notice"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/features_section.dart",
+      18,
+      "        GradientText('Why EduTech AI?', style: AppTextStyles.h2),",
+      "Why section heading GradientText"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/home_navbar.dart",
+      49,
+      "                      'EduTech',",
+      "Home navbar brand logo GradientText"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/widgets/export/export_session_modal.dart",
+      482,
+      "                              'Official executive study report with EduTechAI logo, quiz tables, and curated sources.',",
+      "Export session modal card description Text"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/widgets/main_content/journey_prompt_card.dart",
+      326,
+      "        hintText: 'Ask EduTechAI anything... (e.g., I want to learn Python programming from zero)',",
+      "Journey prompt card hintText (placeholder)"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/widgets/main_content/learning_main_content.dart",
+      146,
+      "                                  'EduTechAI ',",
+      "Learning workspace hero title Text"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/widgets/sidebar/sidebar_header.dart",
+      39,
+      "                  'EduTech',",
+      "Sidebar header brand logo GradientText"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/widgets/n8n_canvas.dart",
+      125,
+      "              '\u26a1 EDUTECH AI \u2014 AUTONOMOUS MULTI-AGENT FLOW',",
+      "n8n workflow canvas title Text"
+    ],
+    [
+      "devzees-edutechai-server/admin_ui.py",
+      112,
+      "        st.markdown('<div class=\"admin-header\">\ud83d\udee1\ufe0f EduTechAI Admin Console</div>', unsafe_allow_html=True)",
+      "Admin Console header & page title"
+    ],
+    [
+      "devzees-edutechai-server/admin_ui.py",
+      414,
+      "        page_title=\"EduTechAI \u2014 Admin Portal\",",
+      "Admin Console header & page title"
+    ],
+    [
+      "devzees-edutechai-server/home_ui.py",
+      3146,
+      "        st.markdown('<div class=\"et-logo\">\u26a1 <span class=\"accent\">EduTech</span> <span class=\"badge-ai\">AI</span></div>', unsafe_allow_html=True)",
+      "Landing page brand logo, section titles, body copy, footer, auth flow title"
+    ],
+    [
+      "devzees-edutechai-server/home_ui.py",
+      3200,
+      "<span>\u26a1 EduTech AI \u2014 Autonomous Multi-Agent Flow</span>",
+      "Landing page brand logo, section titles, body copy, footer, auth flow title"
+    ],
+    [
+      "devzees-edutechai-server/home_ui.py",
+      3298,
+      "    st.markdown('<div class=\"section-title\"><span class=\"gradient-text\">Why EduTech AI?</span></div>', unsafe_allow_html=True)",
+      "Landing page brand logo, section titles, body copy, footer, auth flow title"
+    ],
+    [
+      "devzees-edutechai-server/home_ui.py",
+      3366,
+      "    st.markdown('<div class=\"section-title\"><span class=\"gradient-text\">About EduTech AI</span></div>', unsafe_allow_html=True)",
+      "Landing page brand logo, section titles, body copy, footer, auth flow title"
+    ],
+    [
+      "devzees-edutechai-server/home_ui.py",
+      3390,
+      "                    EduTech AI was built to pioneer a new paradigm: <b>Interactive Multi-Agent Learning</b>.",
+      "Landing page brand logo, section titles, body copy, footer, auth flow title"
+    ],
+    [
+      "devzees-edutechai-server/home_ui.py",
+      3399,
+      "                    Built on top of a state-persisted supervisor-worker architecture, EduTech AI connects directly to leading academic databases (arXiv, OpenAlex, Semantic Scholar) and curated video timestamps.",
+      "Landing page brand logo, section titles, body copy, footer, auth flow title"
+    ],
+    [
+      "devzees-edutechai-server/home_ui.py",
+      3493,
+      "            <p>Join thousands of students and professionals mastering complex topics faster with EduTech AI.</p>",
+      "Landing page brand logo, section titles, body copy, footer, auth flow title"
+    ],
+    [
+      "devzees-edutechai-server/home_ui.py",
+      3512,
+      "            <div class=\"et-footer-left\"><span>EduTech AI</span><br/>\u00a9 2024 EduTech AI. Empowering cognitive research through education.</div>",
+      "Landing page brand logo, section titles, body copy, footer, auth flow title"
+    ],
+    [
+      "devzees-edutechai-server/home_ui.py",
+      3554,
+      "        st.markdown('<div class=\"et-logo-simple\">\u26a1 <span class=\"accent\">EduTech</span> <span class=\"badge-ai\">AI</span></div>', unsafe_allow_html=True)",
+      "Landing page brand logo, section titles, body copy, footer, auth flow title"
+    ],
+    [
+      "devzees-edutechai-server/home_ui.py",
+      3597,
+      "            <p class=\"auth-subtitle\">EduTech AI is an autonomous, multi-agent academic ecosystem. Log in or create a new student account to instantiate your personal supervisor-worker agent swarm.</p>",
+      "Landing page brand logo, section titles, body copy, footer, auth flow title"
+    ],
+    [
+      "devzees-edutechai-server/home_ui.py",
+      3618,
+      "<span>\u26a1 EduTech AI \u2014 Providing Access Flowchart</span>",
+      "Landing page brand logo, section titles, body copy, footer, auth flow title"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      32,
+      "    page_title=\"EduTechAI \u2014 Learning Workspace\",",
+      "Page title, sidebar logo, hero heading, input placeholder"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4744,
+      "                        \u26a1 <span class=\"accent\">EduTech</span> <span class=\"badge-ai\">AI</span>",
+      "Page title, sidebar logo, hero heading, input placeholder"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      5060,
+      "                <h1>EduTechAI <span class=\"gradient-text\">Learning Workspace</span></h1>",
+      "Page title, sidebar logo, hero heading, input placeholder"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      5213,
+      "                        placeholder=\"Ask EduTechAI anything... (e.g., I want to learn Python programming from zero)\",",
+      "Page title, sidebar logo, hero heading, input placeholder"
+    ],
+    [
+      "devzees-edutechai-server/services/export_service.py",
+      720,
+      "    md = \"# \u26a1 EduTechAI \u2014 Learning Journey Summary\\n\\n\"",
+      "Exported Markdown/PDF/HTML document title, header logo, and footer notes"
+    ],
+    [
+      "devzees-edutechai-server/services/export_service.py",
+      887,
+      "    md += \"*Generated by EduTechAI \u2014 Your AI-Powered Learning Companion* \u26a1\\n\"",
+      "Exported Markdown/PDF/HTML document title, header logo, and footer notes"
+    ],
+    [
+      "devzees-edutechai-server/services/export_service.py",
+      1321,
+      "    body_html += '<p class=\"footer-note\">Generated by EduTechAI &mdash; Your AI-Powered Learning Companion</p>'",
+      "Exported Markdown/PDF/HTML document title, header logo, and footer notes"
+    ],
+    [
+      "devzees-edutechai-server/services/export_service.py",
+      1873,
+      "                        <span class=\"logo-brand-accent\">EduTech</span><span class=\"logo-brand-ai\">AI</span>",
+      "Exported Markdown/PDF/HTML document title, header logo, and footer notes"
+    ],
+    [
+      "devzees-edutechai-server/services/export_service.py",
+      2213,
+      "    <title>{topic_esc} \u2014 EduTechAI Learning Journey</title>",
+      "Exported Markdown/PDF/HTML document title, header logo, and footer notes"
+    ],
+    [
+      "devzees-edutechai-server/services/export_service.py",
+      2804,
+      "            <span class=\"brand-logo\">\u26a1 EduTech<span class=\"brand-accent\">AI</span></span>",
+      "Exported Markdown/PDF/HTML document title, header logo, and footer notes"
+    ],
+    [
+      "devzees-edutechai-server/services/export_service.py",
+      2874,
+      "        <p class=\"page-footer\">Generated by EduTechAI \u2014 Your AI-Powered Learning Companion</p>",
+      "Exported Markdown/PDF/HTML document title, header logo, and footer notes"
+    ],
+    [
+      "devzees-edutechai-server/services/subscription_ui.py",
+      33,
+      "@st.dialog(\"\u26a1 Upgrade Your EduTechAI Subscription\", width=\"medium\")",
+      "Subscription upgrade dialog title"
+    ]
+  ],
+  "internal_identifiers": [
+    [
+      "API-Documentation.md",
+      1,
+      "# EduTechAI Documentation",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "API-Documentation.md",
+      13,
+      "**Currently Integrated APIs (in `devzees-edutechai-client`):**",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "API-Documentation.md",
+      504,
+      "Export the learning session as an executive-grade PDF study guide with EduTechAI branding.",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      1,
+      "# \ud83c\udf93 EduTechAI \u2014 AI-Based Adaptive Learning Platform",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      3,
+      "An adaptive, interactive educational workspace powered by **autonomous AI agents** that collaborate in real-time to deliver personalized learning experiences. EduTechAI breaks down any topic into progressive milestone steps and uses Socratic teaching, curated YouTube videos, academic research, and gamified quizzes to guide students from curiosity to comprehension.",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      46,
+      "EduTechAI is not a simple chatbot. It is a **multi-agent system** where six specialized AI agents collaborate \u2014 each with a distinct responsibility \u2014 orchestrated around a shared memory architecture. When a student enters a topic (e.g., \"How does photosynthesis work?\"), the system:",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      84,
+      "EduTechAI uses a **supervisor\u2013worker** agent pattern. There is **no direct agent-to-agent communication**. All agents read from and write to a central **SharedMemory** object.",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      338,
+      "EduTechAI includes a full gamification layer to keep students motivated and engaged.",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      405,
+      "EduTechAI integrates a comprehensive **Role-Based Access Control (RBAC)** architecture governed by 33 granular system privileges. Each subscription plan unlocks tailored features, agent capacities, and specialized export tools.",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      531,
+      "EduTechAI supports **free navigation between steps** via the Milestone Step Navigation Bar at the top of the workspace.",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      577,
+      "EduTechAI/",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      622,
+      "    \u251c\u2500\u2500 edutechai.db            # SQLite database",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      641,
+      "   git clone https://github.com/zees007/edutech-ai-based-learning-platform.git",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      642,
+      "   cd edutech-ai-based-learning-platform",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      710,
+      "edutechai",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      752,
+      "EduTechAI uses a **provider-agnostic LLM client** that works with any OpenAI-compatible API. Switch providers by editing `.env` \u2014 zero code changes needed.",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      785,
+      "DATABASE_URL=sqlite+aiosqlite:///./data/edutechai.db",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      791,
+      "DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/edutechai",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "README.md",
+      817,
+      "  Built with \u2764\ufe0f by <strong>EduTechAI</strong> \u2014 Making learning adaptive, engaging, and fun.",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "TECHNICAL.md",
+      1,
+      "# \ud83c\udfd7\ufe0f EduTechAI \u2014 Deep Technical Architecture & Multi-Agent Specification",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "TECHNICAL.md",
+      3,
+      "This document provides comprehensive technical documentation for the EduTechAI autonomous multi-agent educational platform. It details the underlying architectural patterns, agent specifications, state management, prompt engineering frameworks, and data flows.",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "TECHNICAL.md",
+      62,
+      "EduTechAI implements the **Blackboard Architectural Pattern** for autonomous multi-agent coordination. In traditional agent swarms, direct agent-to-agent communication creates $O(N^2)$ network dependencies and complex message-passing topologies. ",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "TECHNICAL.md",
+      64,
+      "In EduTechAI:",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "TECHNICAL.md",
+      96,
+      "Historically, multi-agent frameworks decoupled agent outputs into fragmented structures (such as a separate `step_results: dict[int, StepResult]` map). In EduTechAI, this schema was modernized into a **single-source-of-truth model**:",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "TECHNICAL.md",
+      427,
+      "EduTechAI employs a fine-grained RBAC architecture defining **33 privilege constants** grouped into 6 system domains (`app/privileges_config.py`).",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "TECHNICAL.md",
+      557,
+      "EduTechAI integrates a multi-tier academic literature engine designed to connect students with landmark open-access preprints, peer-reviewed articles, and research insights. The architecture operates symmetrically across both the **Flutter Workspace Client** and the **FastAPI Multi-Agent Server**.",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "TECHNICAL.md",
+      712,
+      "- **Module:** `devzees-edutechai-server/app/routers/learning.py`",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "TECHNICAL.md",
+      795,
+      "EduTechAI integrates a comprehensive gamification framework motivating students through immediate positive reinforcement:",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      ".vscode/launch.json",
+      8,
+      "      \"program\": \"${workspaceFolder}/devzees-edutechai-server/main.py\",",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      ".vscode/launch.json",
+      10,
+      "      \"cwd\": \"${workspaceFolder}/devzees-edutechai-server\",",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      ".vscode/launch.json",
+      11,
+      "      \"envFile\": \"${workspaceFolder}/devzees-edutechai-server/.env\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      ".vscode/launch.json",
+      17,
+      "      \"program\": \"${workspaceFolder}/devzees-edutechai-client/lib/main.dart\",",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      ".vscode/launch.json",
+      18,
+      "      \"cwd\": \"${workspaceFolder}/devzees-edutechai-client\",",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      ".vscode/launch.json",
+      30,
+      "      \"program\": \"${workspaceFolder}/devzees-edutechai-client/lib/main.dart\",",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      ".vscode/launch.json",
+      31,
+      "      \"cwd\": \"${workspaceFolder}/devzees-edutechai-client\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      ".vscode/launch.json",
+      40,
+      "        \"${workspaceFolder}/devzees-edutechai-server/ui.py\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      ".vscode/launch.json",
+      43,
+      "      \"cwd\": \"${workspaceFolder}/devzees-edutechai-server\",",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      ".vscode/launch.json",
+      44,
+      "      \"envFile\": \"${workspaceFolder}/devzees-edutechai-server/.env\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      ".vscode/settings.json",
+      2,
+      "  \"python.defaultInterpreterPath\": \"${workspaceFolder}\\\\devzees-edutechai-server\\\\.venv\\\\Scripts\\\\python.exe\",",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      ".vscode/settings.json",
+      4,
+      "    \"devzees-edutechai-server\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/pubspec.yaml",
+      1,
+      "name: devzees_edutechai_client",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/README.md",
+      1,
+      "# EduTechAI Client (Flutter)",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/README.md",
+      3,
+      "The official Flutter client for the EduTechAI platform. This application serves as the primary interface for users to access AI-powered educational tools.",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/android/app/build.gradle.kts",
+      8,
+      "    namespace = \"com.example.devzees_edutechai_client\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/android/app/build.gradle.kts",
+      19,
+      "        applicationId = \"com.example.devzees_edutechai_client\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/android/app/src/main/AndroidManifest.xml",
+      5,
+      "        android:label=\"devzees_edutechai_client\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/android/app/src/main/kotlin/com/example/devzees_edutechai_client/MainActivity.kt",
+      1,
+      "package com.example.devzees_edutechai_client",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/ios/Runner/Info.plist",
+      10,
+      "\t<string>Devzees Edutechai Client</string>",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/ios/Runner/Info.plist",
+      18,
+      "\t<string>devzees_edutechai_client</string>",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/ios/Runner.xcodeproj/project.pbxproj",
+      385,
+      "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/ios/Runner.xcodeproj/project.pbxproj",
+      401,
+      "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/ios/Runner.xcodeproj/project.pbxproj",
+      418,
+      "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/ios/Runner.xcodeproj/project.pbxproj",
+      433,
+      "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/ios/Runner.xcodeproj/project.pbxproj",
+      564,
+      "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/ios/Runner.xcodeproj/project.pbxproj",
+      586,
+      "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/lib/main.dart",
+      3,
+      "import 'package:devzees_edutechai_client/core/theme/app_theme.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/main.dart",
+      4,
+      "import 'package:devzees_edutechai_client/core/router/app_router.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/main.dart",
+      6,
+      "import 'package:devzees_edutechai_client/core/services/api_client.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/core/router/app_router.dart",
+      2,
+      "import 'package:devzees_edutechai_client/presentation/pages/home/home_page.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/core/router/app_router.dart",
+      3,
+      "import 'package:devzees_edutechai_client/presentation/pages/auth/auth_page.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/core/router/app_router.dart",
+      4,
+      "import 'package:devzees_edutechai_client/presentation/pages/learning/learning_page.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/core/router/app_router.dart",
+      5,
+      "import 'package:devzees_edutechai_client/presentation/pages/admin/admin_page.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/core/theme/text_styles.dart",
+      3,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/admin/admin_page.dart",
+      3,
+      "import 'package:devzees_edutechai_client/core/constants/responsive.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/admin/admin_page.dart",
+      4,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/admin/admin_page.dart",
+      5,
+      "import 'package:devzees_edutechai_client/core/theme/text_styles.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/admin/admin_page.dart",
+      6,
+      "import 'package:devzees_edutechai_client/presentation/widgets/glow_background.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/auth/auth_page.dart",
+      2,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/auth/auth_page.dart",
+      3,
+      "import 'package:devzees_edutechai_client/core/theme/text_styles.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/auth/auth_page.dart",
+      9,
+      "import 'package:devzees_edutechai_client/core/constants/responsive.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_canvas.dart",
+      2,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_canvas.dart",
+      3,
+      "import 'package:devzees_edutechai_client/core/theme/text_styles.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_intro_header.dart",
+      2,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_intro_header.dart",
+      3,
+      "import 'package:devzees_edutechai_client/core/theme/text_styles.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_intro_header.dart",
+      4,
+      "import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_top_navbar.dart",
+      3,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_top_navbar.dart",
+      4,
+      "import 'package:devzees_edutechai_client/core/theme/text_styles.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_top_navbar.dart",
+      5,
+      "import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/home_page.dart",
+      3,
+      "import 'package:devzees_edutechai_client/presentation/widgets/glow_background.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/home_page.dart",
+      4,
+      "import 'package:devzees_edutechai_client/presentation/widgets/n8n_canvas.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/home_page.dart",
+      5,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart",
+      2,
+      "import 'package:devzees_edutechai_client/core/theme/text_styles.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart",
+      3,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart",
+      4,
+      "import 'package:devzees_edutechai_client/presentation/widgets/glass_card.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart",
+      5,
+      "import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart",
+      6,
+      "import 'package:devzees_edutechai_client/core/constants/responsive.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/agents_section.dart",
+      2,
+      "import 'package:devzees_edutechai_client/core/theme/text_styles.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/agents_section.dart",
+      3,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/agents_section.dart",
+      4,
+      "import 'package:devzees_edutechai_client/presentation/widgets/glass_card.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/agents_section.dart",
+      5,
+      "import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/agents_section.dart",
+      6,
+      "import 'package:devzees_edutechai_client/core/constants/responsive.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart",
+      2,
+      "import 'package:devzees_edutechai_client/core/theme/text_styles.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart",
+      3,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart",
+      4,
+      "import 'package:devzees_edutechai_client/presentation/widgets/glass_card.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart",
+      5,
+      "import 'package:devzees_edutechai_client/presentation/widgets/gradient_button.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart",
+      6,
+      "import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart",
+      7,
+      "import 'package:devzees_edutechai_client/core/constants/responsive.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/features_section.dart",
+      2,
+      "import 'package:devzees_edutechai_client/core/theme/text_styles.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/features_section.dart",
+      3,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/features_section.dart",
+      4,
+      "import 'package:devzees_edutechai_client/presentation/widgets/glass_card.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/features_section.dart",
+      5,
+      "import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/features_section.dart",
+      6,
+      "import 'package:devzees_edutechai_client/core/constants/responsive.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/hero_section.dart",
+      2,
+      "import 'package:devzees_edutechai_client/core/theme/text_styles.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/hero_section.dart",
+      3,
+      "import 'package:devzees_edutechai_client/presentation/widgets/gradient_button.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/hero_section.dart",
+      4,
+      "import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/hero_section.dart",
+      5,
+      "import 'package:devzees_edutechai_client/core/constants/responsive.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/home_navbar.dart",
+      3,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/home_navbar.dart",
+      4,
+      "import 'package:devzees_edutechai_client/core/theme/text_styles.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/home_navbar.dart",
+      5,
+      "import 'package:devzees_edutechai_client/presentation/widgets/gradient_button.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/home_navbar.dart",
+      6,
+      "import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/home_navbar.dart",
+      7,
+      "import 'package:devzees_edutechai_client/core/constants/responsive.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/pricing_section.dart",
+      2,
+      "import 'package:devzees_edutechai_client/core/theme/text_styles.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/pricing_section.dart",
+      3,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/pricing_section.dart",
+      4,
+      "import 'package:devzees_edutechai_client/presentation/widgets/glass_card.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/pricing_section.dart",
+      5,
+      "import 'package:devzees_edutechai_client/presentation/widgets/gradient_button.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/pricing_section.dart",
+      6,
+      "import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/home/widgets/pricing_section.dart",
+      7,
+      "import 'package:devzees_edutechai_client/core/constants/responsive.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/learning_page.dart",
+      3,
+      "import 'package:devzees_edutechai_client/presentation/widgets/glow_background.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/learning_page.dart",
+      4,
+      "import 'package:devzees_edutechai_client/core/constants/responsive.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/learning_page.dart",
+      5,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/learning_page.dart",
+      6,
+      "import 'package:devzees_edutechai_client/core/providers/learning_provider.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/learning_page.dart",
+      7,
+      "import 'package:devzees_edutechai_client/core/providers/gamification_provider.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/learning_page.dart",
+      13,
+      "import 'package:devzees_edutechai_client/core/providers/active_session_provider.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/widgets/gamification/journey_complete_celebration.dart",
+      4,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/widgets/gamification/journey_complete_celebration.dart",
+      5,
+      "import 'package:devzees_edutechai_client/core/theme/text_styles.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/widgets/gamification/journey_complete_celebration.dart",
+      6,
+      "import 'package:devzees_edutechai_client/core/providers/gamification_provider.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/widgets/gamification/journey_complete_celebration.dart",
+      7,
+      "import 'package:devzees_edutechai_client/core/services/export_service.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/widgets/gamification/journey_complete_celebration.dart",
+      8,
+      "import 'package:devzees_edutechai_client/core/services/export_helper.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/pages/learning/widgets/workspace/knowledge_check_quiz.dart",
+      50,
+      "/// Redesigned Knowledge Check Quiz matching the EduTech AI dark glassmorphic theme.",
+      "Dart doc comment / internal code"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/widgets/app_gradient_spinner.dart",
+      6,
+      "/// A sleek, high-fidelity spinner with the EduTech AI app theme gradient",
+      "Dart doc comment / internal code"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/widgets/gradient_button.dart",
+      2,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/widgets/gradient_button.dart",
+      3,
+      "import 'package:devzees_edutechai_client/core/theme/text_styles.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/widgets/gradient_text.dart",
+      2,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/lib/presentation/widgets/n8n_canvas.dart",
+      2,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Dart package import"
+    ],
+    [
+      "devzees-edutechai-client/linux/CMakeLists.txt",
+      7,
+      "set(BINARY_NAME \"devzees_edutechai_client\")",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/linux/CMakeLists.txt",
+      10,
+      "set(APPLICATION_ID \"com.example.devzees_edutechai_client\")",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/linux/runner/my_application.cc",
+      48,
+      "    gtk_header_bar_set_title(header_bar, \"devzees_edutechai_client\");",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/linux/runner/my_application.cc",
+      52,
+      "    gtk_window_set_title(window, \"devzees_edutechai_client\");",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner/Configs/AppInfo.xcconfig",
+      8,
+      "PRODUCT_NAME = devzees_edutechai_client",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner/Configs/AppInfo.xcconfig",
+      11,
+      "PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj",
+      68,
+      "\t\t33CC10ED2044A3C60003C045 /* devzees_edutechai_client.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = \"devzees_edutechai_client.app\"; sourceTree = BUILT_PRODUCTS_DIR; };",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj",
+      137,
+      "\t\t\t\t33CC10ED2044A3C60003C045 /* devzees_edutechai_client.app */,",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj",
+      227,
+      "\t\t\tproductReference = 33CC10ED2044A3C60003C045 /* devzees_edutechai_client.app */;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj",
+      398,
+      "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj",
+      401,
+      "\t\t\t\tTEST_HOST = \"$(BUILT_PRODUCTS_DIR)/devzees_edutechai_client.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/devzees_edutechai_client\";",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj",
+      412,
+      "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj",
+      415,
+      "\t\t\t\tTEST_HOST = \"$(BUILT_PRODUCTS_DIR)/devzees_edutechai_client.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/devzees_edutechai_client\";",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj",
+      426,
+      "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj",
+      429,
+      "\t\t\t\tTEST_HOST = \"$(BUILT_PRODUCTS_DIR)/devzees_edutechai_client.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/devzees_edutechai_client\";",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+      18,
+      "                     BuildableName = \"devzees_edutechai_client.app\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+      36,
+      "               BuildableName = \"devzees_edutechai_client.app\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+      52,
+      "            BuildableName = \"devzees_edutechai_client.app\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+      87,
+      "            BuildableName = \"devzees_edutechai_client.app\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+      104,
+      "            BuildableName = \"devzees_edutechai_client.app\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/test/markdown_preview_test.dart",
+      5,
+      "import 'package:devzees_edutechai_client/presentation/pages/learning/widgets/export/markdown_preview_dialog.dart';",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/test/markdown_preview_test.dart",
+      6,
+      "import 'package:devzees_edutechai_client/presentation/pages/learning/widgets/workspace/mermaid_web_view.dart';",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/test/markdown_preview_test.dart",
+      7,
+      "import 'package:devzees_edutechai_client/presentation/pages/learning/widgets/workspace/keep_alive_wrapper.dart';",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/test/markdown_preview_test.dart",
+      69,
+      "# \u26a1 EduTechAI \u2014 Learning Journey Summary",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/test/mobile_step_header_test.dart",
+      3,
+      "import 'package:devzees_edutechai_client/core/theme/app_colors.dart';",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/test/mobile_step_header_test.dart",
+      4,
+      "import 'package:devzees_edutechai_client/data/models/learning/milestone_step.dart';",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/test/mobile_step_header_test.dart",
+      5,
+      "import 'package:devzees_edutechai_client/presentation/pages/learning/widgets/main_content/neural_inference_loader.dart';",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/test/mobile_step_header_test.dart",
+      6,
+      "import 'package:devzees_edutechai_client/presentation/pages/learning/widgets/workspace/milestone_roadmap_stepper.dart';",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/test/mobile_step_header_test.dart",
+      7,
+      "import 'package:devzees_edutechai_client/presentation/widgets/animated_tutor_icon.dart';",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/web/index.html",
+      26,
+      "  <meta name=\"apple-mobile-web-app-title\" content=\"devzees_edutechai_client\">",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/web/index.html",
+      32,
+      "  <title>devzees_edutechai_client</title>",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/web/manifest.json",
+      2,
+      "    \"name\": \"devzees_edutechai_client\",",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/web/manifest.json",
+      3,
+      "    \"short_name\": \"devzees_edutechai_client\",",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/windows/CMakeLists.txt",
+      3,
+      "project(devzees_edutechai_client LANGUAGES CXX)",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/windows/CMakeLists.txt",
+      7,
+      "set(BINARY_NAME \"devzees_edutechai_client\")",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/windows/runner/main.cpp",
+      30,
+      "  if (!window.Create(L\"devzees_edutechai_client\", origin, size)) {",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/windows/runner/Runner.rc",
+      93,
+      "            VALUE \"FileDescription\", \"devzees_edutechai_client\" \"\\0\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/windows/runner/Runner.rc",
+      95,
+      "            VALUE \"InternalName\", \"devzees_edutechai_client\" \"\\0\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/windows/runner/Runner.rc",
+      97,
+      "            VALUE \"OriginalFilename\", \"devzees_edutechai_client.exe\" \"\\0\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-client/windows/runner/Runner.rc",
+      98,
+      "            VALUE \"ProductName\", \"devzees_edutechai_client\" \"\\0\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/admin_ui.py",
+      2,
+      "EduTechAI \u2014 Interactive Admin Panel (Streamlit Frontend)",
+      "File header / internal comment"
+    ],
+    [
+      "devzees-edutechai-server/config.py",
+      2,
+      "EduTechAI \u2014 Application Configuration",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/config.py",
+      110,
+      "    database_url: str = \"sqlite+aiosqlite:///./data/edutechai.db\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/config.py",
+      111,
+      "    database_schema: str = \"edutechAI\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/home_ui.py",
+      3,
+      "EduTechAI \u2014 Glassy AI-Driven Landing Page (n8n.io Inspired)",
+      "File docstring, CSS selectors/comments"
+    ],
+    [
+      "devzees-edutechai-server/home_ui.py",
+      97,
+      "    #MainMenu, .stDeployButton, [data-testid=\"stToolbarActions\"], [data-testid=\"stDecoration\"], [data-testid=\"stStatusWidget\"], footer, #edutech-sidebar-master-toggle, [data-testid=\"stHeaderActionElements\"], a[aria-label=\"Link to heading\"] {",
+      "File docstring, CSS selectors/comments"
+    ],
+    [
+      "devzees-edutechai-server/home_ui.py",
+      1202,
+      "    /* \u2500\u2500 Agent Cards \u2014 Glassmorphism Gradient Theme (Matching Why EduTech AI?) \u2500\u2500\u2500 */",
+      "File docstring, CSS selectors/comments"
+    ],
+    [
+      "devzees-edutechai-server/main.py",
+      2,
+      "EduTechAI \u2014 Entry Point",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/main.py",
+      16,
+      "    \"\"\"Start the EduTechAI server.\"\"\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/pyproject.toml",
+      2,
+      "name = \"edutechai\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/pyproject.toml",
+      48,
+      "edutechai = \"main:main\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/requirements.txt",
+      2,
+      "# \u2551                  EduTechAI Dependencies                     \u2551",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      2,
+      "EduTechAI \u2014 Interactive Learning Workspace (Streamlit Frontend)",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      2450,
+      "    #edutech-collapsed-mini-rail {",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      2924,
+      "        #edutech-collapsed-mini-rail {",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      2940,
+      "        #edutech-collapsed-mini-rail .mr-item:not(#mr-btn-expand) {",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      2943,
+      "        #edutech-collapsed-mini-rail .mr-item#mr-btn-expand {",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      3948,
+      "                var topAnchor = doc.querySelector('#edutech-top-page-anchor')",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4455,
+      "    st.markdown('<div id=\"edutech-top-page-anchor\"></div>', unsafe_allow_html=True)",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4567,
+      "                    const collapseTarget = e.target && e.target.closest ? e.target.closest('#edutech-sb-collapse-btn, .sidebar-top-collapse-btn') : null;",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4578,
+      "                    const histTarget = e.target && e.target.closest ? e.target.closest('#edutech-hist-collapse-header') : null;",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4597,
+      "                            const isSearchOrInput = Boolean(e.target.closest('input, textarea, [data-baseweb=\"select\"], [data-baseweb=\"menu\"], #edutech-hist-collapse-header, div[class*=\"st-key-sb_hist_hidden_toggle_btn\"], div[data-testid=\"stPopover\"], div[class*=\"st-key-sb_flt_\"], div[class*=\"st-key-sb_load_more_btn\"], div[class*=\"st-key-sb_del_\"]'));",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4600,
+      "                            if (isActionButton && !isSearchOrInput && !win._edutechMobileCollapseDebounce) {",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4601,
+      "                                win._edutechMobileCollapseDebounce = true;",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4607,
+      "                                    win._edutechMobileCollapseDebounce = false;",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4627,
+      "                const oldToggle = doc.getElementById('edutech-sidebar-master-toggle');",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4633,
+      "                let miniRail = doc.getElementById('edutech-collapsed-mini-rail');",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4636,
+      "                    miniRail.id = 'edutech-collapsed-mini-rail';",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4711,
+      "                    const mr = doc.getElementById('edutech-collapsed-mini-rail');",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4718,
+      "                if (!win._edutechRailTracking) {",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4719,
+      "                    win._edutechRailTracking = true;",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4747,
+      "                <button id=\"edutech-sb-collapse-btn\" class=\"sidebar-top-collapse-btn\" title=\"Collapse sidebar\" type=\"button\">",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      4788,
+      "            <div id=\"edutech-hist-collapse-header\" class=\"sidebar-section-title clickable-hist-header\" title=\"Toggle Learning History\">",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      5308,
+      "                                   || pdoc.querySelector('input[placeholder*=\"Ask EduTechAI\"]') ",
+      "JavaScript fallback DOM querySelector referencing placeholder"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      6148,
+      "                    email_val = uemail or \"student@edutech.ai\"",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/ui.py",
+      6164,
+      "                    if uemail in [\"student@edutech.ai\", \"pro@edutech.ai\"]:",
+      "Docstrings, CSS IDs, JS DOM selectors/debounces, mock email addresses"
+    ],
+    [
+      "devzees-edutechai-server/.streamlit/secrets.toml.example",
+      2,
+      "# \u2551             EduTechAI \u2014 Streamlit Cloud Secrets              \u2551",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/.streamlit/secrets.toml.example",
+      32,
+      "DATABASE_URL = \"sqlite+aiosqlite:///./data/edutechai.db\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/.streamlit/secrets.toml.example",
+      33,
+      "DATABASE_SCHEMA = \"edutechAI\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/agents/academic_researcher.py",
+      2,
+      "EduTechAI \u2014 Academic Resource Agent",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/agents/base.py",
+      2,
+      "EduTechAI \u2014 Base Agent",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/agents/base.py",
+      21,
+      "    Base class for all EduTechAI agents.",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/agents/orchestrator.py",
+      2,
+      "EduTechAI \u2014 Orchestrator Agent (Supervisor)",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/agents/quiz_agent.py",
+      2,
+      "EduTechAI \u2014 Quiz Agent",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/agents/socratic_tutor.py",
+      2,
+      "EduTechAI \u2014 Socratic Tutor Agent",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/agents/synthesizer.py",
+      2,
+      "EduTechAI \u2014 Synthesizer Agent",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/agents/youtube_curator.py",
+      2,
+      "EduTechAI \u2014 YouTube & Media Curator Agent",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/agents/__init__.py",
+      1,
+      "\"\"\"EduTechAI \u2014 Agents Package.\"\"\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/alembic/env.py",
+      36,
+      "    \"\"\"Filter to ensure Alembic only inspects edutechAI schema and ignores Supabase system schemas.\"\"\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/api-collection/EduTech-AI/opencollection.yml",
+      4,
+      "  name: EduTech-AI",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/api-collection/EduTech-AI/environments/edutech-ai.yml",
+      1,
+      "name: edutech-ai",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/dependencies.py",
+      2,
+      "EduTechAI \u2014 FastAPI Authentication & Authorization Security Dependencies",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/exceptions.py",
+      2,
+      "EduTechAI \u2014 Standardised Exception Handling & API Error Format",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/main.py",
+      2,
+      "EduTechAI \u2014 FastAPI Application Factory",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/main.py",
+      29,
+      "    logger.info(\"Starting EduTechAI...\")",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/main.py",
+      43,
+      "    logger.info(\"EduTechAI shutdown complete.\")",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/main.py",
+      51,
+      "        title=\"EduTechAI\",",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/privileges_config.py",
+      2,
+      "EduTechAI \u2014 System Privileges Configuration & Endpoint Reference",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/__init__.py",
+      1,
+      "\"\"\"EduTechAI \u2014 FastAPI Application Package.\"\"\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/routers/auth.py",
+      2,
+      "EduTechAI \u2014 Authentication & Authorization REST Router",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/routers/exports.py",
+      2,
+      "EduTechAI \u2014 Learning Session Export Endpoints",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/routers/learning.py",
+      2,
+      "EduTechAI \u2014 Learning REST Endpoints",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/routers/quiz.py",
+      2,
+      "EduTechAI \u2014 Quiz REST Endpoints",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/routers/roles.py",
+      2,
+      "EduTechAI \u2014 Role Management REST Router",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/routers/subscriptions.py",
+      2,
+      "EduTechAI \u2014 Subscription Management REST Router",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/routers/users.py",
+      2,
+      "EduTechAI \u2014 User Management REST Router",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/routers/websocket.py",
+      2,
+      "EduTechAI \u2014 WebSocket Streaming Endpoint",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/app/routers/__init__.py",
+      1,
+      "\"\"\"EduTechAI \u2014 API Routers Package.\"\"\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/models/auth_schemas.py",
+      2,
+      "EduTechAI \u2014 Authentication & Authorization Pydantic Schemas (DTOs)",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/models/base_entity.py",
+      2,
+      "EduTechAI \u2014 Shared Base Entity",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/models/db_models.py",
+      2,
+      "EduTechAI \u2014 SQLAlchemy ORM Models",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/models/role_schemas.py",
+      2,
+      "EduTechAI \u2014 Role & Privilege Management Pydantic Schemas (DTOs)",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/models/schemas.py",
+      2,
+      "EduTechAI \u2014 Pydantic Schemas",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/models/shared_memory.py",
+      2,
+      "EduTechAI \u2014 SharedMemory",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/models/subscription_schemas.py",
+      2,
+      "EduTechAI \u2014 Subscription Pydantic Schemas (DTOs)",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/models/user_schemas.py",
+      2,
+      "EduTechAI \u2014 User Management Pydantic Schemas (DTOs)",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/models/__init__.py",
+      1,
+      "\"\"\"EduTechAI \u2014 Data Models Package.\"\"\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/scripts/scripts.txt",
+      3,
+      "DROP TABLE IF EXISTS \"edutechAI\".payment_transactions CASCADE;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/scripts/scripts.txt",
+      4,
+      "DROP TABLE IF EXISTS \"edutechAI\".subscriptions CASCADE;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/scripts/scripts.txt",
+      5,
+      "DROP TABLE IF EXISTS \"edutechAI\".gamification CASCADE;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/scripts/scripts.txt",
+      6,
+      "DROP TABLE IF EXISTS \"edutechAI\".step_progress CASCADE;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/scripts/scripts.txt",
+      7,
+      "DROP TABLE IF EXISTS \"edutechAI\".sessions CASCADE;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/scripts/scripts.txt",
+      8,
+      "DROP TABLE IF EXISTS \"edutechAI\".user_roles CASCADE;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/scripts/scripts.txt",
+      9,
+      "DROP TABLE IF EXISTS \"edutechAI\".role_privileges CASCADE;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/scripts/scripts.txt",
+      10,
+      "DROP TABLE IF EXISTS \"edutechAI\".roles CASCADE;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/scripts/scripts.txt",
+      11,
+      "DROP TABLE IF EXISTS \"edutechAI\".privileges CASCADE;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/scripts/scripts.txt",
+      12,
+      "DROP TABLE IF EXISTS \"edutechAI\".users CASCADE;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/scripts/scripts.txt",
+      13,
+      "DROP TABLE IF EXISTS \"edutechAI\".alembic_version CASCADE;",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/academic_client.py",
+      2,
+      "EduTechAI \u2014 Academic Client Service",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/academic_client.py",
+      105,
+      "            params[\"mailto\"] = \"hello@edutechai.com\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/academic_client.py",
+      200,
+      "        async with httpx.AsyncClient(headers={\"User-Agent\": \"EduTechAI/1.0\"}) as client:",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/auth_service.py",
+      2,
+      "EduTechAI \u2014 JWT Authentication & Authorization Service Layer",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/database.py",
+      2,
+      "EduTechAI \u2014 Database Service",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/database.py",
+      7,
+      "    DATABASE_URL=postgresql+asyncpg://user:pass@localhost:5432/edutechai",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/export_service.py",
+      2,
+      "EduTechAI \u2014 Export Service Layer",
+      "File docstring / internal comment"
+    ],
+    [
+      "devzees-edutechai-server/services/gamification.py",
+      2,
+      "EduTechAI \u2014 Gamification Service",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/llm_client.py",
+      2,
+      "EduTechAI \u2014 Provider-Agnostic LLM Client",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/payment_service.py",
+      2,
+      "EduTechAI \u2014 Payment Service & Factory Manager",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/payment_service.py",
+      35,
+      "    \"EDUTECH100\": 100.0, # 100% Off VIP",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/role_service.py",
+      2,
+      "EduTechAI \u2014 Role Service Layer",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/session_manager.py",
+      2,
+      "EduTechAI \u2014 Session Manager Service",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/subscription_service.py",
+      2,
+      "EduTechAI \u2014 Subscription Service Layer",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/subscription_ui.py",
+      2,
+      "EduTechAI \u2014 Subscription Upgrade & Billing UI Components",
+      "Docstring / fallback email"
+    ],
+    [
+      "devzees-edutechai-server/services/subscription_ui.py",
+      40,
+      "    user_email = getattr(up, \"email\", \"student@edutech.ai\") if up else \"student@edutech.ai\"",
+      "Docstring / fallback email"
+    ],
+    [
+      "devzees-edutechai-server/services/user_service.py",
+      2,
+      "EduTechAI \u2014 User Service Layer",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/vector_store.py",
+      2,
+      "EduTechAI \u2014 Vector Store Service (ChromaDB)",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/web_search.py",
+      2,
+      "EduTechAI \u2014 Web Search Grounding Service",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/youtube_client.py",
+      2,
+      "EduTechAI \u2014 YouTube Client Service",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/__init__.py",
+      1,
+      "\"\"\"EduTechAI \u2014 Services Package.\"\"\"",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/payment_providers/base.py",
+      2,
+      "EduTechAI \u2014 Abstract Base Payment Provider Interface",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/payment_providers/paddle_provider.py",
+      2,
+      "EduTechAI \u2014 Paddle Payment Gateway Provider Implementation",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/payment_providers/razorpay_provider.py",
+      2,
+      "EduTechAI \u2014 Razorpay Payment Gateway Provider (Stub / Architecture Ready)",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/payment_providers/sandbox_provider.py",
+      2,
+      "EduTechAI \u2014 Sandbox Payment Gateway Provider Implementation",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/services/payment_providers/__init__.py",
+      2,
+      "EduTechAI Payment Providers Package",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/tests/test_auth.py",
+      2,
+      "EduTechAI \u2014 Tests for JWT Authentication & Authorization APIs and Dependencies",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/tests/test_exports.py",
+      2,
+      "EduTechAI \u2014 Tests for Learning Session Export (Markdown, PDF, HTML)",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/tests/test_exports.py",
+      100,
+      "    assert \"# \u26a1 EduTechAI \u2014 Learning Journey Summary\" in md",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/tests/test_exports.py",
+      130,
+      "    assert \"EduTechAI\" in html_content",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/tests/test_exports.py",
+      223,
+      "        assert \"# \u26a1 EduTechAI\" in md_res.text",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/tests/test_exports.py",
+      234,
+      "        assert \"EduTechAI\" in html_res.text",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/tests/test_payment_system.py",
+      2,
+      "EduTechAI \u2014 Unit & Integration Tests for Payment Gateway System, Checkout, Coupons & Ledger",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/tests/test_roles.py",
+      2,
+      "EduTechAI \u2014 Tests for Role & Privilege Management APIs",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/tests/test_sessions.py",
+      2,
+      "EduTechAI \u2014 Tests for User-Linked Session Management, Paginated History, and Resume",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/tests/test_subscriptions.py",
+      2,
+      "EduTechAI \u2014 Unit & Integration Tests for User Subscriptions, Role Assignments, and Privileges",
+      "Internal configuration, doc, script, test, or backend logic"
+    ],
+    [
+      "devzees-edutechai-server/tests/test_users.py",
+      2,
+      "EduTechAI \u2014 Tests for User Management APIs & Exception Handling",
+      "Internal configuration, doc, script, test, or backend logic"
+    ]
+  ]
+}

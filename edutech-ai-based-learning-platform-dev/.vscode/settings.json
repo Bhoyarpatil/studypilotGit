@@ -1,0 +1,7 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}\\devzees-edutechai-server\\.venv\\Scripts\\python.exe",
+  "python.analysis.extraPaths": [
+    "devzees-edutechai-server"
+  ],
+  "java.compile.nullAnalysis.mode": "automatic"
+}

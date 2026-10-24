@@ -1,0 +1,14 @@
+{
+  "console_messages": [
+    "[debug] Injecting <script> tag. Using callback."
+  ],
+  "exceptions": [
+    "EXCEPTION: Uncaught (in promise) - Error: Failed to find shadow host\n    at window.updateActuationOverlay (<anonymous>:6522:37)\n    at <anonymous>:1:8",
+    "EXCEPTION: Uncaught (in promise) - Error: Failed to find shadow host\n    at window.updateActuationOverlay (<anonymous>:6522:37)\n    at <anonymous>:1:8",
+    "EXCEPTION: Uncaught (in promise) - Error: Failed to find shadow host\n    at window.updateActuationOverlay (<anonymous>:6522:37)\n    at <anonymous>:1:8",
+    "EXCEPTION: Uncaught (in promise) - Error: Failed to find shadow host\n    at window.updateActuationOverlay (<anonymous>:6522:37)\n    at <anonymous>:1:8",
+    "EXCEPTION: Uncaught (in promise) - Error: Failed to find shadow host\n    at window.updateActuationOverlay (<anonymous>:6522:37)\n    at <anonymous>:1:8",
+    "EXCEPTION: Uncaught (in promise) - Error: Failed to find shadow host\n    at window.updateActuationOverlay (<anonymous>:6522:37)\n    at <anonymous>:1:8",
+    "EXCEPTION: Uncaught (in promise) - Error: Failed to find shadow host\n    at window.updateActuationOverlay (<anonymous>:6522:37)\n    at <anonymous>:1:8"
+  ]
+}

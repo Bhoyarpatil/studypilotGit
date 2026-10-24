@@ -1,0 +1,152 @@
+devzees-edutechai-client/pubspec.yaml:1: name: devzees_edutechai_client
+devzees-edutechai-client/README.md:1: # EduTechAI Client (Flutter)
+devzees-edutechai-client/README.md:3: The official Flutter client for the EduTechAI platform. This application serves as the primary interface for users to access AI-powered educational tools.
+devzees-edutechai-client/android/app/build.gradle.kts:8:     namespace = "com.example.devzees_edutechai_client"
+devzees-edutechai-client/android/app/build.gradle.kts:19:         applicationId = "com.example.devzees_edutechai_client"
+devzees-edutechai-client/android/app/src/main/AndroidManifest.xml:5:         android:label="devzees_edutechai_client"
+devzees-edutechai-client/android/app/src/main/kotlin/com/example/devzees_edutechai_client/MainActivity.kt:1: package com.example.devzees_edutechai_client
+devzees-edutechai-client/ios/Runner/Info.plist:10: 	<string>Devzees Edutechai Client</string>
+devzees-edutechai-client/ios/Runner/Info.plist:18: 	<string>devzees_edutechai_client</string>
+devzees-edutechai-client/ios/Runner.xcodeproj/project.pbxproj:385: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient;
+devzees-edutechai-client/ios/Runner.xcodeproj/project.pbxproj:401: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;
+devzees-edutechai-client/ios/Runner.xcodeproj/project.pbxproj:418: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;
+devzees-edutechai-client/ios/Runner.xcodeproj/project.pbxproj:433: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;
+devzees-edutechai-client/ios/Runner.xcodeproj/project.pbxproj:564: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient;
+devzees-edutechai-client/ios/Runner.xcodeproj/project.pbxproj:586: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient;
+devzees-edutechai-client/lib/main.dart:3: import 'package:devzees_edutechai_client/core/theme/app_theme.dart';
+devzees-edutechai-client/lib/main.dart:4: import 'package:devzees_edutechai_client/core/router/app_router.dart';
+devzees-edutechai-client/lib/main.dart:6: import 'package:devzees_edutechai_client/core/services/api_client.dart';
+devzees-edutechai-client/lib/main.dart:25:       title: 'EduTech AI',
+devzees-edutechai-client/lib/core/router/app_router.dart:2: import 'package:devzees_edutechai_client/presentation/pages/home/home_page.dart';
+devzees-edutechai-client/lib/core/router/app_router.dart:3: import 'package:devzees_edutechai_client/presentation/pages/auth/auth_page.dart';
+devzees-edutechai-client/lib/core/router/app_router.dart:4: import 'package:devzees_edutechai_client/presentation/pages/learning/learning_page.dart';
+devzees-edutechai-client/lib/core/router/app_router.dart:5: import 'package:devzees_edutechai_client/presentation/pages/admin/admin_page.dart';
+devzees-edutechai-client/lib/core/theme/text_styles.dart:3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/pages/admin/admin_page.dart:3: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+devzees-edutechai-client/lib/presentation/pages/admin/admin_page.dart:4: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/pages/admin/admin_page.dart:5: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+devzees-edutechai-client/lib/presentation/pages/admin/admin_page.dart:6: import 'package:devzees_edutechai_client/presentation/widgets/glow_background.dart';
+devzees-edutechai-client/lib/presentation/pages/admin/admin_page.dart:158:                             '🛡️ EduTechAI Admin Console',
+devzees-edutechai-client/lib/presentation/pages/auth/auth_page.dart:2: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/pages/auth/auth_page.dart:3: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+devzees-edutechai-client/lib/presentation/pages/auth/auth_page.dart:9: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_canvas.dart:2: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_canvas.dart:3: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_canvas.dart:118:                           '⚡ EduTech AI — Providing Access Flowchart',
+devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_intro_header.dart:2: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_intro_header.dart:3: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_intro_header.dart:4: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_intro_header.dart:53:             "EduTech AI is an autonomous, multi-agent academic ecosystem. Log in or create a new student account to instantiate your personal supervisor-worker agent swarm.",
+devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_top_navbar.dart:3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_top_navbar.dart:4: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_top_navbar.dart:5: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+devzees-edutechai-client/lib/presentation/pages/auth/widgets/auth_top_navbar.dart:33:                 'EduTech',
+devzees-edutechai-client/lib/presentation/pages/home/home_page.dart:3: import 'package:devzees_edutechai_client/presentation/widgets/glow_background.dart';
+devzees-edutechai-client/lib/presentation/pages/home/home_page.dart:4: import 'package:devzees_edutechai_client/presentation/widgets/n8n_canvas.dart';
+devzees-edutechai-client/lib/presentation/pages/home/home_page.dart:5: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart:2: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart:3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart:4: import 'package:devzees_edutechai_client/presentation/widgets/glass_card.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart:5: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart:6: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart:17:         GradientText('About EduTech AI', style: AppTextStyles.h2),
+devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart:71:                       'Traditional online learning often relies on passive video watching and static, one-size-fits-all quizzes. EduTech AI was built to pioneer a new paradigm: Interactive Multi-Agent Learning.\n\nWe combine autonomous LLM supervisor orchestrators with specialized worker agents that act as your personal 24/7 tutor—breaking down complex subjects into bite-sized milestones and testing your understanding with Socratic questioning.',
+devzees-edutechai-client/lib/presentation/pages/home/widgets/about_section.dart:91:                       'Built on top of a state-persisted supervisor-worker architecture, EduTech AI connects directly to leading academic databases (arXiv, OpenAlex, Semantic Scholar) and curated video timestamps.\n\nWhether you are a high school student grasping basic physics or a researcher analyzing machine learning papers, our system adapts to your cognitive level in real time.',
+devzees-edutechai-client/lib/presentation/pages/home/widgets/agents_section.dart:2: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/agents_section.dart:3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/agents_section.dart:4: import 'package:devzees_edutechai_client/presentation/widgets/glass_card.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/agents_section.dart:5: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/agents_section.dart:6: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart:2: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart:3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart:4: import 'package:devzees_edutechai_client/presentation/widgets/glass_card.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart:5: import 'package:devzees_edutechai_client/presentation/widgets/gradient_button.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart:6: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart:7: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart:31:                 'Join thousands of students and professionals mastering complex topics faster with EduTech AI.',
+devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart:62:                   const Text('EduTech AI', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18)),
+devzees-edutechai-client/lib/presentation/pages/home/widgets/cta_footer.dart:64:                   Text('© 2024 EduTech AI. Empowering cognitive research through education.', style: AppTextStyles.body2.copyWith(fontSize: 12)),
+devzees-edutechai-client/lib/presentation/pages/home/widgets/features_section.dart:2: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/features_section.dart:3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/features_section.dart:4: import 'package:devzees_edutechai_client/presentation/widgets/glass_card.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/features_section.dart:5: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/features_section.dart:6: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/features_section.dart:18:         GradientText('Why EduTech AI?', style: AppTextStyles.h2),
+devzees-edutechai-client/lib/presentation/pages/home/widgets/hero_section.dart:2: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/hero_section.dart:3: import 'package:devzees_edutechai_client/presentation/widgets/gradient_button.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/hero_section.dart:4: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/hero_section.dart:5: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/home_navbar.dart:3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/home_navbar.dart:4: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/home_navbar.dart:5: import 'package:devzees_edutechai_client/presentation/widgets/gradient_button.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/home_navbar.dart:6: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/home_navbar.dart:7: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/home_navbar.dart:49:                       'EduTech',
+devzees-edutechai-client/lib/presentation/pages/home/widgets/pricing_section.dart:2: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/pricing_section.dart:3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/pricing_section.dart:4: import 'package:devzees_edutechai_client/presentation/widgets/glass_card.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/pricing_section.dart:5: import 'package:devzees_edutechai_client/presentation/widgets/gradient_button.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/pricing_section.dart:6: import 'package:devzees_edutechai_client/presentation/widgets/gradient_text.dart';
+devzees-edutechai-client/lib/presentation/pages/home/widgets/pricing_section.dart:7: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+devzees-edutechai-client/lib/presentation/pages/learning/learning_page.dart:3: import 'package:devzees_edutechai_client/presentation/widgets/glow_background.dart';
+devzees-edutechai-client/lib/presentation/pages/learning/learning_page.dart:4: import 'package:devzees_edutechai_client/core/constants/responsive.dart';
+devzees-edutechai-client/lib/presentation/pages/learning/learning_page.dart:5: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/pages/learning/learning_page.dart:6: import 'package:devzees_edutechai_client/core/providers/learning_provider.dart';
+devzees-edutechai-client/lib/presentation/pages/learning/learning_page.dart:7: import 'package:devzees_edutechai_client/core/providers/gamification_provider.dart';
+devzees-edutechai-client/lib/presentation/pages/learning/learning_page.dart:13: import 'package:devzees_edutechai_client/core/providers/active_session_provider.dart';
+devzees-edutechai-client/lib/presentation/pages/learning/widgets/export/export_session_modal.dart:482:                               'Official executive study report with EduTechAI logo, quiz tables, and curated sources.',
+devzees-edutechai-client/lib/presentation/pages/learning/widgets/gamification/journey_complete_celebration.dart:4: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/pages/learning/widgets/gamification/journey_complete_celebration.dart:5: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+devzees-edutechai-client/lib/presentation/pages/learning/widgets/gamification/journey_complete_celebration.dart:6: import 'package:devzees_edutechai_client/core/providers/gamification_provider.dart';
+devzees-edutechai-client/lib/presentation/pages/learning/widgets/gamification/journey_complete_celebration.dart:7: import 'package:devzees_edutechai_client/core/services/export_service.dart';
+devzees-edutechai-client/lib/presentation/pages/learning/widgets/gamification/journey_complete_celebration.dart:8: import 'package:devzees_edutechai_client/core/services/export_helper.dart';
+devzees-edutechai-client/lib/presentation/pages/learning/widgets/main_content/journey_prompt_card.dart:326:         hintText: 'Ask EduTechAI anything... (e.g., I want to learn Python programming from zero)',
+devzees-edutechai-client/lib/presentation/pages/learning/widgets/main_content/learning_main_content.dart:146:                                   'EduTechAI ',
+devzees-edutechai-client/lib/presentation/pages/learning/widgets/sidebar/sidebar_header.dart:39:                   'EduTech',
+devzees-edutechai-client/lib/presentation/pages/learning/widgets/workspace/knowledge_check_quiz.dart:50: /// Redesigned Knowledge Check Quiz matching the EduTech AI dark glassmorphic theme.
+devzees-edutechai-client/lib/presentation/widgets/app_gradient_spinner.dart:6: /// A sleek, high-fidelity spinner with the EduTech AI app theme gradient
+devzees-edutechai-client/lib/presentation/widgets/gradient_button.dart:2: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/widgets/gradient_button.dart:3: import 'package:devzees_edutechai_client/core/theme/text_styles.dart';
+devzees-edutechai-client/lib/presentation/widgets/gradient_text.dart:2: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/widgets/n8n_canvas.dart:2: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/lib/presentation/widgets/n8n_canvas.dart:125:               '⚡ EDUTECH AI — AUTONOMOUS MULTI-AGENT FLOW',
+devzees-edutechai-client/linux/CMakeLists.txt:7: set(BINARY_NAME "devzees_edutechai_client")
+devzees-edutechai-client/linux/CMakeLists.txt:10: set(APPLICATION_ID "com.example.devzees_edutechai_client")
+devzees-edutechai-client/linux/runner/my_application.cc:48:     gtk_header_bar_set_title(header_bar, "devzees_edutechai_client");
+devzees-edutechai-client/linux/runner/my_application.cc:52:     gtk_window_set_title(window, "devzees_edutechai_client");
+devzees-edutechai-client/macos/Runner/Configs/AppInfo.xcconfig:8: PRODUCT_NAME = devzees_edutechai_client
+devzees-edutechai-client/macos/Runner/Configs/AppInfo.xcconfig:11: PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient
+devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj:68: 		33CC10ED2044A3C60003C045 /* devzees_edutechai_client.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "devzees_edutechai_client.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj:137: 				33CC10ED2044A3C60003C045 /* devzees_edutechai_client.app */,
+devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj:227: 			productReference = 33CC10ED2044A3C60003C045 /* devzees_edutechai_client.app */;
+devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj:398: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;
+devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj:401: 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/devzees_edutechai_client.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/devzees_edutechai_client";
+devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj:412: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;
+devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj:415: 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/devzees_edutechai_client.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/devzees_edutechai_client";
+devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj:426: 				PRODUCT_BUNDLE_IDENTIFIER = com.example.devzeesEdutechaiClient.RunnerTests;
+devzees-edutechai-client/macos/Runner.xcodeproj/project.pbxproj:429: 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/devzees_edutechai_client.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/devzees_edutechai_client";
+devzees-edutechai-client/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme:18:                      BuildableName = "devzees_edutechai_client.app"
+devzees-edutechai-client/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme:36:                BuildableName = "devzees_edutechai_client.app"
+devzees-edutechai-client/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme:52:             BuildableName = "devzees_edutechai_client.app"
+devzees-edutechai-client/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme:87:             BuildableName = "devzees_edutechai_client.app"
+devzees-edutechai-client/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme:104:             BuildableName = "devzees_edutechai_client.app"
+devzees-edutechai-client/test/markdown_preview_test.dart:5: import 'package:devzees_edutechai_client/presentation/pages/learning/widgets/export/markdown_preview_dialog.dart';
+devzees-edutechai-client/test/markdown_preview_test.dart:6: import 'package:devzees_edutechai_client/presentation/pages/learning/widgets/workspace/mermaid_web_view.dart';
+devzees-edutechai-client/test/markdown_preview_test.dart:7: import 'package:devzees_edutechai_client/presentation/pages/learning/widgets/workspace/keep_alive_wrapper.dart';
+devzees-edutechai-client/test/markdown_preview_test.dart:69: # ⚡ EduTechAI — Learning Journey Summary
+devzees-edutechai-client/test/mobile_step_header_test.dart:3: import 'package:devzees_edutechai_client/core/theme/app_colors.dart';
+devzees-edutechai-client/test/mobile_step_header_test.dart:4: import 'package:devzees_edutechai_client/data/models/learning/milestone_step.dart';
+devzees-edutechai-client/test/mobile_step_header_test.dart:5: import 'package:devzees_edutechai_client/presentation/pages/learning/widgets/main_content/neural_inference_loader.dart';
+devzees-edutechai-client/test/mobile_step_header_test.dart:6: import 'package:devzees_edutechai_client/presentation/pages/learning/widgets/workspace/milestone_roadmap_stepper.dart';
+devzees-edutechai-client/test/mobile_step_header_test.dart:7: import 'package:devzees_edutechai_client/presentation/widgets/animated_tutor_icon.dart';
+devzees-edutechai-client/web/index.html:26:   <meta name="apple-mobile-web-app-title" content="devzees_edutechai_client">
+devzees-edutechai-client/web/index.html:32:   <title>devzees_edutechai_client</title>
+devzees-edutechai-client/web/manifest.json:2:     "name": "devzees_edutechai_client",
+devzees-edutechai-client/web/manifest.json:3:     "short_name": "devzees_edutechai_client",
+devzees-edutechai-client/windows/CMakeLists.txt:3: project(devzees_edutechai_client LANGUAGES CXX)
+devzees-edutechai-client/windows/CMakeLists.txt:7: set(BINARY_NAME "devzees_edutechai_client")
+devzees-edutechai-client/windows/runner/main.cpp:30:   if (!window.Create(L"devzees_edutechai_client", origin, size)) {
+devzees-edutechai-client/windows/runner/Runner.rc:93:             VALUE "FileDescription", "devzees_edutechai_client" "\0"
+devzees-edutechai-client/windows/runner/Runner.rc:95:             VALUE "InternalName", "devzees_edutechai_client" "\0"
+devzees-edutechai-client/windows/runner/Runner.rc:97:             VALUE "OriginalFilename", "devzees_edutechai_client.exe" "\0"
+devzees-edutechai-client/windows/runner/Runner.rc:98:             VALUE "ProductName", "devzees_edutechai_client" "\0"
