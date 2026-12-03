@@ -664,15 +664,17 @@ class YouTubeClient:
         }
 
         try:
-            async with httpx.AsyncClient() as client:
-                response = await client.get(
-                    f"{self._base_url}/search",
-                    params=params,
-                    timeout=10.0,
-                )
-                response.raise_for_status()
-                data = response.json()
-                self._daily_calls += 1
+            from services.http_client import get_shared_http_client
+
+            client = get_shared_http_client()
+            response = await client.get(
+                f"{self._base_url}/search",
+                params=params,
+                timeout=10.0,
+            )
+            response.raise_for_status()
+            data = response.json()
+            self._daily_calls += 1
 
             videos = []
             for item in data.get("items", []):
@@ -937,8 +939,8 @@ class YouTubeClient:
 
         # Tier 1: Try semantic search with ChromaDB
         try:
-            from services.vector_store import VectorStore
-            vs = VectorStore()
+            from services.vector_store import get_vector_store
+            vs = get_vector_store()
             best_match = await vs.find_best_timestamp(
                 video_id=video_id,
                 transcript=transcript,
@@ -1005,3 +1007,14 @@ class YouTubeClient:
             end_time=best_end,
             relevance_snippet=snippet,
         )
+
+
+_youtube_client: YouTubeClient | None = None
+
+
+def get_youtube_client() -> YouTubeClient:
+    """Return a shared YouTubeClient instance (preserves search cache & quota count)."""
+    global _youtube_client
+    if _youtube_client is None:
+        _youtube_client = YouTubeClient()
+    return _youtube_client

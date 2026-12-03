@@ -65,8 +65,8 @@ class AcademicResearcherAgent(BaseAgent):
         self.logger.info(f"Curating session landmark papers for topic: '{clean_topic}' (level={student_level}, mode={mode_val})")
 
         try:
-            from services.academic_client import AcademicClient
-            client = AcademicClient()
+            from services.academic_client import get_academic_client
+            client = get_academic_client()
 
             # Calibrate paper limits by mode
             if mode_val == "bite_sized":

@@ -14,6 +14,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from config import get_settings
 from services.database import close_db, init_db
+from services.http_client import close_shared_http_client
+from services.llm_client import close_llm_client
 
 logger = logging.getLogger(__name__)
 
@@ -39,6 +41,8 @@ async def lifespan(app: FastAPI):
     yield  # App runs here
 
     # ─── Shutdown ────────────────────────────────────────────
+    await close_shared_http_client()
+    await close_llm_client()
     await close_db()
     logger.info("EduTechAI shutdown complete.")
 

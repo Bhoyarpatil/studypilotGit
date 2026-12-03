@@ -85,7 +85,7 @@ class User(LoggedEntity, Base):
         "SessionRecord",
         back_populates="user",
         cascade="all, delete-orphan",
-        lazy="selectin",
+        lazy="select",
     )
 
     @property

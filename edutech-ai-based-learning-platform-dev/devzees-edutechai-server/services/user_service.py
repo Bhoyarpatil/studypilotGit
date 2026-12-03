@@ -6,6 +6,7 @@ Encapsulates database access and business logic for user management operations.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from datetime import datetime, timezone
 import math
@@ -40,6 +41,16 @@ class UserService:
         return bcrypt.checkpw(pw_bytes, hash_bytes)
 
     @staticmethod
+    async def hash_password_async(password: str) -> str:
+        """Offload CPU-bound bcrypt password hashing from the asyncio event loop."""
+        return await asyncio.to_thread(UserService.hash_password, password)
+
+    @staticmethod
+    async def verify_password_async(plain_password: str, hashed_password: str) -> bool:
+        """Offload CPU-bound bcrypt verification from the asyncio event loop."""
+        return await asyncio.to_thread(UserService.verify_password, plain_password, hashed_password)
+
+    @staticmethod
     async def create_user(db: AsyncSession, dto: UserCreateRequest) -> User:
         """
         Create a new user. Raises ConflictException if email already exists.
@@ -54,7 +65,7 @@ class UserService:
                 errors=f"A user with email '{dto.email}' already exists.",
             )
 
-        hashed_password = UserService.hash_password(dto.password)
+        hashed_password = await UserService.hash_password_async(dto.password)
 
         # Query default 'Free' subscription tier role dynamically from DB
         role_stmt = select(Role).where(Role.name == "Free", Role.retired == False)
@@ -143,13 +154,13 @@ class UserService:
         """
         user = await UserService.get_user_by_id(db, user_id)
 
-        if not UserService.verify_password(dto.old_password, user.password_hash):
+        if not await UserService.verify_password_async(dto.old_password, user.password_hash):
             raise BadRequestException(
                 error_code="INVALID_OLD_PASSWORD",
                 errors="Old password is incorrect.",
             )
 
-        user.password_hash = UserService.hash_password(dto.new_password)
+        user.password_hash = await UserService.hash_password_async(dto.new_password)
         await db.commit()
         await db.refresh(user)
         logger.info(f"Password changed for user: {user.id}")

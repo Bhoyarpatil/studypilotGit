@@ -87,6 +87,22 @@ class Settings(BaseSettings):
         description="Groq model to use when automatically falling back from Gemini",
     )
     llm_timeout: float = Field(default=120.0, description="Max timeout in seconds for LLM responses")
+    llm_connect_timeout: float = Field(default=5.0, description="TCP/TLS connect timeout in seconds for LLM APIs")
+    llm_read_timeout: float = Field(default=30.0, description="Read timeout in seconds for non-streaming LLM APIs")
+    llm_stream_timeout: float = Field(default=30.0, description="Per-chunk stream read timeout in seconds")
+    llm_overall_timeout: float = Field(default=60.0, description="Overall deadline in seconds for a single LLM call")
+    gemini_fast_fail_timeout: float = Field(
+        default=12.0,
+        description="Fast-fail read timeout (seconds) for Gemini when Groq fallback is configured",
+    )
+    llm_circuit_breaker_cooldown: float = Field(
+        default=60.0,
+        description="Seconds before half-open recovery probe after transient 5xx/timeout failures",
+    )
+    llm_circuit_breaker_quota_cooldown: float = Field(
+        default=300.0,
+        description="Seconds before retrying primary provider after daily quota exhaustion",
+    )
 
     # ─── Model Assignments (per agent) ──────────────────────────
     orchestrator_model: str = "llama-3.1-8b-instant"

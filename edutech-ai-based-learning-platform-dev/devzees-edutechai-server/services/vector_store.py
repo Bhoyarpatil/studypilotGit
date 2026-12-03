@@ -9,7 +9,9 @@ Uses ChromaDB with its default embedding model (all-MiniLM-L6-v2).
 
 from __future__ import annotations
 
+import asyncio
 import logging
+import threading
 from typing import Any
 
 import chromadb
@@ -31,6 +33,7 @@ class VectorStore:
         self.settings = get_settings()
         self._client: chromadb.ClientAPI | None = None
         self._collection: chromadb.Collection | None = None
+        self._lock = threading.Lock()
 
     @property
     def client(self) -> chromadb.ClientAPI:
@@ -96,39 +99,67 @@ class VectorStore:
     ) -> int:
         """
         Embed a video's transcript chunks into ChromaDB.
-        Skips if already embedded.
+        Skips if already embedded. Thread-safe across concurrent worker threads.
 
         Returns:
             Number of chunks embedded.
         """
-        # Check if already embedded
-        existing = self.collection.get(
+        with self._lock:
+            existing = self.collection.get(
+                where={"video_id": video_id},
+                limit=1,
+            )
+            if existing and existing["ids"]:
+                logger.info(f"Transcript for {video_id} already embedded. Skipping.")
+                return 0
+
+            chunks = self.chunk_transcript(video_id, transcript)
+            if not chunks:
+                return 0
+
+            self.collection.add(
+                ids=[c["id"] for c in chunks],
+                documents=[c["text"] for c in chunks],
+                metadatas=[
+                    {
+                        "video_id": c["video_id"],
+                        "start_time": c["start_time"],
+                        "end_time": c["end_time"],
+                    }
+                    for c in chunks
+                ],
+            )
+
+            logger.info(f"Embedded {len(chunks)} transcript chunks for video {video_id}")
+            return len(chunks)
+
+    def _find_best_timestamp_sync(
+        self,
+        video_id: str,
+        transcript: list[dict],
+        query: str,
+        n_results: int = 1,
+    ) -> dict | None:
+        """Synchronous ChromaDB embedding + semantic query executed inside worker thread."""
+        self.embed_transcript(video_id, transcript)
+
+        results = self.collection.query(
+            query_texts=[query],
+            n_results=n_results,
             where={"video_id": video_id},
-            limit=1,
-        )
-        if existing and existing["ids"]:
-            logger.info(f"Transcript for {video_id} already embedded. Skipping.")
-            return 0
-
-        chunks = self.chunk_transcript(video_id, transcript)
-        if not chunks:
-            return 0
-
-        self.collection.add(
-            ids=[c["id"] for c in chunks],
-            documents=[c["text"] for c in chunks],
-            metadatas=[
-                {
-                    "video_id": c["video_id"],
-                    "start_time": c["start_time"],
-                    "end_time": c["end_time"],
-                }
-                for c in chunks
-            ],
         )
 
-        logger.info(f"Embedded {len(chunks)} transcript chunks for video {video_id}")
-        return len(chunks)
+        if not results or not results["ids"] or not results["ids"][0]:
+            return None
+
+        metadata = results["metadatas"][0][0]  # type: ignore
+        document = results["documents"][0][0]  # type: ignore
+
+        return {
+            "start_time": int(metadata["start_time"]),
+            "end_time": int(metadata["end_time"]),
+            "snippet": document[:200],
+        }
 
     async def find_best_timestamp(
         self,
@@ -140,31 +171,24 @@ class VectorStore:
         """
         Find the transcript chunk most relevant to the query.
 
-        Embeds the transcript if not already stored, then performs
-        semantic search filtered to the specific video.
-
-        Returns:
-            Dict with start_time, end_time, and snippet, or None if no match.
+        Offloads synchronous ChromaDB client init, embedding, and query
+        off the asyncio event loop via asyncio.to_thread().
         """
-        # Ensure transcript is embedded
-        self.embed_transcript(video_id, transcript)
-
-        # Semantic search filtered to this video
-        results = self.collection.query(
-            query_texts=[query],
-            n_results=n_results,
-            where={"video_id": video_id},
+        return await asyncio.to_thread(
+            self._find_best_timestamp_sync,
+            video_id,
+            transcript,
+            query,
+            n_results,
         )
 
-        if not results or not results["ids"] or not results["ids"][0]:
-            return None
 
-        # Get the best match
-        metadata = results["metadatas"][0][0]  # type: ignore
-        document = results["documents"][0][0]  # type: ignore
+_vector_store: VectorStore | None = None
 
-        return {
-            "start_time": int(metadata["start_time"]),
-            "end_time": int(metadata["end_time"]),
-            "snippet": document[:200],
-        }
+
+def get_vector_store() -> VectorStore:
+    """Return the singleton VectorStore instance."""
+    global _vector_store
+    if _vector_store is None:
+        _vector_store = VectorStore()
+    return _vector_store

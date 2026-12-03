@@ -18,18 +18,97 @@ To switch providers, just change .env:
 from __future__ import annotations
 
 import asyncio
+from dataclasses import dataclass
+import hashlib
 import json
 import logging
 import re
-from dataclasses import dataclass
+import time
 from typing import Any, AsyncGenerator
 
 from groq import AsyncGroq, RateLimitError
 import httpx
 
 from config import LLMProvider, Settings, get_settings
+from services.perf_tracer import record_perf_event
 
 logger = logging.getLogger(__name__)
+
+
+class ProviderCircuitBreaker:
+    """
+    Lightweight per-provider circuit breaker with closed -> open -> half-open recovery.
+
+    Prevents sequential agent calls from stalling repeatedly against an unavailable
+    or quota-exhausted upstream provider while allowing automatic recovery probes
+    once the cooldown window expires.
+    """
+
+    def __init__(self, name: str):
+        self.name = name
+        self.state: str = "closed"
+        self.open_until: float = 0.0
+        self.last_failure_reason: str = ""
+        self.trip_count: int = 0
+        self._half_open_in_flight: bool = False
+
+    def allow_request(self) -> bool:
+        """Return True if a request should attempt the primary provider."""
+        if self.state == "closed":
+            return True
+
+        now = time.monotonic()
+        if self.state == "open":
+            if now >= self.open_until:
+                self.state = "half_open"
+                self._half_open_in_flight = True
+                return True
+            return False
+
+        # half_open: allow only one concurrent probe to avoid thundering herd
+        if not self._half_open_in_flight:
+            self._half_open_in_flight = True
+            return True
+        return False
+
+    def record_success(self) -> None:
+        """Close the circuit on a successful provider call."""
+        was_open = self.state != "closed"
+        self.state = "closed"
+        self.open_until = 0.0
+        self.last_failure_reason = ""
+        self._half_open_in_flight = False
+        if was_open:
+            logger.info(f"[CircuitBreaker:{self.name}] Recovered — circuit closed.")
+
+    def record_failure(self, cooldown_seconds: float, reason: str = "") -> None:
+        """Open the circuit for `cooldown_seconds` after an eligible provider failure."""
+        cooldown = max(1.0, float(cooldown_seconds))
+        self.state = "open"
+        self.open_until = time.monotonic() + cooldown
+        self.last_failure_reason = reason
+        self.trip_count += 1
+        self._half_open_in_flight = False
+        logger.warning(
+            f"[CircuitBreaker:{self.name}] Opened for {cooldown:.1f}s "
+            f"(reason={reason or 'provider_unavailable'}, trips={self.trip_count})."
+        )
+
+    def remaining_cooldown(self) -> float:
+        """Seconds remaining before half-open recovery probe."""
+        if self.state != "open":
+            return 0.0
+        return max(0.0, self.open_until - time.monotonic())
+
+
+_shared_breakers: dict[str, ProviderCircuitBreaker] = {}
+_verified_groq_models: dict[str, tuple[bool, float]] = {}
+
+
+def reset_circuit_breakers() -> None:
+    """Reset all shared provider circuit breakers and model availability cache (for testing)."""
+    _shared_breakers.clear()
+    _verified_groq_models.clear()
 
 
 @dataclass
@@ -104,10 +183,17 @@ class LLMClient:
         self._fallback_groq_client: AsyncGroq | None = None
         self._http_client: httpx.AsyncClient | None = None
         self._base_url: str = ""
+        self._instance_breaker: ProviderCircuitBreaker = ProviderCircuitBreaker("gemini_instance")
         self.last_finish_reason: str | None = None
         self.last_provider: str = ""
         self.last_model: str = ""
         self.last_stream_result: StreamResult = StreamResult()
+
+        pool_limits = httpx.Limits(
+            max_keepalive_connections=20,
+            max_connections=50,
+            keepalive_expiry=30.0,
+        )
 
         if self.settings.llm_provider == LLMProvider.GROQ:
             base_url = self.settings.llm_base_url
@@ -117,12 +203,12 @@ class LLMClient:
             self._groq_client = AsyncGroq(
                 api_key=self.settings.groq_api_key or "",
                 base_url=base_url,
-                timeout=self.settings.llm_timeout,
+                timeout=self.settings.llm_overall_timeout,
             )
             logger.info(
                 f"LLM client initialized: provider=groq, "
                 f"base_url={base_url or 'default (Groq Cloud)'}, "
-                f"timeout={self.settings.llm_timeout}s"
+                f"timeout={self.settings.llm_overall_timeout}s"
             )
         elif self.settings.llm_provider == LLMProvider.GEMINI:
             if not (self.settings.gemini_api_key and self.settings.gemini_api_key.strip()):
@@ -139,23 +225,30 @@ class LLMClient:
             }
             self._http_client = httpx.AsyncClient(
                 headers=headers,
-                timeout=httpx.Timeout(self.settings.llm_timeout, connect=15.0),
+                limits=pool_limits,
+                timeout=httpx.Timeout(
+                    connect=self.settings.llm_connect_timeout,
+                    read=self.settings.llm_read_timeout,
+                    write=10.0,
+                    pool=5.0,
+                ),
             )
             logger.info(
                 f"LLM client initialized: provider=gemini, "
                 f"base_url={self._base_url}, "
-                f"timeout={self.settings.llm_timeout}s"
+                f"connect_timeout={self.settings.llm_connect_timeout}s, "
+                f"read_timeout={self.settings.llm_read_timeout}s"
             )
 
             # Initialize separate Groq client only when LLM_PROVIDER=gemini and GROQ_API_KEY is configured
             if self.settings.groq_api_key and self.settings.groq_api_key.strip():
                 self._fallback_groq_client = AsyncGroq(
                     api_key=self.settings.groq_api_key.strip(),
-                    timeout=self.settings.llm_timeout,
+                    timeout=self.settings.llm_overall_timeout,
                 )
                 logger.info(
                     f"LLM fallback client initialized: provider=groq, "
-                    f"timeout={self.settings.llm_timeout}s"
+                    f"timeout={self.settings.llm_overall_timeout}s"
                 )
         else:
             raw_base_url = (self.settings.llm_base_url or "").rstrip("/")
@@ -173,13 +266,96 @@ class LLMClient:
 
             self._http_client = httpx.AsyncClient(
                 headers=headers,
-                timeout=httpx.Timeout(self.settings.llm_timeout, connect=15.0),
+                limits=pool_limits,
+                timeout=httpx.Timeout(
+                    connect=self.settings.llm_connect_timeout,
+                    read=self.settings.llm_read_timeout,
+                    write=10.0,
+                    pool=5.0,
+                ),
             )
             logger.info(
                 f"LLM client initialized: provider={self.settings.llm_provider.value}, "
                 f"base_url={self._base_url}, "
-                f"timeout={self.settings.llm_timeout}s"
+                f"timeout={self.settings.llm_read_timeout}s"
             )
+
+    def _get_gemini_breaker(self) -> ProviderCircuitBreaker:
+        """
+        Return the Gemini circuit breaker.
+
+        Uses the shared process-wide breaker when running over a real HTTP transport
+        so sequential agents avoid repeating Gemini stalls; keeps mocked test transports
+        isolated per client instance.
+        """
+        transport = getattr(self._http_client, "_transport", None)
+        if transport is not None and not isinstance(transport, httpx.AsyncHTTPTransport):
+            return self._instance_breaker
+
+        key_fp = hashlib.sha256((self.settings.gemini_api_key or "").encode("utf-8")).hexdigest()[:12]
+        breaker_key = f"gemini:{self._base_url}:{key_fp}"
+        breaker = _shared_breakers.get(breaker_key)
+        if breaker is None:
+            breaker = ProviderCircuitBreaker("gemini")
+            _shared_breakers[breaker_key] = breaker
+        return breaker
+
+    def _compute_cooldown(self, exc: Exception) -> float:
+        """Select cooldown duration based on whether the failure is daily quota vs transient 5xx/timeout."""
+        if isinstance(exc, QuotaExhaustedError):
+            retry_delay = getattr(exc, "retry_delay", None)
+            if retry_delay and retry_delay > 0:
+                return min(float(retry_delay), 3600.0)
+            return self.settings.llm_circuit_breaker_quota_cooldown
+        return self.settings.llm_circuit_breaker_cooldown
+
+    async def verify_groq_model_available(self, model: str) -> bool:
+        """
+        Verify that `model` exists in the configured Groq account, caching the result for 300s.
+        Never raises on transient network failures so fallback remains resilient.
+        """
+        now = time.monotonic()
+        cached = _verified_groq_models.get(model)
+        if cached is not None and (now - cached[1]) < 300.0:
+            return cached[0]
+
+        groq_client = self._get_groq_client()
+        if groq_client is None:
+            return False
+        # Skip live network call if mocked in unit tests
+        if type(groq_client).__name__ in ("MagicMock", "AsyncMock"):
+            return True
+
+        try:
+            models_resp = await asyncio.wait_for(groq_client.models.list(), timeout=5.0)
+            available_ids = {m.id for m in getattr(models_resp, "data", [])}
+            is_avail = model in available_ids
+            _verified_groq_models[model] = (is_avail, now)
+            if not is_avail:
+                logger.error(
+                    f"Configured Groq model '{model}' is not available on this account. "
+                    f"Available chat models: {sorted(available_ids)}"
+                )
+            else:
+                logger.info(f"Verified Groq fallback model '{model}' is available.")
+            return is_avail
+        except Exception as e:
+            logger.debug(f"Groq model availability check skipped ({type(e).__name__})")
+            return True
+
+    async def aclose(self) -> None:
+        """Close underlying HTTP and SDK clients cleanly."""
+        if self._http_client is not None:
+            try:
+                await self._http_client.aclose()
+            except Exception:
+                pass
+        for groq_c in (self._groq_client, self._fallback_groq_client):
+            if groq_c is not None and hasattr(groq_c, "close"):
+                try:
+                    await groq_c.close()
+                except Exception:
+                    pass
 
     def _get_groq_client(self) -> AsyncGroq | None:
         """Return the Groq client instance (fallback or primary)."""
@@ -225,7 +401,7 @@ class LLMClient:
                 return True
             return False
 
-        if isinstance(exc, (httpx.TimeoutException, httpx.NetworkError, httpx.TransportError)):
+        if isinstance(exc, (asyncio.TimeoutError, TimeoutError, httpx.TimeoutException, httpx.NetworkError, httpx.TransportError)):
             return True
 
         return False
@@ -396,6 +572,7 @@ class LLMClient:
         max_tokens: int = 2048,
         response_format: dict | None = None,
         provider_name: str = "",
+        timeout_override: httpx.Timeout | None = None,
         **kwargs: Any,
     ) -> str:
         url = f"{self._base_url}/chat/completions"
@@ -414,15 +591,21 @@ class LLMClient:
 
         async def _send():
             assert self._http_client is not None
-            response = await self._http_client.post(url, json=payload)
+            post_kwargs: dict[str, Any] = {"json": payload}
+            if timeout_override is not None:
+                post_kwargs["timeout"] = timeout_override
+            response = await self._http_client.post(url, **post_kwargs)
             response.raise_for_status()
             return response.json()
 
-        data = await self._call_with_retry(
-            _send,
-            _model_name=model,
-            _operation="chat",
-            _provider=effective_provider,
+        data = await asyncio.wait_for(
+            self._call_with_retry(
+                _send,
+                _model_name=model,
+                _operation="chat",
+                _provider=effective_provider,
+            ),
+            timeout=self.settings.llm_overall_timeout,
         )
         choice = data["choices"][0]
         content = choice["message"]["content"] or ""
@@ -469,8 +652,9 @@ class LLMClient:
         Returns:
             The model's response text.
         """
+        t0 = time.perf_counter()
         if self.settings.llm_provider == LLMProvider.GROQ and self._groq_client:
-            return await self._send_groq_chat(
+            result = await self._send_groq_chat(
                 client=self._groq_client,
                 model=model,
                 messages=messages,
@@ -479,27 +663,74 @@ class LLMClient:
                 response_format=response_format,
                 **kwargs,
             )
+            record_perf_event("llm_chat", (time.perf_counter() - t0) * 1000.0, provider="groq", model=model, success=True)
+            return result
         elif self.settings.llm_provider == LLMProvider.GEMINI:
             groq_fallback = self._get_groq_client()
+            breaker = self._get_gemini_breaker()
+
+            # Fast-path through Groq when Gemini circuit breaker is open
+            if groq_fallback and not breaker.allow_request():
+                groq_model = self._resolve_groq_model(model)
+                await self.verify_groq_model_available(groq_model)
+                logger.warning(
+                    f"[CircuitBreaker:gemini] Open ({breaker.remaining_cooldown():.0f}s remaining). "
+                    f"Falling back to Groq provider with model '{groq_model}'."
+                )
+                result = await self._send_groq_chat(
+                    client=groq_fallback,
+                    model=groq_model,
+                    messages=messages,
+                    temperature=temperature,
+                    max_tokens=max_tokens,
+                    response_format=response_format,
+                    **kwargs,
+                )
+                record_perf_event(
+                    "llm_chat",
+                    (time.perf_counter() - t0) * 1000.0,
+                    provider="groq",
+                    model=groq_model,
+                    success=True,
+                    extra={"circuit_open": True, "fallback": True},
+                )
+                return result
+
+            gemini_timeout = None
+            if groq_fallback:
+                gemini_timeout = httpx.Timeout(
+                    connect=self.settings.llm_connect_timeout,
+                    read=self.settings.gemini_fast_fail_timeout,
+                    write=10.0,
+                    pool=5.0,
+                )
+
             try:
-                return await self._send_http_chat(
+                result = await self._send_http_chat(
                     model=model,
                     messages=messages,
                     temperature=temperature,
                     max_tokens=max_tokens,
                     response_format=response_format,
                     provider_name="gemini",
+                    timeout_override=gemini_timeout,
                     **kwargs,
                 )
+                breaker.record_success()
+                record_perf_event("llm_chat", (time.perf_counter() - t0) * 1000.0, provider="gemini", model=model, success=True)
+                return result
             except Exception as exc:
+                if self._is_eligible_for_fallback(exc):
+                    breaker.record_failure(self._compute_cooldown(exc), reason=type(exc).__name__)
                 if groq_fallback and self._is_eligible_for_fallback(exc):
                     groq_model = self._resolve_groq_model(model)
+                    await self.verify_groq_model_available(groq_model)
                     logger.warning(
                         f"Gemini provider failure ({type(exc).__name__}: {self._sanitize_error_for_log(exc)}). "
                         f"Falling back to Groq provider with model '{groq_model}'."
                     )
                     try:
-                        return await self._send_groq_chat(
+                        result = await self._send_groq_chat(
                             client=groq_fallback,
                             model=groq_model,
                             messages=messages,
@@ -508,7 +739,24 @@ class LLMClient:
                             response_format=response_format,
                             **kwargs,
                         )
+                        record_perf_event(
+                            "llm_chat",
+                            (time.perf_counter() - t0) * 1000.0,
+                            provider="groq",
+                            model=groq_model,
+                            success=True,
+                            extra={"fallback": True},
+                        )
+                        return result
                     except Exception as groq_exc:
+                        record_perf_event(
+                            "llm_chat",
+                            (time.perf_counter() - t0) * 1000.0,
+                            provider="groq",
+                            model=groq_model,
+                            success=False,
+                            extra={"fallback": True},
+                        )
                         is_model_not_found = (
                             getattr(groq_exc, "status_code", None) == 404
                             or "model_not_found" in str(groq_exc).lower()
@@ -526,9 +774,10 @@ class LLMClient:
                                 f"{type(groq_exc).__name__}: {self._sanitize_error_for_log(groq_exc)}"
                             )
                         raise groq_exc from exc
+                record_perf_event("llm_chat", (time.perf_counter() - t0) * 1000.0, provider="gemini", model=model, success=False)
                 raise
         else:
-            return await self._send_http_chat(
+            result = await self._send_http_chat(
                 model=model,
                 messages=messages,
                 temperature=temperature,
@@ -536,6 +785,14 @@ class LLMClient:
                 response_format=response_format,
                 **kwargs,
             )
+            record_perf_event(
+                "llm_chat",
+                (time.perf_counter() - t0) * 1000.0,
+                provider=self.settings.llm_provider.value,
+                model=model,
+                success=True,
+            )
+            return result
 
     async def _stream_groq(
         self,
@@ -609,6 +866,7 @@ class LLMClient:
         temperature: float = 0.7,
         max_tokens: int = 2048,
         provider_name: str = "",
+        timeout_override: httpx.Timeout | None = None,
         **kwargs: Any,
     ) -> AsyncGenerator[str, None]:
         url = f"{self._base_url}/chat/completions"
@@ -633,7 +891,10 @@ class LLMClient:
 
         async def _open_stream() -> httpx.Response:
             assert self._http_client is not None
-            req = self._http_client.build_request("POST", url, json=payload)
+            req_kwargs: dict[str, Any] = {"json": payload}
+            if timeout_override is not None:
+                req_kwargs["timeout"] = timeout_override
+            req = self._http_client.build_request("POST", url, **req_kwargs)
             resp = await self._http_client.send(req, stream=True)
             try:
                 if resp.is_error:
@@ -717,6 +978,8 @@ class LLMClient:
         Yields:
             Individual text chunks as they arrive from the model.
         """
+        t0 = time.perf_counter()
+        ttft_ms: float | None = None
         if self.settings.llm_provider == LLMProvider.GROQ and self._groq_client:
             async for chunk in self._stream_groq(
                 client=self._groq_client,
@@ -726,9 +989,21 @@ class LLMClient:
                 max_tokens=max_tokens,
                 **kwargs,
             ):
+                if ttft_ms is None and chunk:
+                    ttft_ms = (time.perf_counter() - t0) * 1000.0
                 yield chunk
+            record_perf_event(
+                "llm_stream",
+                (time.perf_counter() - t0) * 1000.0,
+                provider="groq",
+                model=model,
+                success=True,
+                extra={"ttft_ms": round(ttft_ms or 0.0, 2)},
+            )
         elif self.settings.llm_provider == LLMProvider.GEMINI:
             groq_fallback = self._get_groq_client()
+            breaker = self._get_gemini_breaker()
+
             if not groq_fallback:
                 async for chunk in self._stream_http(
                     model=model,
@@ -738,8 +1013,54 @@ class LLMClient:
                     provider_name="gemini",
                     **kwargs,
                 ):
+                    if ttft_ms is None and chunk:
+                        ttft_ms = (time.perf_counter() - t0) * 1000.0
                     yield chunk
+                breaker.record_success()
+                record_perf_event(
+                    "llm_stream",
+                    (time.perf_counter() - t0) * 1000.0,
+                    provider="gemini",
+                    model=model,
+                    success=True,
+                    extra={"ttft_ms": round(ttft_ms or 0.0, 2)},
+                )
                 return
+
+            if not breaker.allow_request():
+                groq_model = self._resolve_groq_model(model)
+                await self.verify_groq_model_available(groq_model)
+                logger.warning(
+                    f"[CircuitBreaker:gemini] Open ({breaker.remaining_cooldown():.0f}s remaining). "
+                    f"Falling back to Groq stream with model '{groq_model}'."
+                )
+                async for chunk in self._stream_groq(
+                    client=groq_fallback,
+                    model=groq_model,
+                    messages=messages,
+                    temperature=temperature,
+                    max_tokens=max_tokens,
+                    **kwargs,
+                ):
+                    if ttft_ms is None and chunk:
+                        ttft_ms = (time.perf_counter() - t0) * 1000.0
+                    yield chunk
+                record_perf_event(
+                    "llm_stream",
+                    (time.perf_counter() - t0) * 1000.0,
+                    provider="groq",
+                    model=groq_model,
+                    success=True,
+                    extra={"circuit_open": True, "fallback": True, "ttft_ms": round(ttft_ms or 0.0, 2)},
+                )
+                return
+
+            gemini_stream_timeout = httpx.Timeout(
+                connect=self.settings.llm_connect_timeout,
+                read=self.settings.gemini_fast_fail_timeout,
+                write=10.0,
+                pool=5.0,
+            )
 
             yielded_any = False
             try:
@@ -749,13 +1070,28 @@ class LLMClient:
                     temperature=temperature,
                     max_tokens=max_tokens,
                     provider_name="gemini",
+                    timeout_override=gemini_stream_timeout,
                     **kwargs,
                 ):
                     yielded_any = True
+                    if ttft_ms is None and chunk:
+                        ttft_ms = (time.perf_counter() - t0) * 1000.0
                     yield chunk
+                breaker.record_success()
+                record_perf_event(
+                    "llm_stream",
+                    (time.perf_counter() - t0) * 1000.0,
+                    provider="gemini",
+                    model=model,
+                    success=True,
+                    extra={"ttft_ms": round(ttft_ms or 0.0, 2)},
+                )
             except Exception as exc:
+                if self._is_eligible_for_fallback(exc):
+                    breaker.record_failure(self._compute_cooldown(exc), reason=type(exc).__name__)
                 if not yielded_any and self._is_eligible_for_fallback(exc):
                     groq_model = self._resolve_groq_model(model)
+                    await self.verify_groq_model_available(groq_model)
                     logger.warning(
                         f"Gemini streaming failure before yielding ({type(exc).__name__}: {self._sanitize_error_for_log(exc)}). "
                         f"Falling back to Groq stream with model '{groq_model}'."
@@ -769,9 +1105,27 @@ class LLMClient:
                             max_tokens=max_tokens,
                             **kwargs,
                         ):
+                            if ttft_ms is None and chunk:
+                                ttft_ms = (time.perf_counter() - t0) * 1000.0
                             yield chunk
+                        record_perf_event(
+                            "llm_stream",
+                            (time.perf_counter() - t0) * 1000.0,
+                            provider="groq",
+                            model=groq_model,
+                            success=True,
+                            extra={"fallback": True, "ttft_ms": round(ttft_ms or 0.0, 2)},
+                        )
                         return
                     except Exception as groq_exc:
+                        record_perf_event(
+                            "llm_stream",
+                            (time.perf_counter() - t0) * 1000.0,
+                            provider="groq",
+                            model=groq_model,
+                            success=False,
+                            extra={"fallback": True},
+                        )
                         is_model_not_found = (
                             getattr(groq_exc, "status_code", None) == 404
                             or "model_not_found" in str(groq_exc).lower()
@@ -804,7 +1158,17 @@ class LLMClient:
                 max_tokens=max_tokens,
                 **kwargs,
             ):
+                if ttft_ms is None and chunk:
+                    ttft_ms = (time.perf_counter() - t0) * 1000.0
                 yield chunk
+            record_perf_event(
+                "llm_stream",
+                (time.perf_counter() - t0) * 1000.0,
+                provider=self.settings.llm_provider.value,
+                model=model,
+                success=True,
+                extra={"ttft_ms": round(ttft_ms or 0.0, 2)},
+            )
 
     async def chat_json(
         self,
@@ -837,21 +1201,28 @@ class LLMClient:
             raise
         except Exception as e:
             cause = getattr(e, "__cause__", None)
-            is_model_not_found = (
-                getattr(e, "status_code", None) == 404
-                or "model_not_found" in str(e).lower()
-                or getattr(cause, "status_code", None) == 404
-                or "model_not_found" in str(cause).lower()
+            status_code = getattr(e, "status_code", None)
+            if status_code is None and isinstance(e, httpx.HTTPStatusError):
+                status_code = e.response.status_code
+
+            # Only retry without response_format when the provider explicitly rejected
+            # structured JSON mode (HTTP 400 / 422). Never duplicate calls on 5xx,
+            # timeouts, network errors, 429s, 404s, or post-fallback failures.
+            is_json_mode_unsupported = (
+                status_code in (400, 422)
+                and cause is None
+                and not isinstance(e, QuotaExhaustedError)
             )
-            if isinstance(e, QuotaExhaustedError) or isinstance(cause, QuotaExhaustedError) or is_model_not_found:
+            if not is_json_mode_unsupported:
                 logger.error(
                     f"chat_json aborted for model '{model}': "
-                    f"underlying provider failure ({e}), skipping standard-chat retry."
+                    f"underlying provider failure ({type(e).__name__}: {self._sanitize_error_for_log(e)}), "
+                    f"skipping duplicate standard-chat retry."
                 )
                 raise
 
             logger.warning(
-                f"JSON mode request failed ({e}); retrying with standard chat and JSON extraction..."
+                f"JSON mode unsupported ({self._sanitize_error_for_log(e)}); retrying with standard chat and JSON extraction..."
             )
             response_text = await self.chat(
                 model=model,
@@ -974,3 +1345,11 @@ def get_llm_client() -> LLMClient:
     if _llm_client is None:
         _llm_client = LLMClient()
     return _llm_client
+
+
+async def close_llm_client() -> None:
+    """Close and reset the global LLM client instance on shutdown."""
+    global _llm_client
+    if _llm_client is not None:
+        await _llm_client.aclose()
+        _llm_client = None

@@ -34,6 +34,7 @@ from agents.socratic_tutor import SocraticTutorAgent
 from agents.synthesizer import SynthesizerAgent
 from models.schemas import ErrorEvent
 from models.shared_memory import SharedMemory
+from services.perf_tracer import record_perf_event, set_trace_id, reset_trace_id
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -100,28 +101,44 @@ step_guard = StepGenerationGuard()
 
 
 class ConnectionManager:
-    """Manages active WebSocket connections."""
+    """Manages active WebSocket connections and per-session send serialization."""
 
     def __init__(self):
         self.active_connections: dict[str, WebSocket] = {}
+        self._send_locks: dict[str, asyncio.Lock] = {}
+
+    def _get_lock(self, session_id: str) -> asyncio.Lock:
+        lock = self._send_locks.get(session_id)
+        if lock is None:
+            lock = asyncio.Lock()
+            self._send_locks[session_id] = lock
+        return lock
 
     async def connect(self, session_id: str, websocket: WebSocket):
         await websocket.accept()
         self.active_connections[session_id] = websocket
+        self._send_locks.setdefault(session_id, asyncio.Lock())
         logger.info(f"WebSocket connected: session={session_id}")
 
-    def disconnect(self, session_id: str):
+    def disconnect(self, session_id: str, websocket: WebSocket | None = None):
+        if websocket is not None and self.active_connections.get(session_id) is not websocket:
+            return
         self.active_connections.pop(session_id, None)
+        self._send_locks.pop(session_id, None)
         logger.info(f"WebSocket disconnected: session={session_id}")
 
     async def send_event(self, session_id: str, event):
-        """Send a typed event as JSON to the client."""
+        """Send a typed event as JSON to the client safely across concurrent tasks."""
         ws = self.active_connections.get(session_id)
-        if ws:
-            try:
-                await ws.send_json(event.model_dump(mode="json"))
-            except Exception as e:
-                logger.error(f"Failed to send event to {session_id}: {e}")
+        if not ws:
+            return
+        async with self._get_lock(session_id):
+            ws = self.active_connections.get(session_id)
+            if ws:
+                try:
+                    await ws.send_json(event.model_dump(mode="json"))
+                except Exception as e:
+                    logger.error(f"Failed to send event to {session_id}: {e}")
 
 
 manager = ConnectionManager()
@@ -163,56 +180,67 @@ async def learning_websocket(websocket: WebSocket, session_id: str):
         plan_event = synthesizer.create_plan_event(memory)
         await manager.send_event(session_id, plan_event)
 
-        # Main event loop — wait for client commands
-        while True:
-            try:
-                raw = await websocket.receive_text()
-                message = json.loads(raw)
-                action = message.get("action", "")
+        active_step_tasks: set[asyncio.Task] = set()
 
-                if action == "start_step":
-                    step_index = message.get("step_index", memory.current_step_index)
-                    await _process_step(session_id, memory, step_index, synthesizer)
+        def _spawn_step(target_step_index: int) -> None:
+            task = asyncio.create_task(
+                _process_step(session_id, memory, target_step_index, synthesizer)
+            )
+            active_step_tasks.add(task)
+            task.add_done_callback(active_step_tasks.discard)
 
-                elif action == "next_step":
-                    if memory.is_complete:
-                        await websocket.send_json({
-                            "event_type": "session_complete",
-                            "session_id": session_id,
-                            "total_xp": memory.xp_earned,
-                            "message": "Congratulations! You've completed all steps!",
-                        })
+        try:
+            # Main event loop — wait for client commands
+            while True:
+                try:
+                    raw = await websocket.receive_text()
+                    message = json.loads(raw)
+                    action = message.get("action", "")
+
+                    if action == "start_step":
+                        step_index = message.get("step_index", memory.current_step_index)
+                        _spawn_step(step_index)
+
+                    elif action == "next_step":
+                        if memory.is_complete:
+                            await websocket.send_json({
+                                "event_type": "session_complete",
+                                "session_id": session_id,
+                                "total_xp": memory.xp_earned,
+                                "message": "Congratulations! You've completed all steps!",
+                            })
+                        else:
+                            _spawn_step(memory.current_step_index)
+
+                    elif action == "chat":
+                        # Handle follow-up student questions
+                        student_message = message.get("content", "")
+                        if student_message:
+                            await _handle_chat(session_id, memory, student_message)
+
                     else:
-                        await _process_step(
-                            session_id,
-                            memory,
-                            memory.current_step_index,
-                            synthesizer,
-                        )
+                        await websocket.send_json({
+                            "event_type": "error",
+                            "message": f"Unknown action: '{action}'. Use 'start_step', 'next_step', or 'chat'.",
+                        })
 
-                elif action == "chat":
-                    # Handle follow-up student questions
-                    student_message = message.get("content", "")
-                    if student_message:
-                        await _handle_chat(session_id, memory, student_message)
-
-                else:
+                except json.JSONDecodeError:
                     await websocket.send_json({
                         "event_type": "error",
-                        "message": f"Unknown action: '{action}'. Use 'start_step', 'next_step', or 'chat'.",
+                        "message": "Invalid JSON. Send: {\"action\": \"start_step\", \"step_index\": 0}",
                     })
-
-            except json.JSONDecodeError:
-                await websocket.send_json({
-                    "event_type": "error",
-                    "message": "Invalid JSON. Send: {\"action\": \"start_step\", \"step_index\": 0}",
-                })
+        finally:
+            for t in list(active_step_tasks):
+                if not t.done():
+                    t.cancel()
+            if active_step_tasks:
+                await asyncio.gather(*active_step_tasks, return_exceptions=True)
 
     except WebSocketDisconnect:
-        manager.disconnect(session_id)
+        manager.disconnect(session_id, websocket)
     except Exception as e:
         logger.error(f"WebSocket error for session {session_id}: {e}")
-        manager.disconnect(session_id)
+        manager.disconnect(session_id, websocket)
 
 
 async def _process_step(
@@ -222,13 +250,13 @@ async def _process_step(
     synthesizer: SynthesizerAgent,
 ):
     """
-    Run all agents for a given step and stream their outputs.
+    Run all agents for a given step and stream their outputs incrementally.
 
-    Execution order:
-    1. Socratic Tutor (streamed token-by-token)
-    2. YouTube Curator + Academic Researcher (parallel, non-blocking)
-    3. Quiz Agent (after tutor completes — needs explanation context)
-    4. Step complete event
+    Execution order (non-blocking independent fan-out):
+    1. YouTube Curator + Academic Researcher start concurrently and emit events immediately on completion.
+    2. Socratic Tutor streams chunks immediately, followed immediately by its is_final marker & Socratic questions.
+    3. Quiz Agent starts as soon as Tutor explanation completes (Tutor -> Quiz dependency preserved) and emits quiz immediately.
+    4. Session state is persisted and step_complete is emitted strictly last.
     """
     ws = manager.active_connections.get(session_id)
     if not ws:
@@ -258,113 +286,177 @@ async def _process_step(
 
         memory.current_step_index = step_index
         logger.info(f"Processing step {step_index} for session {session_id}")
-        step_start_time = time.time()
+        step_start_perf = time.perf_counter()
+        trace_token = set_trace_id(f"{session_id}:s{step_index}")
 
-        async def _timed_execute(agent, memory, step_index, name):
-            t0 = time.time()
+        async def _timed_execute(agent, mem, idx, name):
+            t0 = time.perf_counter()
             try:
-                res = await agent.execute(memory, step_index)
-                logger.info(f"[{name}] finished in {time.time() - t0:.2f}s")
+                res = await agent.execute(mem, idx)
+                logger.info(f"[{name}] finished in {time.perf_counter() - t0:.2f}s")
                 return res
+            except asyncio.CancelledError:
+                logger.info(f"[{name}] cancelled for session={session_id}, step={idx}")
+                raise
             except Exception as e:
-                logger.error(f"[{name}] failed in {time.time() - t0:.2f}s: {e}")
-                raise e
+                logger.error(f"[{name}] failed in {time.perf_counter() - t0:.2f}s: {e}")
+                raise
 
-        # ─── 1. Start parallel background tasks (YouTube + Academic Researcher) ─
         step = memory.steps[step_index] if step_index < len(memory.steps) else None
+        youtube_task: asyncio.Task | None = None
+        academic_task: asyncio.Task | None = None
+        quiz_task: asyncio.Task | None = None
 
-        try:
-            from agents.youtube_curator import YouTubeCuratorAgent
-            youtube_agent = YouTubeCuratorAgent()
-            youtube_task = None
-            if step and not step.videos:
-                youtube_task = asyncio.create_task(_timed_execute(youtube_agent, memory, step_index, "YouTubeCuratorAgent"))
-        except Exception as e:
-            logger.warning(f"Failed to initialize YouTubeCuratorAgent: {e}")
-            youtube_task = None
-
-        try:
-            from agents.academic_researcher import AcademicResearcherAgent
-            academic_agent = AcademicResearcherAgent()
-            academic_task = None
-            if step and not step.papers:
-                academic_task = asyncio.create_task(_timed_execute(academic_agent, memory, step_index, "AcademicResearcherAgent"))
-        except Exception as e:
-            logger.warning(f"Failed to initialize AcademicResearcherAgent: {e}")
-            academic_task = None
-
-        # ─── 2. Stream Socratic Tutor explanation ────────────────
-        tutor_start = time.time()
-        tutor = SocraticTutorAgent()
-        try:
-            async for chunk in tutor.stream_explanation(memory, step_index):
-                event = synthesizer.create_explanation_chunk_event(
-                    memory, step_index, chunk, is_final=False
+        async def _run_and_emit_youtube():
+            try:
+                if step and not step.videos:
+                    from agents.youtube_curator import YouTubeCuratorAgent
+                    youtube_agent = YouTubeCuratorAgent()
+                    await _timed_execute(youtube_agent, memory, step_index, "YouTubeCuratorAgent")
+                for ev in synthesizer.create_youtube_clip_events(memory, step_index):
+                    await manager.send_event(session_id, ev)
+                record_perf_event(
+                    "ws.youtube_delivered",
+                    duration_ms=(time.perf_counter() - step_start_perf) * 1000,
+                    extra={"clips": len(step.videos) if step else 0},
                 )
-                await manager.send_event(session_id, event)
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:
+                logger.warning(f"[YouTubeCuratorAgent] Non-fatal failure: {exc}")
 
-            # Send final chunk marker
-            final_event = synthesizer.create_explanation_chunk_event(
-                memory, step_index, "", is_final=True
-            )
-            await manager.send_event(session_id, final_event)
-            logger.info(f"[SocraticTutorAgent] finished streaming in {time.time() - tutor_start:.2f}s")
-        except Exception as e:
-            logger.error(f"Tutor streaming failed: {e}")
-            error_event = ErrorEvent(
-                session_id=session_id,
-                message=f"Tutor error: {e}",
-                agent="SocraticTutor",
-            )
-            await manager.send_event(session_id, error_event)
+        async def _run_and_emit_academic():
+            try:
+                if step and not step.papers:
+                    from agents.academic_researcher import AcademicResearcherAgent
+                    academic_agent = AcademicResearcherAgent()
+                    await _timed_execute(academic_agent, memory, step_index, "AcademicResearcherAgent")
+                for ev in synthesizer.create_academic_paper_events(memory, step_index):
+                    await manager.send_event(session_id, ev)
+                record_perf_event(
+                    "ws.academic_delivered",
+                    duration_ms=(time.perf_counter() - step_start_perf) * 1000,
+                    extra={"papers": len(step.papers) if step else 0},
+                )
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:
+                logger.warning(f"[AcademicResearcherAgent] Non-fatal failure: {exc}")
 
-        # ─── 3. Start Quiz Agent (needs explanation from tutor) ──
-        quiz_task = None
+        async def _run_and_emit_quiz():
+            try:
+                from agents.quiz_agent import QuizAgent
+                quiz_agent = QuizAgent()
+                await _timed_execute(quiz_agent, memory, step_index, "QuizAgent")
+                q_event = synthesizer.create_quiz_event(memory, step_index)
+                if q_event:
+                    await manager.send_event(session_id, q_event)
+                record_perf_event(
+                    "ws.quiz_delivered",
+                    duration_ms=(time.perf_counter() - step_start_perf) * 1000,
+                    extra={"questions": len(step.quiz) if step and step.quiz else 0},
+                )
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:
+                logger.warning(f"[QuizAgent] Non-fatal failure: {exc}")
+
         try:
-            from agents.quiz_agent import QuizAgent
-            quiz_agent = QuizAgent()
-            quiz_task = asyncio.create_task(_timed_execute(quiz_agent, memory, step_index, "QuizAgent"))
-        except Exception as e:
-            logger.warning(f"Failed to initialize QuizAgent: {e}")
-            quiz_task = None
+            # ─── 1. Start independent agents concurrently (deliver immediately when ready) ─
+            youtube_task = asyncio.create_task(_run_and_emit_youtube())
+            academic_task = asyncio.create_task(_run_and_emit_academic())
 
-        # Wait for parallel agents to complete
-        tasks = [t for t in [youtube_task, academic_task, quiz_task] if t is not None]
-        if tasks:
-            results = await asyncio.gather(*tasks, return_exceptions=True)
-            for r in results:
-                if isinstance(r, Exception):
-                    logger.warning(f"Agent error (non-fatal): {r}")
+            # ─── 2. Stream Socratic Tutor explanation directly to client ────────────────
+            tutor_start = time.perf_counter()
+            first_chunk_logged = False
+            tutor = SocraticTutorAgent()
+            try:
+                async for chunk in tutor.stream_explanation(memory, step_index):
+                    if not first_chunk_logged and chunk:
+                        first_chunk_logged = True
+                        record_perf_event(
+                            "ws.tutor_first_token",
+                            duration_ms=(time.perf_counter() - step_start_perf) * 1000,
+                        )
+                    event = synthesizer.create_explanation_chunk_event(
+                        memory, step_index, chunk, is_final=False
+                    )
+                    await manager.send_event(session_id, event)
 
-        # Send YouTube clip and paper events
-        for event in synthesizer.create_youtube_clip_events(memory, step_index):
-            await manager.send_event(session_id, event)
+                # Send final chunk marker + Socratic questions immediately on tutor completion
+                final_event = synthesizer.create_explanation_chunk_event(
+                    memory, step_index, "", is_final=True
+                )
+                await manager.send_event(session_id, final_event)
+                logger.info(
+                    f"[SocraticTutorAgent] finished streaming in {time.perf_counter() - tutor_start:.2f}s"
+                )
+                record_perf_event(
+                    "ws.tutor_complete",
+                    duration_ms=(time.perf_counter() - step_start_perf) * 1000,
+                )
+            except Exception as e:
+                logger.error(f"Tutor streaming failed: {e}")
+                error_event = ErrorEvent(
+                    session_id=session_id,
+                    message=f"Tutor error: {e}",
+                    agent="SocraticTutor",
+                )
+                await manager.send_event(session_id, error_event)
+                final_event = synthesizer.create_explanation_chunk_event(
+                    memory, step_index, "", is_final=True
+                )
+                await manager.send_event(session_id, final_event)
 
-        for event in synthesizer.create_academic_paper_events(memory, step_index):
-            await manager.send_event(session_id, event)
+            # Emit Socratic questions immediately without waiting for Quiz/YouTube/Academic
+            sq_event = synthesizer.create_socratic_questions_event(memory, step_index)
+            if sq_event:
+                await manager.send_event(session_id, sq_event)
 
-        quiz_event = synthesizer.create_quiz_event(memory, step_index)
-        if quiz_event:
-            await manager.send_event(session_id, quiz_event)
+            # ─── 3. Start Quiz Agent (preserves Tutor -> Quiz dependency) ──────────────
+            quiz_task = asyncio.create_task(_run_and_emit_quiz())
 
-        # ─── 4. Socratic questions ───────────────────────────────
-        sq_event = synthesizer.create_socratic_questions_event(memory, step_index)
-        if sq_event:
-            await manager.send_event(session_id, sq_event)
+            # ─── 4. Wait only at final boundary before DB persistence + step_complete ─
+            pending_tasks = [
+                t for t in (youtube_task, academic_task, quiz_task)
+                if t is not None
+            ]
+            if pending_tasks:
+                await asyncio.gather(*pending_tasks, return_exceptions=True)
 
-        # ─── 5. Persist step state BEFORE emitting step_complete ──
-        try:
-            await SessionManager().update_session(memory)
-        except Exception as e:
-            logger.error(f"Failed to persist step {step_index} for session {session_id}: {e}")
+            # ─── 5. Persist step state BEFORE emitting step_complete ─────────────────
+            persist_t0 = time.perf_counter()
+            try:
+                await SessionManager().update_session(memory)
+                record_perf_event(
+                    "ws.persist_complete",
+                    duration_ms=(time.perf_counter() - persist_t0) * 1000,
+                )
+            except Exception as e:
+                logger.error(f"Failed to persist step {step_index} for session {session_id}: {e}")
 
-        # ─── 6. Step complete ────────────────────────────────────
-        step_complete = synthesizer.create_step_complete_event(memory, step_index)
-        await manager.send_event(session_id, step_complete)
+            # ─── 6. Step complete ───────────────────────────────────────────────────
+            step_complete = synthesizer.create_step_complete_event(memory, step_index)
+            await manager.send_event(session_id, step_complete)
 
-        total_time = time.time() - step_start_time
-        logger.info(f"[SynthesizerAgent] Total time taken to render step {step_index}: {total_time:.2f}s")
-        logger.info(f"Step {step_index} fully processed for session {session_id}")
+            total_time = time.perf_counter() - step_start_perf
+            record_perf_event(
+                "ws.step_complete",
+                duration_ms=total_time * 1000,
+                extra={"step_index": step_index},
+            )
+            logger.info(f"[SynthesizerAgent] Total time taken to render step {step_index}: {total_time:.2f}s")
+            logger.info(f"Step {step_index} fully processed for session {session_id}")
+        finally:
+            # Ensure background tasks cannot leak if _process_step is cancelled/aborted
+            for task in (youtube_task, academic_task, quiz_task):
+                if task is not None and not task.done():
+                    task.cancel()
+            await asyncio.gather(
+                *[t for t in (youtube_task, academic_task, quiz_task) if t is not None],
+                return_exceptions=True,
+            )
+            reset_trace_id(trace_token)
 
 
 async def _handle_chat(session_id: str, memory: SharedMemory, question: str):

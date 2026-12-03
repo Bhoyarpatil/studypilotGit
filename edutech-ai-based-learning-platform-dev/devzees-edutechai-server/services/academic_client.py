@@ -15,6 +15,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
+import time
 import xml.etree.ElementTree as ET
 from typing import Any
 
@@ -22,6 +23,7 @@ import httpx
 
 from config import get_settings
 from models.schemas import AcademicPaper
+from services.http_client import get_shared_http_client
 
 logger = logging.getLogger(__name__)
 
@@ -36,6 +38,7 @@ class AcademicClient:
         self.settings = get_settings()
         self._openalex_email = self.settings.openalex_email
         self._s2_api_key = self.settings.semantic_scholar_api_key
+        self._s2_cooldown_until: float = 0.0
 
     async def search_all(
         self,
@@ -64,10 +67,22 @@ class AcademicClient:
         """
         Execute the parallel search across all providers.
         """
-        # Run all searches in parallel
+        # Run all searches in parallel (respecting Semantic Scholar 429 cooldown)
+        s2_in_cooldown = self._s2_cooldown_until > time.monotonic()
+        if s2_in_cooldown:
+            logger.debug("[Academic] Skipping Semantic Scholar (429 cooldown active).")
+
+            async def _skip_s2() -> list[AcademicPaper]:
+                return []
+
+            s2_coro = _skip_s2()
+        else:
+            s2_retries = 1 if self._s2_api_key else 0
+            s2_coro = self._search_semantic_scholar(query, max_results, max_retries=s2_retries)
+
         results = await asyncio.gather(
             self._search_openalex(query, max_results),
-            self._search_semantic_scholar(query, max_results),
+            s2_coro,
             self._search_arxiv(query, max_results),
             return_exceptions=True,
         )
@@ -82,6 +97,8 @@ class AcademicClient:
                     status_code = result.response.status_code
                     if status_code == 429:
                         status_msg = "429 Too Many Requests (Rate Limited)"
+                        if i == 1:
+                            self._s2_cooldown_until = time.monotonic() + 180.0
                     elif status_code == 406:
                         status_msg = "406 Not Acceptable"
                     else:
@@ -90,7 +107,8 @@ class AcademicClient:
                 logger.warning(f"[Academic] {source} returned 0 papers due to error: {status_msg}")
             elif isinstance(result, list):
                 all_papers.extend(result)
-                logger.info(f"[Academic] {source} returned {len(result)} papers successfully.")
+                if result or not (i == 1 and s2_in_cooldown):
+                    logger.info(f"[Academic] {source} returned {len(result)} papers successfully.")
 
         # Deduplicate by title similarity
         deduplicated = self._deduplicate(all_papers)
@@ -125,14 +143,14 @@ class AcademicClient:
             base_params["mailto"] = "hello@edutechai.com"
 
         works: list[dict[str, Any]] = []
-        async with httpx.AsyncClient() as client:
-            try:
-                resp = await client.get(url, params=base_params, timeout=10.0)
-                resp.raise_for_status()
-                works = resp.json().get("results", [])
-            except Exception as e:
-                logger.warning(f"[Academic] OpenAlex query failed: {e}")
-                works = []
+        client = get_shared_http_client()
+        try:
+            resp = await client.get(url, params=base_params, timeout=10.0)
+            resp.raise_for_status()
+            works = resp.json().get("results", [])
+        except Exception as e:
+            logger.warning(f"[Academic] OpenAlex query failed: {e}")
+            works = []
 
         papers = []
         for work in works:
@@ -165,7 +183,12 @@ class AcademicClient:
 
         return papers
 
-    async def _search_semantic_scholar(self, query: str, max_results: int) -> list[AcademicPaper]:
+    async def _search_semantic_scholar(
+        self,
+        query: str,
+        max_results: int,
+        max_retries: int | None = None,
+    ) -> list[AcademicPaper]:
         """Search Semantic Scholar API."""
         url = self.settings.semantic_scholar_api_url
         params = {
@@ -178,31 +201,31 @@ class AcademicClient:
         if self._s2_api_key:
             headers["x-api-key"] = self._s2_api_key
 
-        max_retries = 2
+        effective_retries = 2 if max_retries is None else max_retries
         data = {}
-        async with httpx.AsyncClient() as client:
-            for attempt in range(max_retries + 1):
-                response = await client.get(url, params=params, headers=headers, timeout=10.0)
-                if response.status_code == 429:
-                    if attempt < max_retries:
-                        retry_after = 1.0
-                        if "Retry-After" in response.headers:
-                            try:
-                                retry_after = float(response.headers["Retry-After"])
-                            except (ValueError, TypeError):
-                                retry_after = 1.0
-                        else:
-                            retry_after = float(2 ** attempt)
-                        logger.warning(
-                            f"[Academic] Semantic Scholar 429 rate limit. Retrying in {retry_after}s (attempt {attempt + 1}/{max_retries})"
-                        )
-                        await asyncio.sleep(min(retry_after, 5.0))
-                        continue
+        client = get_shared_http_client()
+        for attempt in range(effective_retries + 1):
+            response = await client.get(url, params=params, headers=headers, timeout=10.0)
+            if response.status_code == 429:
+                if attempt < effective_retries:
+                    retry_after = 1.0
+                    if "Retry-After" in response.headers:
+                        try:
+                            retry_after = float(response.headers["Retry-After"])
+                        except (ValueError, TypeError):
+                            retry_after = 1.0
                     else:
-                        response.raise_for_status()
-                response.raise_for_status()
-                data = response.json()
-                break
+                        retry_after = float(2 ** attempt)
+                    logger.warning(
+                        f"[Academic] Semantic Scholar 429 rate limit. Retrying in {retry_after}s (attempt {attempt + 1}/{effective_retries})"
+                    )
+                    await asyncio.sleep(min(retry_after, 5.0))
+                    continue
+                else:
+                    response.raise_for_status()
+            response.raise_for_status()
+            data = response.json()
+            break
 
         papers = []
         for paper in data.get("data", []):
@@ -243,9 +266,14 @@ class AcademicClient:
             "sortOrder": "descending",
         }
 
-        async with httpx.AsyncClient(headers={"User-Agent": "EduTechAI/1.0"}) as client:
-            response = await client.get(url, params=params, timeout=10.0)
-            response.raise_for_status()
+        client = get_shared_http_client()
+        response = await client.get(
+            url,
+            params=params,
+            headers={"User-Agent": "EduTechAI/1.0"},
+            timeout=10.0,
+        )
+        response.raise_for_status()
 
         # Parse Atom XML
         root = ET.fromstring(response.text)
@@ -404,3 +432,14 @@ class AcademicClient:
             unique.append(paper)
 
         return unique
+
+
+_academic_client: AcademicClient | None = None
+
+
+def get_academic_client() -> AcademicClient:
+    """Return a shared AcademicClient instance (preserves S2 rate-limit cooldown state)."""
+    global _academic_client
+    if _academic_client is None:
+        _academic_client = AcademicClient()
+    return _academic_client

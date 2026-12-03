@@ -138,9 +138,12 @@ async def start_learning_session(
                 errors="You have reached your limit of 10 free AI sessions this month. Upgrade to Pro for unlimited sessions."
             )
 
-    # Create SharedMemory for this session
+    # Create SharedMemory for this session (include tier roles/owner flag to avoid per-step DB queries)
+    user_roles = [r.name for r in current_user.roles if not r.retired] if hasattr(current_user, "roles") else []
     memory = SharedMemory(
         user_id=current_user.id,
+        user_roles=user_roles,
+        is_owner=bool(getattr(current_user, "is_owner", False)),
         topic=request.topic,
         learning_mode=request.learning_mode,
         student_level=request.student_level,
@@ -224,12 +227,8 @@ async def complete_step(
     memory.xp_earned += awarded_xp
 
     try:
+        # update_session already persists state_json, GamificationRecord, and StepProgress rows
         await session_manager.update_session(memory)
-        await session_manager.save_step_progress(
-            session_id=session_id,
-            step_index=step_index,
-            status="complete",
-        )
     except Exception as e:
         logger.warning(f"Failed to persist step progress to DB: {e}")
 
@@ -482,9 +481,9 @@ async def search_academic_papers(
     Returns deduplicated, relevance-ranked papers with AI TLDR summaries & open-access links.
     Protected by ET_ACCESS_ACADEMIC_SEARCH privilege.
     """
-    from services.academic_client import AcademicClient
+    from services.academic_client import get_academic_client
 
-    client = AcademicClient()
+    client = get_academic_client()
     papers = await client.search_all(query=query, max_results=max_results)
     return papers
 

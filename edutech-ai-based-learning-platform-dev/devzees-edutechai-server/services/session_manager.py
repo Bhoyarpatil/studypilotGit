@@ -21,6 +21,7 @@ from models.db_models import GamificationRecord, SessionRecord, StepProgress
 from models.shared_memory import SharedMemory
 from models.user_schemas import SearchDTO
 from services.database import get_db_session
+from services.mermaid_utils import _sanitize_mermaid_syntax
 
 logger = logging.getLogger(__name__)
 
@@ -113,7 +114,6 @@ class SessionManager:
                     # Ensure user_id and latest status are synchronized
                     if not memory.user_id:
                         memory.user_id = record.user_id
-                    from services.export_service import _sanitize_mermaid_syntax
                     for step in memory.steps:
                         if step.tutor_explanation:
                             step.tutor_explanation = _sanitize_mermaid_syntax(step.tutor_explanation)
@@ -139,7 +139,6 @@ class SessionManager:
             if memory.user_id and not record.user_id:
                 record.user_id = memory.user_id
 
-            from services.export_service import _sanitize_mermaid_syntax
             for step in memory.steps:
                 if step.tutor_explanation:
                     step.tutor_explanation = _sanitize_mermaid_syntax(step.tutor_explanation)
@@ -166,16 +165,17 @@ class SessionManager:
                 gam_record.level = level_info["level"]
                 gam_record.level_title = level_info["title"]
 
-            # Synchronize step_progress records for all steps in memory
+            # Batch-load all existing StepProgress rows in a single query (eliminates N+1)
+            sp_rows = await db.execute(
+                select(StepProgress).where(StepProgress.session_id == memory.session_id)
+            )
+            existing_sp: dict[int, StepProgress] = {
+                sp.step_index: sp for sp in sp_rows.scalars().all()
+            }
+
             for i, step in enumerate(memory.steps):
-                sp_result = await db.execute(
-                    select(StepProgress).where(
-                        StepProgress.session_id == memory.session_id,
-                        StepProgress.step_index == i,
-                    )
-                )
-                sp_record = sp_result.scalar_one_or_none()
-                score = memory.quiz_scores.get(i)
+                sp_record = existing_sp.get(i)
+                score = step.quiz_score if step.quiz_score is not None else memory.quiz_scores.get(i)
                 status_val = step.status.value if hasattr(step.status, "value") else str(step.status)
 
                 if sp_record:
@@ -212,19 +212,19 @@ class SessionManager:
           0-indexed page (offset = dto.page * dto.size, limit = dto.size).
         """
         async with get_db_session() as db:
-            query = select(SessionRecord).where(SessionRecord.user_id == user_id)
+            filters = [SessionRecord.user_id == user_id]
 
             # Apply Status Filter
             if status_filter == "in_progress":
-                query = query.where(SessionRecord.is_complete == False)
+                filters.append(SessionRecord.is_complete == False)
             elif status_filter == "completed":
-                query = query.where(SessionRecord.is_complete == True)
+                filters.append(SessionRecord.is_complete == True)
 
             # Apply Multi-Field Lookup Search
             lookup = dto.lookupText
             if lookup and lookup.strip():
                 term = f"%{lookup.strip()}%"
-                query = query.where(
+                filters.append(
                     or_(
                         SessionRecord.topic.ilike(term),
                         SessionRecord.learning_mode.ilike(term),
@@ -232,51 +232,61 @@ class SessionManager:
                     )
                 )
 
-            # Count total matching records before pagination
-            count_query = select(func.count()).select_from(query.subquery())
+            # Lightweight count without projecting state_json
+            count_query = select(func.count(SessionRecord.id)).where(*filters)
             total_res = await db.execute(count_query)
             total = total_res.scalar_one() or 0
 
-            # Strict Sorting: Incomplete first (is_complete=False -> 0, True -> 1), then updated_at DESC, id DESC
-            query = query.order_by(
-                SessionRecord.is_complete.asc(),
-                SessionRecord.updated_at.desc(),
-                SessionRecord.id.desc(),
+            # Project metadata columns + GamificationRecord.xp_earned (never fetch state_json)
+            offset = dto.page * dto.size
+            query = (
+                select(
+                    SessionRecord.session_id,
+                    SessionRecord.user_id,
+                    SessionRecord.topic,
+                    SessionRecord.learning_mode,
+                    SessionRecord.student_level,
+                    SessionRecord.total_steps,
+                    SessionRecord.current_step_index,
+                    SessionRecord.is_complete,
+                    SessionRecord.created_at,
+                    SessionRecord.updated_at,
+                    func.coalesce(GamificationRecord.xp_earned, 0).label("xp_earned"),
+                )
+                .outerjoin(
+                    GamificationRecord,
+                    GamificationRecord.session_id == SessionRecord.session_id,
+                )
+                .where(*filters)
+                .order_by(
+                    SessionRecord.is_complete.asc(),
+                    SessionRecord.updated_at.desc(),
+                    SessionRecord.id.desc(),
+                )
+                .offset(offset)
+                .limit(dto.size)
             )
 
-            # 0-indexed pagination
-            offset = dto.page * dto.size
-            query = query.offset(offset).limit(dto.size)
-
             res = await db.execute(query)
-            records = list(res.scalars().all())
+            rows = res.all()
 
-            items = []
-            for r in records:
-                # Calculate completed steps count from state_json if available
-                completed_count = 0
-                xp = 0
-                if r.state_json:
-                    xp = r.state_json.get("xp_earned", 0)
-
-                completed_count = r.current_step_index
-
-                items.append(
-                    {
-                        "session_id": r.session_id,
-                        "user_id": r.user_id,
-                        "topic": r.topic,
-                        "learning_mode": r.learning_mode,
-                        "student_level": r.student_level,
-                        "total_steps": r.total_steps,
-                        "current_step_index": r.current_step_index,
-                        "completed_steps": completed_count,
-                        "is_complete": r.is_complete,
-                        "xp_earned": xp,
-                        "created_at": r.created_at.isoformat() if r.created_at else None,
-                        "updated_at": r.updated_at.isoformat() if r.updated_at else None,
-                    }
-                )
+            items = [
+                {
+                    "session_id": r.session_id,
+                    "user_id": r.user_id,
+                    "topic": r.topic,
+                    "learning_mode": r.learning_mode,
+                    "student_level": r.student_level,
+                    "total_steps": r.total_steps,
+                    "current_step_index": r.current_step_index,
+                    "completed_steps": r.current_step_index,
+                    "is_complete": r.is_complete,
+                    "xp_earned": int(r.xp_earned or 0),
+                    "created_at": r.created_at.isoformat() if r.created_at else None,
+                    "updated_at": r.updated_at.isoformat() if r.updated_at else None,
+                }
+                for r in rows
+            ]
 
             return items, total
 

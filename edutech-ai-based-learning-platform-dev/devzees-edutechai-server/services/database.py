@@ -16,7 +16,7 @@ import logging
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 
-from sqlalchemy import text
+from sqlalchemy import event, text
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -68,11 +68,19 @@ def _get_engine(settings: Settings | None = None) -> AsyncEngine:
                 }
         _engine = create_async_engine(
             settings.database_url,
-            echo=settings.debug,
+            echo=False,
             connect_args=connect_args,
             pool_pre_ping=True,
             pool_recycle=300,
         )
+        if "sqlite" in settings.database_url:
+            @event.listens_for(_engine.sync_engine, "connect")
+            def _set_sqlite_pragmas(dbapi_conn, _connection_record):
+                cursor = dbapi_conn.cursor()
+                cursor.execute("PRAGMA journal_mode=WAL;")
+                cursor.execute("PRAGMA synchronous=NORMAL;")
+                cursor.execute("PRAGMA busy_timeout=5000;")
+                cursor.close()
         _engine_loop = current_loop
         logger.info(
             f"Database engine created: {settings.database_url.split('://')[0]}"

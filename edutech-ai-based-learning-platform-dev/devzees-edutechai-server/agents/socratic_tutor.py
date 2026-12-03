@@ -880,7 +880,7 @@ class SocraticTutorAgent(BaseAgent):
 
         if "```mermaid" in explanation:
             try:
-                from services.export_service import _sanitize_mermaid_syntax
+                from services.mermaid_utils import _sanitize_mermaid_syntax
                 explanation = _sanitize_mermaid_syntax(explanation)
             except Exception as e:
                 self.logger.warning(f"Mermaid explanation sanitization error: {e}")

@@ -120,7 +120,7 @@ class AuthService:
                 errors="Your account has been retired. Please contact support.",
             )
 
-        if not UserService.verify_password(password, user.password_hash):
+        if not await UserService.verify_password_async(password, user.password_hash):
             raise UnauthorizedException(
                 error_code="INVALID_CREDENTIALS",
                 errors="Invalid email address or password.",

@@ -130,15 +130,9 @@ async def submit_quiz(
         step_obj.user_answers = submission.answers
         step_obj.user_full_answers = submission.answers
 
-    # Persist session & step progress to Supabase DB
+    # Persist session & step progress to DB (update_session syncs state_json + StepProgress + GamificationRecord)
     try:
         await session_manager.update_session(memory)
-        await session_manager.save_step_progress(
-            session_id=submission.session_id,
-            step_index=submission.step_index,
-            status="complete",
-            quiz_score=score,
-        )
     except Exception as e:
         logger.warning(f"Failed to persist quiz result to DB: {e}")
 

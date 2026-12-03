@@ -41,8 +41,8 @@ class YouTubeCuratorAgent(BaseAgent):
     async def curate_videos(self, step: Any, topic: str = "", student_level: str = "general") -> list[YouTubeClip]:
         """Convenience method to curate YouTube videos for a step."""
         try:
-            from services.youtube_client import YouTubeClient
-            client = YouTubeClient()
+            from services.youtube_client import get_youtube_client
+            client = get_youtube_client()
             title = getattr(step, "title", str(step))
             clean_concept = re.sub(r'^(?:visual\s+)?(?:step|milestone)\s*\d+\s*[:.-]\s*', '', title, flags=re.I).strip()
             if not clean_concept or re.match(r'^(?:visual\s+)?(?:step|milestone)\s*\d+$', clean_concept, flags=re.I):
@@ -82,8 +82,8 @@ class YouTubeCuratorAgent(BaseAgent):
 
         try:
             # Import the YouTube client service
-            from services.youtube_client import YouTubeClient
-            client = YouTubeClient()
+            from services.youtube_client import get_youtube_client
+            client = get_youtube_client()
 
             # Step 1: Search YouTube for relevant videos
             # Build clean search query (Topic + main step concept, avoiding generic labels)
@@ -100,25 +100,29 @@ class YouTubeCuratorAgent(BaseAgent):
                 step.videos = []
                 return
 
-            # Step 2: Determine User Tier Limit
-            user_roles = []
-            u = None
-            try:
-                from services.database import get_db_session
-                from models.db_models import User, Role
-                from sqlalchemy.orm import selectinload
-                from sqlalchemy import select
+            # Step 2: Determine User Tier Limit (prefer cached SharedMemory tier fields to avoid DB hit)
+            user_roles: list[str] = []
+            u: Any = None
+            if memory.user_roles is not None or memory.is_owner:
+                user_roles = list(memory.user_roles or [])
+                u = memory
+            elif memory.user_id:
+                try:
+                    from services.database import get_db_session
+                    from models.db_models import User, Role
+                    from sqlalchemy.orm import selectinload
+                    from sqlalchemy import select
 
-                async with get_db_session() as db:
-                    res = await db.execute(
-                        select(User).options(selectinload(User.roles).selectinload(Role.privileges))
-                        .where(User.id == memory.user_id)
-                    )
-                    u = res.scalar_one_or_none()
-                    if u:
-                        user_roles = [r.name for r in u.roles if not r.retired]
-            except Exception as e:
-                self.logger.warning(f"Could not load user roles for tier determination: {e}. Defaulting to free.")
+                    async with get_db_session() as db:
+                        res = await db.execute(
+                            select(User).options(selectinload(User.roles).selectinload(Role.privileges))
+                            .where(User.id == memory.user_id)
+                        )
+                        u = res.scalar_one_or_none()
+                        if u:
+                            user_roles = [r.name for r in u.roles if not r.retired]
+                except Exception as e:
+                    self.logger.warning(f"Could not load user roles for tier determination: {e}. Defaulting to free.")
 
             limit = self.get_user_video_limit(u, user_roles)
 

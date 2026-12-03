@@ -16,6 +16,9 @@ from config import Settings, get_settings
 from services.llm_client import LLMClient, get_llm_client
 
 
+_PROMPT_CACHE: dict[str, str] = {}
+
+
 class BaseAgent(ABC):
     """
     Base class for all EduTechAI agents.
@@ -56,7 +59,7 @@ class BaseAgent(ABC):
 
     def _load_prompt_template(self, template_name: str) -> str:
         """
-        Load a prompt template from the prompts/ directory.
+        Load a prompt template from the prompts/ directory (cached in memory).
 
         Args:
             template_name: Name of the .md file (without extension).
@@ -64,11 +67,17 @@ class BaseAgent(ABC):
         Returns:
             The template string with {placeholders} for formatting.
         """
+        cached = _PROMPT_CACHE.get(template_name)
+        if cached is not None:
+            return cached
+
         prompt_path = Path("prompts") / f"{template_name}.md"
         if not prompt_path.exists():
             self.logger.warning(f"Prompt template not found: {prompt_path}")
             return ""
-        return prompt_path.read_text(encoding="utf-8")
+        content = prompt_path.read_text(encoding="utf-8")
+        _PROMPT_CACHE[template_name] = content
+        return content
 
     def _format_prompt(self, template: str, **kwargs) -> str:
         """
